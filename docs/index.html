@@ -300,11 +300,39 @@ h2{font-size:clamp(30px,4.4vw,64px)}
 .stat .n{font-size:clamp(26px,min(3vw,5vh),46px)}
 .about-sprite{height:min(54vh,480px)}.finale-sprite{height:clamp(280px,52vh,480px)}.stack-sprite{height:min(24vw,32vh)}
 }
+/* ===== Anime episode layer ===== */
+.speed{position:absolute;inset:-20%;background:repeating-conic-gradient(from 0deg at 50% 50%,transparent 0deg 3.1deg,rgba(230,237,243,.13) 3.1deg 3.6deg,transparent 3.6deg 7deg,rgba(163,113,247,.12) 7deg 7.4deg);-webkit-mask:radial-gradient(circle at 50% 50%,transparent 16%,#000 62%);mask:radial-gradient(circle at 50% 50%,transparent 16%,#000 62%);animation:speedspin 2.4s steps(6) infinite;pointer-events:none}
+@keyframes speedspin{to{transform:rotate(7deg)}}
+.cold{position:absolute;left:0;right:0;bottom:calc(14% + 20px);display:flex;justify-content:center;z-index:2;padding:0 20px}
+.subline{font:600 clamp(16px,1.8vw,24px)/1.4 Inter,system-ui,sans-serif;color:#fff;text-align:center;text-shadow:0 0 6px #000,0 2px 0 #000,2px 0 0 #000,-2px 0 0 #000,0 -2px 0 #000;min-height:1.4em}
+.subline b{color:#ffd166;font-weight:800;margin-right:.4em}
+.tcard{position:absolute;inset:0;z-index:3;display:grid;place-items:center;background:radial-gradient(circle at 50% 50%,#1b2140,#0d1117 70%);opacity:0;overflow:hidden}
+.tcard .tc-in{position:relative;text-align:center}
+.tcard small{display:block;font:700 clamp(11px,1.1vw,14px)/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.5em;color:var(--orange);margin-bottom:14px}
+.tcard h2{font-size:clamp(54px,11vw,170px);line-height:.9;letter-spacing:-.05em;font-style:italic;background:linear-gradient(90deg,#58a6ff,#a371f7 55%,#ff7a3d);-webkit-background-clip:text;background-clip:text;color:transparent;transform:skewX(-8deg)}
+.tcard p{margin-top:14px;font:600 clamp(14px,1.6vw,20px)/1 Inter,system-ui,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#e6edf3}
+.impact{position:fixed;inset:0;z-index:97;background:#fff;opacity:0;pointer-events:none;mix-blend-mode:overlay}
+.eye{min-height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(circle at 50% 55%,color-mix(in srgb,var(--ec) 22%,#0d1117),#0d1117 70%)}
+.eye .panel{position:absolute;inset:0;background:linear-gradient(115deg,transparent 0 38%,color-mix(in srgb,var(--ec) 16%,transparent) 38% 62%,transparent 62%);pointer-events:none}
+.eye .in{position:relative;z-index:1;display:grid;grid-template-columns:auto auto;align-items:center;gap:clamp(20px,5vw,80px);width:min(1100px,100%)}
+.eye .ttl small{display:block;font:700 12px/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.45em;color:var(--ec);margin-bottom:14px}
+.eye .ttl h2{font-size:clamp(40px,6.4vw,96px);font-style:italic;transform:skewX(-8deg);line-height:.92}
+.eye .ttl .subline{margin-top:24px;text-align:left;font-size:clamp(15px,1.5vw,20px)}
+.eye .pose{height:min(62vh,520px);display:flex;align-items:flex-end;justify-content:center}
+.eye .pose img{height:100%;width:auto;filter:drop-shadow(0 24px 40px rgba(0,0,0,.6))}
+@media(max-width:860px){.eye .in{grid-template-columns:1fr;text-align:center}.eye .ttl .subline{text-align:center}.eye .pose{height:38vh;order:-1}}
+.subs{position:fixed;left:50%;bottom:clamp(18px,3vh,30px);transform:translate(-50%,10px);z-index:85;max-width:min(720px,calc(100vw - 140px));padding:10px 18px;border-radius:12px;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);opacity:0;transition:opacity .35s,transform .35s var(--ease);pointer-events:none}
+.subs.show{opacity:1;transform:translate(-50%,0)}.subs .subline{font-size:clamp(14px,1.3vw,18px);text-align:center}
+@media(max-width:600px){.subs{left:16px;transform:translateY(10px);max-width:calc(100vw - 110px)}.subs.show{transform:none}.subs .subline{text-align:left}}
+.next{margin-top:18px;display:inline-flex;align-items:center;gap:14px;flex-wrap:wrap;padding:10px 16px;border:1px dashed rgba(255,209,102,.5);border-radius:12px;font-size:14px;color:#c9d1d9}
+.next small{font:700 10px/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.3em;color:#ffd166}.next a{color:#ffd166;font-weight:700}
+.clip{height:100%;width:auto;max-width:100%;-webkit-mask:radial-gradient(ellipse 70% 80% at 50% 55%,#000 60%,transparent 100%);mask:radial-gradient(ellipse 70% 80% at 50% 55%,#000 60%,transparent 100%)}
+@media(prefers-reduced-motion:reduce){.speed{animation:none}.impact{display:none}}
 </style>
 </head>
 <body class="no-js">
 <script>document.body.classList.remove("no-js")</script>
-<div class="opening" id="opening"><div class="lb t"></div><div class="lb b"></div><div class="count mono" id="count" aria-hidden="true">00</div><button class="skip mono" id="skip" type="button">SKIP INTRO ›</button></div>
+<div class="opening" id="opening"><div class="lb t"></div><div class="lb b"></div><div class="cold" aria-hidden="true"><p class="subline" id="coldSub"></p></div><div class="tcard" id="tcard" aria-hidden="true"><div class="speed"></div><div class="tc-in"><small>EPISODE 01</small><h2>ZERO BLOAT</h2><p>The Production Cut</p></div></div><button class="skip mono" id="skip" type="button">SKIP INTRO ›</button></div>
 <div class="acts" id="acts" aria-hidden="true"><div class="seg"><span>Prologue</span><i><b></b></i></div><div class="seg"><span>Act I · Origin</span><i><b></b></i></div><div class="seg"><span>Act II · Builds</span><i><b></b></i></div><div class="seg"><span>Act III · Craft</span><i><b></b></i></div><div class="seg"><span>Act IV · Wrap</span><i><b></b></i></div></div>
 <div class="grain" aria-hidden="true"></div><div class="vignette" aria-hidden="true"></div>
 <div class="cursor" id="cursor" aria-hidden="true"></div>
@@ -333,6 +361,11 @@ h2{font-size:clamp(30px,4.4vw,64px)}
   <div class="scroll mono" aria-hidden="true">SCROLL</div>
 </section>
 
+<section class="eye" id="eye1" style="--ec:#1f6feb" aria-label="ACT I: The Origin">
+  <div class="speed" aria-hidden="true"></div><div class="panel" aria-hidden="true"></div>
+  <div class="in"><div class="ttl"><small>ACT I</small><h2>The Origin</h2><p class="subline"><b>BYTE</b>Where did it all begin?</p></div><div class="pose"><img src="assets/sprites/duo_11.webp" alt="Nikhil standing with Byte sitting beside him" loading="lazy" decoding="async"></div></div>
+</section>
+
 <section class="about" id="about">
   <div class="wrap">
     <div class="label mono"><b>01</b>Studio &amp; origin</div>
@@ -354,6 +387,11 @@ h2{font-size:clamp(30px,4.4vw,64px)}
       <div class="stat"><div class="n" data-count="3.79" data-dec="2">3.79</div><div class="l">GPA, M.S. at UC</div></div>
     </div>
   </div>
+</section>
+
+<section class="eye" id="eye2" style="--ec:#a371f7" aria-label="ACT II: Four Hard Problems">
+  <div class="speed" aria-hidden="true"></div><div class="panel" aria-hidden="true"></div>
+  <div class="in"><div class="ttl"><small>ACT II</small><h2>Four Hard Problems</h2><p class="subline"><b>NIKHIL</b>Four builds. Each one solved something real.</p></div><div class="pose"><img src="assets/sprites/duo_09.webp" alt="Nikhil pointing ahead while Byte points too" loading="lazy" decoding="async"></div></div>
 </section>
 
 <section class="work" id="work">
@@ -450,6 +488,11 @@ h2{font-size:clamp(30px,4.4vw,64px)}
   </div>
 </section>
 
+<section class="eye" id="eye3" style="--ec:#3fb950" aria-label="ACT III: The Craft">
+  <div class="speed" aria-hidden="true"></div><div class="panel" aria-hidden="true"></div>
+  <div class="in"><div class="ttl"><small>ACT III</small><h2>The Craft</h2><p class="subline"><b>BYTE</b>So how does he ship this fast?</p></div><div class="pose"><img src="assets/sprites/duo_10.webp" alt="Nikhil walking with Byte trotting beside him" loading="lazy" decoding="async"></div></div>
+</section>
+
 <section class="stack" id="stack">
   <div class="wrap">
     <div class="label mono"><b>03</b>Stack &amp; process</div>
@@ -469,6 +512,11 @@ h2{font-size:clamp(30px,4.4vw,64px)}
   </div>
 </section>
 
+<section class="eye" id="eye4" style="--ec:#ff7a3d" aria-label="ACT IV: That's a Wrap">
+  <div class="speed" aria-hidden="true"></div><div class="panel" aria-hidden="true"></div>
+  <div class="in"><div class="ttl"><small>ACT IV</small><h2>That's a Wrap</h2><p class="subline"><b>BYTE</b>Final scene. Don't blink!</p></div><div class="pose"><img src="assets/sprites/duo_01.webp" alt="Nikhil and Byte waving" loading="lazy" decoding="async"></div></div>
+</section>
+
 <section class="finale" id="contact">
   <div class="wrap">
     <div class="sprite finale-sprite" id="finaleSprite"><div class="par"><div class="pose main"><img src="assets/sprites/duo_08.webp" width="289" height="541" alt="Nikhil holding a film clapperboard with Byte perched on his shoulder" loading="lazy" decoding="async"></div><div class="pose alt"><img src="assets/sprites/duo_12.webp" width="396" height="500" alt="Nikhil and Byte taking a bow" loading="lazy" decoding="async"></div></div></div>
@@ -482,11 +530,14 @@ h2{font-size:clamp(30px,4.4vw,64px)}
       <a class="btn ghost mag" href="resume.pdf" download>Resume ↓</a>
     </div>
     <p class="loc rv">India · Open to relocation &amp; remote</p>
+    <div class="next rv"><small>NEXT EPISODE</small><span>"The Interview", starring you</span><a href="mailto:m.nikhilsrikar@gmail.com?subject=Let%27s%20talk">Book the episode →</a></div>
     <div class="credits mono rv">Written, directed &amp; built by <b>Nikhil Srikar</b><br>Shot on <b>FastAPI</b>, <b>Python</b> &amp; <b>GSAP</b></div>
   </div>
 </section>
 </main>
 <footer><span>© 2026 Mangalampalli Nikhil Srikar</span><span class="mono">Backend · AI · Production</span></footer>
+<div class="impact" id="impact" aria-hidden="true"></div>
+<div class="subs" id="subs" aria-live="polite"><p class="subline" id="subText"></p></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <div class="byte" id="byte" data-mood="happy">
@@ -503,6 +554,12 @@ if(location.hash){history.replaceState(null,"",location.pathname+location.search
 scrollTo(0,0);addEventListener("beforeunload",()=>scrollTo(0,0));
 (()=>{
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches,fine=matchMedia("(pointer:fine)").matches;
+// anime subtitle typewriter
+const typeLine=(el,who,text,ms=28)=>{clearInterval(el._t);el.innerHTML=(who?`<b>${who}</b>`:"")+'<span></span>';const sp=el.querySelector("span");if(reduce){sp.textContent=text;return}let i=0;el._t=setInterval(()=>{sp.textContent=text.slice(0,++i);if(i>=text.length)clearInterval(el._t)},ms)};
+// video clip slots: add "duo_03":"assets/clips/duo_03.mp4" here when a clip arrives; the still stays as poster/fallback
+const CLIPS={};
+if(!reduce)document.querySelectorAll('img[src*="assets/sprites/duo_"]').forEach(img=>{const k=(img.getAttribute("src").match(/(duo_\d+)/)||[])[1];if(!CLIPS[k])return;
+  const v=document.createElement("video");Object.assign(v,{muted:true,loop:true,autoplay:true,playsInline:true,poster:img.src,src:CLIPS[k]});v.className="clip";v.setAttribute("aria-label",img.alt);v.addEventListener("loadeddata",()=>img.replaceWith(v),{once:true})});
 // words of the about paragraph (lit up on scroll)
 const big=document.getElementById("bigtext");
 [...big.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t))f.append(t);else{const s=document.createElement("span");s.className="w";s.textContent=t;f.append(s)}});c.replaceWith(f)}else if(c.nodeType===1)c.classList.add("w")});
@@ -605,12 +662,18 @@ const travel=(dot,pts,dur,step)=>{if(!G||!SPD){dot.setAttribute("cx",pts.at(-1)[
   const set=n=>{const src="assets/sprites/byte_0"+n+".webp";if(face.getAttribute("src")===src)return;face.setAttribute("src",src);bt.dataset.mood=n;face.classList.remove("swap");void face.offsetWidth;face.classList.add("swap")};
   const show=()=>set(over||scene);
   for(let n=1;n<9;n++)new Image().src="assets/sprites/byte_0"+n+".webp";
-  const S=[["p-ro",3],["p-ti",4],["p-rb",2],["p-fi",6],["top",1],["about",5],["work",3],["stack",7],["contact",8]].map(([id,n])=>[document.getElementById(id),n]);
-  const acts=["top","about","work","stack","contact"].map(id=>document.getElementById(id)),segs=$$("#acts .seg");
-  const box=el=>{const p=el.parentElement;return(p&&p.classList.contains("pin-spacer")?p:el).getBoundingClientRect()};
+  const L={about:["NIKHIL","One year, four live SaaS products, every line reviewed."],
+    "p-ro":["BYTE","Tenants can't see each other's data. Try switching!"],"p-ti":["NIKHIL","Most requests never touch the model. About 20 ms."],"p-rb":["BYTE","Off-topic? Blocked before it costs a single token."],
+    "p-fi":["NIKHIL","Full stack: dashboards, exports, one-command setup."],stack:["NIKHIL","AI agents type. I review every diff. CI proves it."]};
+  const S=[["p-ro",3],["p-ti",4],["p-rb",2],["p-fi",6],["top",1],["eye1",5],["about",5],["eye2",4],["work",3],["eye3",2],["stack",7],["eye4",4],["contact",8]].map(([id,n])=>[document.getElementById(id),n,id]);
+  const acts=["top","about","work","stack","contact"].map(id=>document.getElementById(id)),eyes=[null,1,2,3,4].map(i=>i&&document.getElementById("eye"+i)),segs=$$("#acts .seg");
+  const subs=$("#subs"),subT=$("#subText"),flash=$("#impact");let key="",act=-1,st;
+  const say=k=>{if(k===key)return;key=k;clearTimeout(st);if(!L[k]){subs.classList.remove("show");return}typeLine(subT,L[k][0],L[k][1]);subs.classList.add("show");st=setTimeout(()=>subs.classList.remove("show"),4200)};
+  const box=(el,i)=>{const p=el.parentElement,r=(p&&p.classList.contains("pin-spacer")?p:el).getBoundingClientRect();const e=eyes[i];if(!e)return r;const t=e.getBoundingClientRect().top;return{top:t,bottom:r.bottom,height:r.bottom-t}};
   let raf=0;const tick=()=>{raf=0;const cx=innerWidth/2,cy=innerHeight/2;
-    for(const[el,n]of S){const r=el.getBoundingClientRect();if(r.left<=cx&&r.right>=cx&&r.top<=cy&&r.bottom>=cy){if(scene!==n){scene=n;show()}break}}
-    acts.forEach((el,i)=>{const r=box(el),f=Math.min(1,Math.max(0,(cy-r.top)/r.height));segs[i].querySelector("b").style.transform=`scaleX(${f})`;segs[i].classList.toggle("on",r.top<=cy&&r.bottom>cy)})};
+    for(const[el,n,id]of S){const r=el.getBoundingClientRect();if(r.left<=cx&&r.right>=cx&&r.top<=cy&&r.bottom>=cy){if(scene!==n){scene=n;show()}say(id);break}}
+    acts.forEach((el,i)=>{const r=box(el,i),f=Math.min(1,Math.max(0,(cy-r.top)/r.height)),on=r.top<=cy&&r.bottom>cy;segs[i].querySelector("b").style.transform=`scaleX(${f})`;segs[i].classList.toggle("on",on);
+      if(on&&act!==i){if(act>=0&&!reduce&&window.gsap)gsap.fromTo(flash,{opacity:.55},{opacity:0,duration:.35,ease:"power2.out"});act=i}})};
   const req=()=>{raf||(raf=requestAnimationFrame(tick))};addEventListener("scroll",req,{passive:true});addEventListener("resize",req);tick();setTimeout(tick,600);
   btn.addEventListener("mouseenter",()=>{if(!bt.classList.contains("open")){over=8;show()}});btn.addEventListener("mouseleave",()=>{if(!bt.classList.contains("open")){over=null;show()}});
   $$(".demo button").forEach(b=>b.addEventListener("click",()=>{over=5;show();clearTimeout(b._t);b._t=setTimeout(()=>{over=null;show()},2600)}));
@@ -627,13 +690,19 @@ lenis.stop();
 document.querySelectorAll('a[href^="#"]:not([href="#"])').forEach(a=>a.addEventListener("click",e=>{const t=document.querySelector(a.getAttribute("href"));if(t){e.preventDefault();lenis.scrollTo(t,{duration:1.8})}}));
 ScrollTrigger.create({trigger:".hero",start:"top top",end:"bottom top",onToggle:s=>heroOn=s.isActive});
 // opening: count, letterbox aperture opens, letters flip in (skippable)
-const o={v:0},countEl=document.getElementById("count");
+const coldSub=document.getElementById("coldSub");
 gsap.set(".hero h1 .ch",{yPercent:120,rotateX:-80,opacity:0});gsap.set(".h-in",{y:30,opacity:0});gsap.set(".hero-sprite",{opacity:0,x:80});gsap.set(".hero .say",{opacity:0,y:20,scale:.9});
 const finish=()=>{lenis.start();const op=document.getElementById("opening");op&&op.remove()};
 const intro=gsap.timeline({onComplete:finish})
- .to(o,{v:100,duration:.9,ease:"power2.inOut",onUpdate:()=>countEl.textContent=String(Math.round(o.v)).padStart(2,"0")})
- .to("#count",{opacity:0,scale:1.4,duration:.35,ease:"power2.in"})
- .to(".opening .lb",{scaleY:()=>Math.max(.06,(innerHeight-innerWidth/2.39)/2/(innerHeight*.505)),duration:1,ease:"expo.inOut"},"-=.1")
+ .call(()=>typeLine(coldSub,"BYTE","Psst… you're hiring?",34),null,.3)
+ .call(()=>typeLine(coldSub,"NIKHIL","Then let's show them what we ship.",30),null,1.7)
+ .to(".cold",{opacity:0,duration:.2},3.3)
+ .fromTo("#impact",{opacity:.9},{opacity:0,duration:.4,ease:"power2.out"},3.4)
+ .fromTo("#tcard",{opacity:0},{opacity:1,duration:.12},3.4)
+ .fromTo("#tcard h2",{scale:2.4,opacity:0},{scale:1,opacity:1,duration:.55,ease:"expo.out"},3.4)
+ .from("#tcard small,#tcard p",{y:16,opacity:0,duration:.5,ease:"expo.out",stagger:.08},3.6)
+ .to("#tcard",{clipPath:"polygon(100% 0,100% 0,100% 100%,100% 100%)",duration:.6,ease:"expo.inOut"},5)
+ .to(".opening .lb",{scaleY:()=>Math.max(.06,(innerHeight-innerWidth/2.39)/2/(innerHeight*.505)),duration:1,ease:"expo.inOut"},4.3)
  .to(".hero h1 .ch",{yPercent:0,rotateX:0,opacity:1,duration:1.2,ease:"expo.out",stagger:.04},"-=.5")
  .to(".hero-sprite",{opacity:1,x:0,duration:1.3,ease:"expo.out"},"<.2")
  .to(".h-in",{y:0,opacity:1,duration:1,ease:"expo.out",stagger:.1},"<.1")
@@ -650,7 +719,11 @@ gsap.to("#net",{opacity:0,scale:1.2,ease:"none",scrollTrigger:{trigger:".hero",s
 // Act I camera dolly: neutral to thinking as the origin story scrolls
 gsap.fromTo("#aboutSprite .par",{scale:.94},{scale:1.08,ease:"none",scrollTrigger:{trigger:".about",start:"top 70%",end:"bottom 40%",scrub:.8,onUpdate:s=>document.getElementById("aboutSprite").classList.toggle("swap",s.progress>.3)}});
 // Act IV clapperboard snaps on arrival
-ScrollTrigger.create({trigger:"#finaleSprite",start:"top 80%",once:true,onEnter:()=>gsap.timeline().fromTo("#finaleSprite .main img",{rotate:-7},{rotate:0,duration:.5,ease:"back.out(4)",delay:.6}).fromTo("#finaleSprite",{filter:"brightness(1.8)"},{filter:"brightness(1)",duration:.4},"<")});
+ScrollTrigger.create({trigger:"#finaleSprite",start:"top 80%",once:true,onEnter:()=>gsap.timeline().fromTo("#finaleSprite .main img",{rotate:-7},{rotate:0,duration:.5,ease:"back.out(4)",delay:.6}).fromTo("#finaleSprite",{filter:"brightness(1.8)"},{filter:"brightness(1)",duration:.4},"<").fromTo(".finale .wrap",{x:-10},{x:0,duration:.5,ease:"elastic.out(1,.25)"},"<")});
+// eyecatch scenes: diagonal panel wipes in, title slams, characters punch toward camera
+gsap.utils.toArray(".eye").forEach(e=>{gsap.fromTo(e.querySelector(".pose img"),{scale:.7,y:60},{scale:1.12,y:0,ease:"none",scrollTrigger:{trigger:e,start:"top bottom",end:"bottom top",scrub:.6}});
+  gsap.fromTo(e.querySelector(".panel"),{xPercent:-60},{xPercent:40,ease:"none",scrollTrigger:{trigger:e,start:"top bottom",end:"bottom top",scrub:.6}});
+  gsap.from(e.querySelectorAll(".ttl small,.ttl h2,.ttl .subline"),{xPercent:-20,opacity:0,duration:.7,ease:"expo.out",stagger:.08,scrollTrigger:{trigger:e,start:"top 60%",toggleActions:"play none none reverse"}})});
 gsap.utils.toArray(".stack-sprite,.finale-sprite").forEach(sp=>gsap.from(sp,{y:90,opacity:0,scale:.92,duration:1.4,ease:"expo.out",scrollTrigger:{trigger:sp,start:"top 88%"}}));
 // about words light up
 gsap.to("#bigtext .w",{opacity:1,stagger:.05,ease:"none",scrollTrigger:{trigger:"#bigtext",start:"top 80%",end:"bottom 45%",scrub:.6}});
