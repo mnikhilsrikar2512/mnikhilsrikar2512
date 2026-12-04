@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Nikhil Srikar · Backend & AI Engineer</title>
 <meta name="description" content="Nikhil Srikar, Backend & AI Engineer: multi-tenant FastAPI systems, low-latency RAG pipelines and human-in-the-loop AI agents.">
-<link rel="preload" as="image" href="assets/chars/wave.webp">
 <style>
 :root{--bg:#0d1117;--card:#161b22;--line:#30363d;--text:#e6edf3;--muted:#8b949e;--blue:#1f6feb;--violet:#a371f7;--orange:#ff7a3d;--ease:cubic-bezier(.16,1,.3,1)}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -110,6 +109,67 @@ footer{text-align:center;padding:30px 16px 120px;color:var(--muted);font-size:13
 .mini .fox::after{content:"";position:absolute;left:44%;top:47%;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:radial-gradient(circle,rgba(163,113,247,.95),rgba(163,113,247,0) 70%);animation:tag 2.2s ease-in-out infinite;mix-blend-mode:screen}
 @keyframes tag{50%{transform:scale(1.9);opacity:.3}}
 @media(max-width:600px){.mini .fox{width:52px}.mini .say{max-width:160px;font-size:12px;padding:8px 10px}}
+
+/* one actor pair, on screen from start to finish */
+.actor{position:fixed;right:clamp(8px,4vw,64px);bottom:0;z-index:70;width:min(34vw,500px);display:flex;flex-direction:column;align-items:center;pointer-events:none;isolation:isolate}
+.actor::before{content:"";position:absolute;bottom:0;left:50%;width:90%;height:24%;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(31,111,235,.4),transparent);z-index:-1}
+.actor::after{content:"";position:absolute;inset:10% 0 10%;background:radial-gradient(closest-side,rgba(163,113,247,.16),transparent);z-index:-1}
+
+.actor .say{align-self:flex-start;max-width:260px;margin-bottom:6px;background:var(--text);color:#0d1117;font-size:13.5px;font-weight:500;line-height:1.4;padding:10px 14px;border-radius:14px 14px 14px 4px;box-shadow:0 10px 30px rgba(0,0,0,.4);transform-origin:left bottom}
+@media(min-width:861px){main section{padding-right:calc(min(34vw,500px) + 7vw)}
+ .hero .wrap,.about .wrap,.stack .top,.shot,.shot.flip{grid-template-columns:1fr}
+ .finale,.builds-head{text-align:left}.builds-head .lead{margin:0}.contact{justify-content:flex-start}}
+@media(max-width:860px){.actor{width:118px;right:4px}
+ .actor .say{position:absolute;right:100%;bottom:40px;width:max-content;max-width:180px;font-size:12px;padding:8px 10px;border-radius:14px 14px 4px 14px;transform-origin:right bottom}
+ footer{padding-bottom:200px}}
+
+.duo{display:block;height:68vh;width:auto;max-width:100%;overflow:visible;filter:drop-shadow(0 20px 30px rgba(0,0,0,.55))}
+.duo *{transform-box:view-box}
+.duo .arm-l{transform-origin:104px 158px}.duo .fa-l{transform-origin:104px 204px}.duo .arm-r{transform-origin:160px 158px}.duo .fa-r{transform-origin:160px 204px}
+.duo .leg-l{transform-origin:121px 254px}.duo .leg-r{transform-origin:144px 254px}.duo .body{transform-origin:132px 366px}.duo .head{transform-origin:132px 132px}
+.duo .fox{transform-origin:232px 362px}.duo .fhead{transform-origin:232px 304px}.duo .tail{transform-origin:250px 352px}
+.duo .arm-l,.duo .fa-l,.duo .arm-r,.duo .fa-r,.duo .body,.duo .head,.duo .fox,.duo .fhead,.duo .pupils{transition:transform .7s cubic-bezier(.34,1.35,.64,1)}
+.duo .eyes{transform-origin:132px 103px;animation:blink 4.5s infinite}@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.duo .nik{animation:breathe 3.2s ease-in-out infinite}@keyframes breathe{50%{transform:translateY(-2px)}}
+.duo .tail{animation:wag 1.6s ease-in-out infinite}@keyframes wag{50%{transform:rotate(-12deg)}}
+.duo .tagglow{transform-origin:232px 318px;animation:tagp 2s ease-in-out infinite}@keyframes tagp{50%{transform:scale(1.8);opacity:.4}}
+.duo .prop{opacity:0;transform:scale(.6);transition:opacity .4s,transform .6s cubic-bezier(.34,1.35,.64,1)}
+.duo .p-laptop{transform-origin:132px 242px}.duo .p-plan{transform-origin:132px 170px;filter:drop-shadow(0 0 8px #1f6feb)}.duo .p-shield{transform-origin:35px 185px;filter:drop-shadow(0 0 10px #a371f7)}.duo .p-clap{transform-origin:38px 100px}.duo .p-q{transform-origin:170px 80px}
+.duo .motion{opacity:0;transition:opacity .3s}
+.duo .arm-l{transform:rotate(6deg)}.duo .arm-r{transform:rotate(-6deg)}
+.act-wave .arm-r{transform:rotate(-150deg)}.act-wave .fa-r{animation:wave .5s ease-in-out infinite alternate}@keyframes wave{from{transform:rotate(-25deg)}to{transform:rotate(20deg)}}
+.act-think .arm-r{transform:rotate(25deg)}.act-think .fa-r{transform:rotate(145deg)}.act-think .arm-l{transform:rotate(-20deg)}.act-think .fa-l{transform:rotate(-80deg)}
+.act-think .head{transform:rotate(-6deg)}.act-think .pupils{transform:translate(2px,-2px)}.act-think .p-q{opacity:1;transform:none}.act-think .fhead{transform:rotate(16deg)}
+.act-type .arm-r{transform:rotate(8deg)}.act-type .fa-r{animation:typeR .28s ease-in-out infinite alternate}.act-type .arm-l{transform:rotate(-8deg)}.act-type .fa-l{animation:typeL .28s .14s ease-in-out infinite alternate}
+@keyframes typeR{from{transform:rotate(12deg)}to{transform:rotate(24deg)}}@keyframes typeL{from{transform:rotate(-12deg)}to{transform:rotate(-24deg)}}
+.act-type .p-laptop{opacity:1;transform:none}.act-type .pupils{transform:translateY(2px)}.act-type .head{transform:rotate(3deg)}.act-type .fhead{transform:rotate(-12deg)}
+.act-plan .arm-r{transform:rotate(-12deg)}.act-plan .fa-r{transform:rotate(190deg)}.act-plan .arm-l{transform:rotate(12deg)}.act-plan .fa-l{transform:rotate(-190deg)}.act-plan .p-plan{opacity:1;transform:none}.act-plan .pupils{transform:translateY(2px)}
+.act-point .arm-r{transform:rotate(-90deg)}.act-point .pupils{transform:translateX(2.5px)}.act-point .head{transform:rotate(4deg)}.act-point .fhead{transform:rotate(-10deg)}
+.act-shield .arm-l{transform:rotate(35deg)}.act-shield .fa-l{transform:rotate(70deg)}.act-shield .p-shield{opacity:1;transform:none}.act-shield .pupils{transform:translateX(-2px)}
+.act-clap .arm-l{transform:rotate(120deg)}.act-clap .fa-l{transform:rotate(20deg)}.act-clap .arm-r{transform:rotate(-20deg)}.act-clap .fa-r{transform:rotate(-110deg)}.act-clap .p-clap{opacity:1;transform:none}
+.act-clap .clap-top{transform-origin:16px 91px;animation:clap 1.2s ease-in-out infinite}@keyframes clap{0%,60%,100%{transform:rotate(0)}70%{transform:rotate(-28deg)}85%{transform:rotate(0)}}
+.act-clap .fox{transform:translate(-52px,-212px) scale(.55)}
+.act-run .body{transform:rotate(7deg)}.act-run .leg-l,.act-run .arm-r{animation:legs .5s ease-in-out infinite alternate}.act-run .leg-r,.act-run .arm-l{animation:legs .5s ease-in-out infinite alternate-reverse}
+@keyframes legs{from{transform:rotate(28deg)}to{transform:rotate(-28deg)}}.act-run .motion{opacity:1}.act-run .fox{animation:hop .25s ease-in-out infinite alternate}@keyframes hop{to{transform:translateY(-10px)}}
+
+.actor .rig{pointer-events:auto;cursor:pointer}
+@keyframes walk{from{transform:rotate(18deg)}to{transform:rotate(-18deg)}}
+.act-walk .leg-l,.act-walk .arm-r{animation:walk .42s ease-in-out infinite alternate}.act-walk .leg-r,.act-walk .arm-l{animation:walk .42s ease-in-out infinite alternate-reverse}
+.act-walk .fox{animation:hop .21s ease-in-out infinite alternate}.act-walk .nik{animation:breathe .42s ease-in-out infinite}
+.act-wave .fox{animation:hop .35s ease-in-out infinite alternate}.act-wave .tail{animation-duration:.5s}
+.act-think .leg-r{animation:tap .45s ease-in-out infinite alternate}@keyframes tap{to{transform:rotate(-7deg)}}
+.act-type .head{animation:bob .6s ease-in-out infinite alternate}@keyframes bob{from{transform:rotate(1deg)}to{transform:rotate(5deg) translateY(1.5px)}}
+.act-shield .p-shield{animation:shp 1.4s ease-in-out infinite}@keyframes shp{50%{filter:drop-shadow(0 0 24px #a371f7)}}
+.act-shield .fox{animation:guard .5s ease-in-out infinite alternate}@keyframes guard{to{transform:translateX(-6px) scaleY(.96)}}
+.act-plan .fox{transform:translate(-40px,-110px) scale(.7)}.act-plan .fhead{transform:rotate(-14deg)}
+.act-point .fox{transform:translateX(28px)}
+.fx-look .head{animation:look 1.6s ease-in-out}@keyframes look{30%{transform:rotate(-9deg)}70%{transform:rotate(9deg)}}
+.fx-spin .fox{transform-origin:232px 312px;animation:spin 1s cubic-bezier(.4,0,.2,1)}@keyframes spin{45%{transform:translateY(-60px) rotate(-200deg)}100%{transform:translateY(0) rotate(-360deg)}}
+.fx-laugh .nik{animation:laugh .14s 8 alternate}@keyframes laugh{to{transform:translateY(-3px)}}
+.fx-stretch .arm-l{animation:stL 1.6s ease-in-out}.fx-stretch .arm-r{animation:stR 1.6s ease-in-out}@keyframes stL{50%{transform:rotate(165deg)}}@keyframes stR{50%{transform:rotate(-165deg)}}
+.fx-sniff .fhead{animation:sniff .9s ease-in-out}@keyframes sniff{25%{transform:rotate(20deg) translateY(6px)}50%{transform:rotate(-8deg)}75%{transform:rotate(18deg) translateY(4px)}}
+@media(max-width:860px){.duo{height:180px}}
+@media(prefers-reduced-motion:reduce){.duo *{animation:none!important}}
 @media(prefers-reduced-motion:reduce){.scroll-cue::after,.mini .fox::after{animation:none}.card,.btn{transition:none}}
 </style>
 </head>
@@ -124,7 +184,7 @@ footer{text-align:center;padding:30px 16px 120px;color:var(--muted);font-size:13
 </nav>
 
 <main id="top">
-<section class="hero" data-say="Hi! I'm Byte. Stick with me, I'll show you around.">
+<section class="hero" data-pose="wave" data-say="Hi! I'm Byte. Stick with us, we'll show you around.">
   <div class="beam" aria-hidden="true"></div>
   <div class="wrap">
     <div>
@@ -133,14 +193,12 @@ footer{text-align:center;padding:30px 16px 120px;color:var(--muted);font-size:13
       <p class="sub h-in"><em>Backend &amp; AI Engineer</em>, building multi-tenant FastAPI systems, low-latency RAG pipelines and human-in-the-loop AI agents.</p>
       <div class="ctas h-in"><a class="btn primary" href="#builds">Explore Projects →</a><a class="btn ghost" href="resume.pdf" download>Download Resume ↓</a></div>
     </div>
-    <div class="stage"><img id="heroChar" src="assets/chars/wave.webp" width="436" height="596" alt="Nikhil waving hello with Byte the fox wagging its tail" fetchpriority="high"></div>
   </div>
   <div class="scroll-cue mono" aria-hidden="true">SCROLL</div>
 </section>
 
-<section class="about" id="about" data-say="This is where Nikhil does his thinking. Usually about latency.">
+<section class="about" id="about" data-pose="think" data-say="This is where Nikhil does his thinking. Usually about latency.">
   <div class="wrap">
-    <div class="stage rv-char"><img src="assets/chars/think.webp" width="348" height="565" loading="lazy" alt="Nikhil thinking with his hand on his chin while Byte tilts its head"></div>
     <div class="rv">
       <div class="scene mono"><b>02</b> The architect behind the curtain</div>
       <h2>I ship AI that holds up <span class="grad">in production.</span></h2>
@@ -157,11 +215,10 @@ footer{text-align:center;padding:30px 16px 120px;color:var(--muted);font-size:13
   </div>
 </section>
 
-<section id="builds" data-say="Featured builds! Hover the cards, they glow.">
+<section id="builds" data-pose="front" data-say="Featured builds! Hover the cards, they glow.">
   <div class="builds-head rv"><div class="scene mono"><b>03</b> Featured builds</div><h2>Four builds, <span class="grad">four problems solved.</span></h2><p class="lead">Each one is public on GitHub, with its tests and CI.</p></div>
 
-  <article class="shot" data-say="RecruitOps: every tenant's data is locked down. I stand guard.">
-    <div class="stage rv-char"><img src="assets/chars/shield.webp" width="384" height="569" loading="lazy" alt="Nikhil holding a glowing shield while Byte stands guard"></div>
+  <article class="shot" data-pose="shield" data-say="RecruitOps: every tenant's data is locked down. I stand guard.">
     <div class="card rv" style="--c:#a371f7;--glow:rgba(163,113,247,.45)">
       <div class="num mono">BUILD 01 · SECURITY &amp; SCALE</div>
       <h3>RecruitOps</h3>
@@ -172,8 +229,7 @@ footer{text-align:center;padding:30px 16px 120px;color:var(--muted);font-size:13
     </div>
   </article>
 
-  <article class="shot flip" data-say="Text Improver: cache hits come back in about 20 ms. Zoom!">
-    <div class="stage rv-char"><img src="assets/chars/run.webp" width="518" height="538" loading="lazy" alt="Nikhil and Byte sprinting forward with motion lines"></div>
+  <article class="shot flip" data-pose="run" data-say="Text Improver: cache hits come back in about 20 ms. Zoom!">
     <div class="card rv" style="--c:#ff7a3d;--glow:rgba(255,122,61,.4)">
       <div class="num mono">BUILD 02 · SPEED</div>
       <h3>AI Text Improver API</h3>
@@ -185,8 +241,7 @@ footer{text-align:center;padding:30px 16px 120px;color:var(--muted);font-size:13
     </div>
   </article>
 
-  <article class="shot" data-say="Rebot: I peek at the logs, Nikhil writes the guardrails.">
-    <div class="stage rv-char"><img src="assets/chars/type.webp" width="348" height="556" loading="lazy" alt="Nikhil typing on a laptop while Byte peeks over the screen"></div>
+  <article class="shot" data-pose="type" data-say="Rebot: I peek at the logs, Nikhil writes the guardrails.">
     <div class="card rv" style="--c:#1f6feb;--glow:rgba(31,111,235,.45)">
       <div class="num mono">BUILD 03 · SAFE AI</div>
       <h3>Rebot</h3>
@@ -197,8 +252,7 @@ footer{text-align:center;padding:30px 16px 120px;color:var(--muted);font-size:13
     </div>
   </article>
 
-  <article class="shot flip" data-say="Finly: I hold the blueprint corner. Very important job.">
-    <div class="stage rv-char"><img src="assets/chars/plan.webp" width="509" height="482" loading="lazy" alt="Nikhil reading a glowing blue blueprint while Byte holds the corner"></div>
+  <article class="shot flip" data-pose="plan" data-say="Finly: I hold the blueprint corner. Very important job.">
     <div class="card rv" style="--c:#3fb950;--glow:rgba(63,185,80,.35)">
       <div class="num mono">BUILD 04 · FULL STACK</div>
       <h3>Finly</h3>
@@ -210,11 +264,10 @@ footer{text-align:center;padding:30px 16px 120px;color:var(--muted);font-size:13
   </article>
 </section>
 
-<section class="stack" id="stack" data-say="The toolbox. Nikhil says the tools matter less than the review.">
+<section class="stack" id="stack" data-pose="point" data-say="The toolbox. Nikhil says the tools matter less than the review.">
   <div class="wrap">
     <div class="top">
       <div class="rv"><div class="scene mono"><b>04</b> Technical arsenal</div><h2>The tools, and <span class="grad">how I use them.</span></h2><p class="lead">AI coding agents (Claude Code, OpenAI Codex) help me build fast. I own the spec, review every diff and let CI prove it works.</p></div>
-      <div class="stage rv-char"><img src="assets/chars/point.webp" width="374" height="565" loading="lazy" alt="Nikhil pointing toward the stack while Byte looks the same way"></div>
     </div>
     <div class="bento">
       <div class="cell c1 rv"><h4>Backend</h4><div class="chips"><span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">SQLAlchemy</span><span class="chip">Pytest</span></div></div>
@@ -226,9 +279,8 @@ footer{text-align:center;padding:30px 16px 120px;color:var(--muted);font-size:13
   </div>
 </section>
 
-<section class="finale" id="contact" data-say="That's a wrap! Say hi to Nikhil, he replies fast.">
+<section class="finale" id="contact" data-pose="clap" data-say="That's a wrap! Say hi to Nikhil, he replies fast.">
   <div class="wrap" style="width:100%">
-    <div class="stage rv-char"><img src="assets/chars/clap.webp" width="454" height="486" loading="lazy" alt="Nikhil holding a film clapperboard with Byte perched on his shoulder"></div>
     <div class="scene mono rv" style="margin-top:20px"><b>05</b> Credits</div>
     <h2 class="rv">That's a wrap. <span class="grad">Let's build something fast.</span></h2>
     <div class="contact rv">
@@ -244,7 +296,35 @@ footer{text-align:center;padding:30px 16px 120px;color:var(--muted);font-size:13
 </main>
 <footer>© 2026 Mangalampalli Nikhil Srikar</footer>
 
-<div class="mini" aria-live="polite"><div class="say" id="say">Hi! I'm Byte. Stick with me, I'll show you around.</div><div class="fox" id="fox"><img src="assets/chars/byte.webp" width="193" height="269" alt="Byte the fox, your guide"></div></div>
+<div class="actor" aria-live="polite"><div class="say" id="say">Hi! I'm Byte. Stick with us, we'll show you around.</div><div class="rig" id="rig"><svg class="duo act-wave" id="duo" viewBox="0 0 300 400" role="img" aria-label="Nikhil and Byte the fox"><defs><radialGradient id="tg"><stop offset="0" stop-color="#e0ccff"/><stop offset="1" stop-color="#a371f7" stop-opacity="0"/></radialGradient><linearGradient id="bp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f6feb" stop-opacity=".85"/><stop offset="1" stop-color="#58a6ff" stop-opacity=".55"/></linearGradient><linearGradient id="sh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#58a6ff" stop-opacity=".6"/><stop offset="1" stop-color="#a371f7" stop-opacity=".6"/></linearGradient></defs>
+<g class="motion"><path d="M14 205h52M6 235h58M22 265h40" stroke="#8b949e" stroke-width="3" stroke-linecap="round" opacity=".6"/></g>
+<g class="nik"><g class="body">
+<g class="leg-l"><path d="M112 252h18l-1 104h-16z" fill="#2e4266"/><path d="M106 356h24a6 6 0 0 1 6 6v4h-34v-4a6 6 0 0 1 4-6z" fill="#f0f3f6"/></g>
+<g class="leg-r"><path d="M135 252h18l-1 104h-16z" fill="#2e4266"/><path d="M134 356h24a6 6 0 0 1 4 6v4h-34v-4a6 6 0 0 1 6-6z" fill="#f0f3f6"/></g>
+<path d="M100 162q0-16 16-18h32q16 2 16 18l-6 96h-52z" fill="#1c2638" stroke="#2f3e5a" stroke-width="2"/>
+<path d="M114 222h36l-4 22h-28z" fill="#151d2c"/><path d="M124 150v26M140 150v26" stroke="#c9d1d9" stroke-width="2" stroke-linecap="round"/><path d="M146 172l4-8 4 8z" fill="#1f6feb"/>
+<rect x="124" y="128" width="16" height="20" rx="6" fill="#a86e4a"/><path d="M110 148q22 16 44 0" stroke="#2f3e5a" stroke-width="5" fill="none" stroke-linecap="round"/>
+<g class="head"><ellipse cx="106" cy="106" rx="5" ry="8" fill="#c98b62"/><ellipse cx="158" cy="106" rx="5" ry="8" fill="#c98b62"/><ellipse cx="132" cy="104" rx="26" ry="30" fill="#c98b62"/>
+<path d="M108 110q2 24 24 26q22-2 24-26q-6 15-24 15t-24-15z" fill="#5a3a26" opacity=".45"/>
+<path d="M104 102q-5-36 28-38q35 0 30 38q-4-15-10-19q-11 6-37 2q-8 4-11 17z" fill="#17140f"/>
+<path d="M114 92q7-4 13 0M137 92q7-4 13 0" stroke="#17140f" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+<g class="eyes"><ellipse cx="121" cy="103" rx="6" ry="7" fill="#fff"/><ellipse cx="143" cy="103" rx="6" ry="7" fill="#fff"/><g class="pupils"><circle cx="122" cy="104" r="3.6" fill="#2a1a12"/><circle cx="144" cy="104" r="3.6" fill="#2a1a12"/></g></g>
+<path d="M132 106q-3 8 0 10q3 0 4-1" stroke="#a86e4a" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M122 121q10 8 20 0" stroke="#5a2a1a" stroke-width="2.6" fill="none" stroke-linecap="round"/></g>
+<g class="prop p-laptop"><ellipse cx="132" cy="208" rx="42" ry="22" fill="#ff7a3d" opacity=".16"/><rect x="108" y="208" width="48" height="32" rx="3" fill="#8b949e"/><circle cx="132" cy="224" r="4" fill="#c9d1d9"/><rect x="100" y="240" width="64" height="5" rx="2" fill="#6e7681"/></g>
+<g class="prop p-plan"><rect x="94" y="146" width="76" height="48" rx="4" fill="url(#bp)" stroke="#79c0ff" stroke-width="2"/><path d="M102 156h26v14h-26zM134 156h28M134 164h20M102 180h60M150 172v16" stroke="#cfe6ff" stroke-width="1.5" fill="none" opacity=".85"/></g>
+<g class="arm-l"><rect x="96" y="152" width="16" height="56" rx="8" fill="#1c2638" stroke="#2f3e5a" stroke-width="2"/><g class="fa-l"><rect x="97" y="198" width="14" height="46" rx="7" fill="#1c2638" stroke="#2f3e5a" stroke-width="2"/><circle cx="104" cy="248" r="7" fill="#c98b62"/></g></g>
+<g class="arm-r"><rect x="152" y="152" width="16" height="56" rx="8" fill="#1c2638" stroke="#2f3e5a" stroke-width="2"/><g class="fa-r"><rect x="153" y="198" width="14" height="46" rx="7" fill="#1c2638" stroke="#2f3e5a" stroke-width="2"/><circle cx="160" cy="248" r="7" fill="#c98b62"/></g></g>
+<g class="prop p-shield"><path d="M35 150l28 10v26q0 22-28 34q-28-12-28-34v-26z" fill="url(#sh)" stroke="#a5d6ff" stroke-width="2.5"/><path d="M35 166v38M21 182h28" stroke="#e6edf3" stroke-width="2" opacity=".7"/></g>
+<g class="prop p-clap"><rect x="16" y="92" width="44" height="30" rx="2" fill="#161b22" stroke="#e6edf3" stroke-width="2"/><path d="M22 104h32M22 112h20" stroke="#8b949e" stroke-width="2"/><g class="clap-top"><rect x="16" y="82" width="44" height="9" fill="#e6edf3"/><path d="M22 82l6 9M34 82l6 9M46 82l6 9" stroke="#161b22" stroke-width="3"/></g></g>
+<g class="prop p-q"><circle cx="180" cy="64" r="15" fill="#e6edf3"/><circle cx="166" cy="86" r="4" fill="#e6edf3"/><text x="180" y="70" text-anchor="middle" font-size="18" font-weight="800" fill="#0d1117" font-family="system-ui,sans-serif">?</text></g>
+</g></g>
+<g class="fox"><g class="tail"><path d="M250 352q40-6 40-44q-2-22-16-30q4 26-10 44q-8 10-14 30z" fill="#f07a2c"/><path d="M290 308q-2-22-16-30q7 12 5 25z" fill="#fbe9d2"/></g>
+<path d="M212 360q-6-40 20-56q26 16 22 56z" fill="#f07a2c"/><path d="M222 358q-2-30 10-44q12 14 10 44z" fill="#fbe9d2"/>
+<ellipse cx="224" cy="362" rx="7" ry="4" fill="#2a1a12"/><ellipse cx="242" cy="362" rx="7" ry="4" fill="#2a1a12"/>
+<g class="fhead"><path d="M210 284l-4-30 20 18zM254 284l4-30-20 18z" fill="#f07a2c"/><path d="M211 279l-2-17 10 10zM253 279l2-17-10 10z" fill="#2a1a12"/>
+<path d="M206 284q0-22 26-22t26 22q-2 18-26 30q-24-12-26-30z" fill="#f07a2c"/><path d="M210 290q8 6 22 22q14-16 22-22q-6 14-22 22q-16-8-22-22z" fill="#fbe9d2"/>
+<ellipse cx="222" cy="285" rx="4.5" ry="5.5" fill="#2a1a12"/><ellipse cx="242" cy="285" rx="4.5" ry="5.5" fill="#2a1a12"/><circle cx="223.5" cy="283" r="1.5" fill="#fff"/><circle cx="243.5" cy="283" r="1.5" fill="#fff"/><ellipse cx="232" cy="302" rx="3.5" ry="2.6" fill="#2a1a12"/></g>
+<path d="M218 312q14 8 28 0" stroke="#a371f7" stroke-width="3.5" fill="none" stroke-linecap="round"/><circle class="tagglow" cx="232" cy="318" r="9" fill="url(#tg)"/><circle cx="232" cy="318" r="3.2" fill="#e0ccff"/></g></svg></div></div>
 
 <script src="vendor/gsap.min.js"></script>
 <script src="vendor/ScrollTrigger.min.js"></script>
@@ -252,22 +332,43 @@ footer{text-align:center;padding:30px 16px 120px;color:var(--muted);font-size:13
 <script>
 (()=>{
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
-const sayEl=document.getElementById("say"),fox=document.getElementById("fox");
+const sayEl=document.getElementById("say"),duo=document.getElementById("duo"),rig=document.getElementById("rig");
 const motion=!!window.gsap&&!reduce;
 let last="";
 const say=t=>{if(!t||t===last)return;last=t;
   if(!motion){sayEl.textContent=t;return}
   gsap.timeline().to(sayEl,{scale:.85,opacity:0,duration:.15,onComplete:()=>sayEl.textContent=t})
    .to(sayEl,{scale:1,opacity:1,duration:.45,ease:"back.out(2.4)"})
-   .fromTo(fox,{y:0},{y:-14,duration:.18,yoyo:true,repeat:1,ease:"power2.out"},0);};
+   .fromTo(rig,{y:0},{y:-12,duration:.18,yoyo:true,repeat:1,ease:"power2.out"},0);};
+let cur="wave",fx="",busy=false,running=false;
+const paint=a=>duo.setAttribute("class","duo act-"+a+(fx?" "+fx:""));
+const SPOT={wave:0,think:-18,front:0,shield:-12,run:0,type:-8,plan:0,point:-26,clap:0};
+const setPose=p=>{if(!p||p===cur)return;cur=p;
+  if(!motion||innerWidth<861){paint(p);return}
+  busy=true;paint("walk");
+  gsap.to(rig,{xPercent:SPOT[p]||0,duration:.9,ease:"power2.inOut",onComplete:()=>{busy=false;if(!running)paint(cur)}});};
 // Byte follows the scene in the middle of the screen
 const scenes=[...document.querySelectorAll("[data-say]")];
-const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)say(e.target.dataset.say)})},{rootMargin:"-50% 0px -50% 0px"});
+const active=new Set();
+const io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?active.add(e.target):active.delete(e.target));
+  const cur=scenes.filter(x=>active.has(x)).pop();if(cur){say(cur.dataset.say);setPose(cur.dataset.pose)}},{rootMargin:"-50% 0px -50% 0px"});
 scenes.forEach(s=>io.observe(s));
 if(!motion)return;
 gsap.registerPlugin(ScrollTrigger);
 const lenis=new Lenis({lerp:.1,smoothWheel:true});window.__lenis=lenis;
-lenis.on("scroll",ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
+lenis.on("scroll",ScrollTrigger.update);
+// scroll fast and they break into a run
+let rt;lenis.on("scroll",({velocity})=>{if(Math.abs(velocity)>16&&!running&&!busy){running=true;paint("run")}clearTimeout(rt);rt=setTimeout(()=>{if(running){running=false;if(!busy)paint(cur)}},260)});
+// little idle moments
+const FX={look:"fx-look",spin:"fx-spin",laugh:"fx-laugh",stretch:"fx-stretch",sniff:"fx-sniff"};
+const doFx=(f,ms=1700)=>{if(running||busy||fx)return;fx=f;paint(cur);setTimeout(()=>{fx="";paint(cur)},ms)};
+setInterval(()=>{if(document.hidden)return;let opts=["fx-look","fx-laugh","fx-sniff"];
+  if(!["clap","plan","point"].includes(cur))opts.push("fx-spin");if(["front","wave","run"].includes(cur))opts.push("fx-stretch");
+  doFx(opts[Math.floor(Math.random()*opts.length)])},6500);
+// click them for a trick
+rig.addEventListener("click",()=>{fx="";doFx("fx-spin fx-laugh",1200);say("Wheee! Do that again.")});
+// they react when you hover a project
+if(matchMedia("(pointer:fine)").matches)document.querySelectorAll(".card,.cell").forEach(c=>{c.addEventListener("mouseenter",()=>{if(!busy&&!running)paint("point")});c.addEventListener("mouseleave",()=>{if(!busy&&!running)paint(cur)})});gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
 document.querySelectorAll('a[href^="#"]:not([href="#"])').forEach(a=>a.addEventListener("click",e=>{const t=document.querySelector(a.getAttribute("href"));if(t){e.preventDefault();lenis.scrollTo(t,{offset:-20,duration:1.6})}}));
 gsap.to("#progress",{scaleX:1,ease:"none",scrollTrigger:{start:0,end:"max",scrub:.3}});
 // opening shot: letterbox, title rises, characters slide in
@@ -276,13 +377,13 @@ gsap.timeline({defaults:{ease:"expo.out"}})
  .to(".bar",{scaleY:0,duration:1.4,ease:"power3.inOut"},.2)
  .from(".hero h1 .ln span",{yPercent:110,duration:1.2,stagger:.12},.6)
  .from(".h-in",{y:24,opacity:0,duration:1,stagger:.12},.9)
- .from("#heroChar",{x:120,opacity:0,scale:.92,duration:1.4},.7)
- .from(".mini",{y:80,opacity:0,duration:.9,ease:"back.out(1.6)"},1.6);
+ .from("#rig",{x:140,opacity:0,duration:1.4},.7)
+ .from(".actor .say",{y:30,opacity:0,duration:.9,ease:"back.out(1.6)"},1.6);
 // hero character follows the cursor a little
-const hc=document.getElementById("heroChar");
+const hc=duo,pupils=duo.querySelector(".pupils");
 if(matchMedia("(pointer:fine)").matches){
   const qx=gsap.quickTo(hc,"x",{duration:.8,ease:"power3"}),qy=gsap.quickTo(hc,"y",{duration:.8,ease:"power3"}),qr=gsap.quickTo(hc,"rotation",{duration:.8,ease:"power3"});
-  addEventListener("pointermove",e=>{const dx=e.clientX/innerWidth-.5,dy=e.clientY/innerHeight-.5;qx(dx*24);qy(dy*14);qr(dx*3)});
+  addEventListener("pointermove",e=>{const dx=e.clientX/innerWidth-.5,dy=e.clientY/innerHeight-.5;qx(dx*16);qy(dy*8);qr(dx*2);pupils.style.transform=`translate(${(dx*5).toFixed(1)}px,${(dy*4).toFixed(1)}px)`});
 }
 gsap.to(".hero .wrap",{yPercent:-12,opacity:.2,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:.5}});
 gsap.to(".beam",{rotation:24,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:1}});
