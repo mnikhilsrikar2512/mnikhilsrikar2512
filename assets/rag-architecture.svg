@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="300" viewBox="0 0 1000 300">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#60A5FA"/>
+    </marker>
+  </defs>
+  <rect width="1000" height="300" rx="16" fill="#0F172A"/>
+  <g font-family="Segoe UI, Helvetica Neue, Arial, sans-serif">
+    <text x="32" y="40" fill="#F8FAFC" font-size="18" font-weight="700">Wiki RAG App: how a question gets a grounded answer</text>
+
+    <text x="32" y="80" fill="#94A3B8" font-size="12" font-weight="700" letter-spacing="2">INGESTION (OFFLINE)</text>
+    <g font-size="14" font-weight="600" fill="#E2E8F0" text-anchor="middle">
+      <rect x="32" y="94" width="160" height="50" rx="10" fill="#1E293B" stroke="#334155"/>
+      <text x="112" y="124">Wikipedia pages</text>
+      <rect x="252" y="94" width="160" height="50" rx="10" fill="#1E293B" stroke="#334155"/>
+      <text x="332" y="124">Chunk text</text>
+      <rect x="472" y="94" width="200" height="50" rx="10" fill="#1E293B" stroke="#334155"/>
+      <text x="572" y="124">Sentence-Transformers</text>
+      <rect x="732" y="94" width="236" height="50" rx="10" fill="#1E3A8A" stroke="#3B82F6"/>
+      <text x="850" y="124">FAISS vector index</text>
+    </g>
+    <g stroke="#60A5FA" stroke-width="2" marker-end="url(#a)">
+      <line x1="192" y1="119" x2="250" y2="119"/>
+      <line x1="412" y1="119" x2="470" y2="119"/>
+      <line x1="672" y1="119" x2="730" y2="119"/>
+    </g>
+
+    <text x="32" y="186" fill="#94A3B8" font-size="12" font-weight="700" letter-spacing="2">QUERY (ONLINE)</text>
+    <g font-size="14" font-weight="600" fill="#E2E8F0" text-anchor="middle">
+      <rect x="32" y="200" width="160" height="50" rx="10" fill="#1E293B" stroke="#334155"/>
+      <text x="112" y="230">User question</text>
+      <rect x="252" y="200" width="160" height="50" rx="10" fill="#1E293B" stroke="#334155"/>
+      <text x="332" y="230">Embed query</text>
+      <rect x="472" y="200" width="200" height="50" rx="10" fill="#1E293B" stroke="#334155"/>
+      <text x="572" y="230">Top-k similarity search</text>
+      <rect x="732" y="200" width="236" height="50" rx="10" fill="#4C1D95" stroke="#8B5CF6"/>
+      <text x="850" y="230">LLM + context → answer</text>
+    </g>
+    <g stroke="#60A5FA" stroke-width="2" marker-end="url(#a)">
+      <line x1="192" y1="225" x2="250" y2="225"/>
+      <line x1="412" y1="225" x2="470" y2="225"/>
+      <line x1="672" y1="225" x2="730" y2="225"/>
+      <path d="M850 146 L850 170 L600 170 L600 198" fill="none" stroke-dasharray="5 4"/>
+    </g>
+    <text x="700" y="164" fill="#64748B" font-size="12" text-anchor="middle">search index</text>
+    <text x="32" y="282" fill="#64748B" font-size="12">Python · FAISS · Sentence-Transformers · LLM · Streamlit</text>
+  </g>
+</svg>

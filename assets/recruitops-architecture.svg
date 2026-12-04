@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="340" viewBox="0 0 1000 340">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#60A5FA"/>
+    </marker>
+  </defs>
+  <rect width="1000" height="340" rx="16" fill="#0F172A"/>
+  <g font-family="Segoe UI, Helvetica Neue, Arial, sans-serif">
+    <text x="32" y="40" fill="#F8FAFC" font-size="18" font-weight="700">RecruitOps: multi-tenant platform with human-in-the-loop AI agents</text>
+
+    <g font-size="13" font-weight="600" fill="#E2E8F0" text-anchor="middle">
+      <rect x="32" y="70" width="170" height="54" rx="10" fill="#1E293B" stroke="#334155"/>
+      <text x="117" y="94">HTML/JS frontend</text>
+      <text x="117" y="112" font-size="11" fill="#94A3B8" font-weight="400">100+ pages · guided tour</text>
+      <rect x="32" y="140" width="170" height="54" rx="10" fill="#1E293B" stroke="#334155"/>
+      <text x="117" y="164">Caddy / Nginx</text>
+      <text x="117" y="182" font-size="11" fill="#94A3B8" font-weight="400">TLS · security headers</text>
+    </g>
+
+    <rect x="252" y="62" width="440" height="200" rx="12" fill="#0B2545" stroke="#3B82F6"/>
+    <text x="472" y="86" fill="#93C5FD" font-size="15" font-weight="700" text-anchor="middle">FastAPI backend</text>
+    <g font-size="12" font-weight="600" fill="#E2E8F0" text-anchor="middle">
+      <rect x="268" y="100" width="200" height="32" rx="8" fill="#1E293B" stroke="#334155"/>
+      <text x="368" y="121">Tenant isolation (data layer)</text>
+      <rect x="476" y="100" width="200" height="32" rx="8" fill="#1E293B" stroke="#334155"/>
+      <text x="576" y="121">Per-action RBAC + field masking</text>
+      <rect x="268" y="140" width="200" height="32" rx="8" fill="#1E293B" stroke="#334155"/>
+      <text x="368" y="161">JWT sessions · MFA · lockout</text>
+      <rect x="476" y="140" width="200" height="32" rx="8" fill="#1E293B" stroke="#334155"/>
+      <text x="576" y="161">Pipeline · offers · approvals</text>
+      <rect x="268" y="180" width="408" height="34" rx="8" fill="#2E1065" stroke="#8B5CF6"/>
+      <text x="472" y="202" fill="#DDD6FE">AI agents: resume screener · daily brief · inbox triage</text>
+      <text x="472" y="240" font-size="11" fill="#94A3B8" font-weight="400">Agents propose → a human accepts or rejects → every run is audited</text>
+    </g>
+
+    <g text-anchor="middle">
+      <ellipse cx="850" cy="86" rx="100" ry="16" fill="#4C1D2E" stroke="#F43F5E"/>
+      <path d="M750 86 V170 A100 16 0 0 0 950 170 V86" fill="#3F1D2B" stroke="#F43F5E"/>
+      <ellipse cx="850" cy="86" rx="100" ry="16" fill="#4C1D2E" stroke="#F43F5E"/>
+      <text x="850" y="128" fill="#F8FAFC" font-size="15" font-weight="700">SQL Server</text>
+      <text x="850" y="148" fill="#FDA4AF" font-size="11">versioned SQL migrations</text>
+      <rect x="750" y="200" width="200" height="54" rx="10" fill="#052E1C" stroke="#10B981"/>
+      <text x="850" y="223" fill="#F8FAFC" font-size="13" font-weight="700">Monitoring &amp; alerts</text>
+      <text x="850" y="241" fill="#6EE7B7" font-size="11">error budget · latency · uptime</text>
+    </g>
+
+    <g stroke="#60A5FA" stroke-width="2" marker-end="url(#a)" fill="none">
+      <line x1="202" y1="97" x2="250" y2="115"/>
+      <line x1="202" y1="167" x2="250" y2="152"/>
+      <line x1="692" y1="128" x2="748" y2="128"/>
+      <line x1="692" y1="226" x2="748" y2="226"/>
+    </g>
+
+    <rect x="32" y="282" width="936" height="38" rx="10" fill="#111C33" stroke="#334155"/>
+    <text x="500" y="306" fill="#CBD5E1" font-size="13" text-anchor="middle">CI on every PR: backend tests against a throwaway SQL Server · OpenAPI contract check · browser sweep of every page and role</text>
+  </g>
+</svg>
