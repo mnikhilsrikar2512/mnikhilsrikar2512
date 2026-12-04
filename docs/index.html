@@ -56,7 +56,7 @@ h2{font-size:clamp(36px,6.4vw,92px);line-height:.98;letter-spacing:-.035em;font-
 .status i{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(63,185,80,.7);animation:ping 2s infinite}
 @keyframes ping{70%{box-shadow:0 0 0 10px rgba(63,185,80,0)}100%{box-shadow:0 0 0 0 rgba(63,185,80,0)}}
 .hero h1{font-size:clamp(64px,15vw,230px);line-height:.86;letter-spacing:-.055em;font-weight:800;margin:26px 0 30px;perspective:800px}
-.hero h1 .ch{display:inline-block;transform-origin:50% 100%}
+.hero h1 .ch{display:inline-block;transform-origin:50% 100%}.hero h1{text-transform:uppercase}
 .hero h1 .l1,.hero h1 .l2{display:inline-block}
 .hero h1 .l2{padding-left:clamp(0px,8vw,140px)}
 .hero .bottom{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:end}
@@ -328,11 +328,46 @@ h2{font-size:clamp(30px,4.4vw,64px)}
 .next small{font:700 10px/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.3em;color:#ffd166}.next a{color:#ffd166;font-weight:700}
 .clip{height:100%;width:auto;max-width:100%;-webkit-mask:radial-gradient(ellipse 70% 80% at 50% 55%,#000 60%,transparent 100%);mask:radial-gradient(ellipse 70% 80% at 50% 55%,#000 60%,transparent 100%)}
 @media(prefers-reduced-motion:reduce){.speed{animation:none}.impact{display:none}}
+
+/* placeholder */
+/* Architect scenes 02-08 */
+.about{position:relative}.about::before{content:"";position:absolute;left:0;top:12%;width:38%;height:64%;opacity:.16;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Cg fill='none' stroke-width='2'%3E%3Cpolyline stroke='%23d29922' points='0,220 40,190 80,200 120,150 160,160 200,110 240,120 280,70 320,80 360,40 400,50'/%3E%3Cpolyline stroke='%23a371f7' points='0,260 40,240 80,250 120,210 160,215 200,180 240,190 280,150 320,160 360,120 400,125'/%3E%3C/g%3E%3Cg fill='%23d29922' opacity='.6'%3E%3Crect x='10' y='270' width='14' height='30'/%3E%3Crect x='40' y='250' width='14' height='50'/%3E%3Crect x='70' y='260' width='14' height='40'/%3E%3Crect x='100' y='230' width='14' height='70'/%3E%3Crect x='130' y='240' width='14' height='60'/%3E%3C/g%3E%3C/svg%3E") left center/contain no-repeat;-webkit-mask:linear-gradient(90deg,#000 40%,transparent);mask:linear-gradient(90deg,#000 40%,transparent)}
+.switch .tabs button{display:flex;flex-direction:column;justify-content:flex-start}.switch .tabs button::before{content:"";display:block;height:clamp(16px,3.2vh,36px);margin-bottom:8px;border-radius:5px 5px 2px 2px;border:1px solid #ffffff1f;background:repeating-linear-gradient(180deg,#ffffff10 0 2px,transparent 2px 7px),linear-gradient(180deg,#ffffff12,#ffffff03);transition:background .4s,box-shadow .4s}
+.switch .tabs button.on::before{background:repeating-linear-gradient(180deg,#ffffff40 0 2px,transparent 2px 7px),linear-gradient(180deg,#1f6feb,#ff7a3d);box-shadow:0 0 22px #1f6feb99,0 6px 18px #ff7a3d55}
+.switch{position:relative}.switch.beam::after{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,#1f6feb,#ff7a3d,transparent);animation:beam .8s var(--ease) forwards;pointer-events:none}
+@keyframes beam{from{transform:translateX(-100%);opacity:1}to{transform:translateX(100%);opacity:0}}
+.proj .tl{font-size:11.5px;letter-spacing:.04em;color:var(--c,#58a6ff);margin:-4px 0 10px;line-height:1.5}
+.laser path{stroke:#f85149;stroke-width:1;stroke-dasharray:3 4;opacity:.6;animation:flow 1.6s linear infinite}
+#d-ti{background:repeating-radial-gradient(ellipse at 50% 50%,transparent 0 38px,rgba(255,122,61,.06) 38px 40px)}
+#d-fi{background-image:linear-gradient(rgba(88,166,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(88,166,255,.07) 1px,transparent 1px);background-size:20px 20px}
+#d-rb code{font:500 11px "JetBrains Mono",monospace;color:#7ee787}
+.step[data-g]{cursor:pointer;border-radius:10px;outline-offset:6px}.step h4 small{display:block;font:600 10px/1 "JetBrains Mono",monospace;letter-spacing:.18em;color:var(--muted);margin-bottom:6px}
+.step::before{content:"";position:absolute;left:13px;top:-40px;width:2px;height:50px;background:linear-gradient(0deg,#58a6ff,transparent);opacity:0;transform:scaleY(.2);transform-origin:bottom;transition:.5s var(--ease)}.step.on::before{opacity:1;transform:none}
+.clap{display:inline-flex;margin:0 0 14px;padding:9px 14px;border-radius:10px;border:1px solid #ff7a3d66;background:#1a0f08;color:#ffb38a;font-size:12px;letter-spacing:.06em;cursor:pointer;transition:transform .2s}.clap:hover{transform:translateY(-2px)}.clap.snap{animation:snap .35s var(--ease)}
+@keyframes snap{30%{transform:rotate(-6deg) scale(1.06)}60%{transform:rotate(3deg)}}
+.finale{position:relative}.finale .embers{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 15% 0,rgba(255,122,61,.14),transparent 45%),radial-gradient(ellipse at 85% 0,rgba(31,111,235,.16),transparent 45%)}
+.finale .embers::after{content:"";position:absolute;inset:0;background-image:radial-gradient(2px 2px at 20% 90%,#ff7a3d,transparent),radial-gradient(1.5px 1.5px at 40% 80%,#ffb38a,transparent),radial-gradient(2px 2px at 65% 95%,#ff7a3d,transparent),radial-gradient(1.5px 1.5px at 85% 85%,#58a6ff,transparent),radial-gradient(1px 1px at 55% 70%,#ffb38a,transparent);animation:embers 7s linear infinite;opacity:.8}
+@keyframes embers{from{transform:translateY(0);opacity:.9}to{transform:translateY(-60%);opacity:0}}
+@media(min-width:901px) and (max-height:820px){.switch .tabs button::before{height:12px;margin-bottom:5px}.clap{margin-bottom:6px;padding:7px 12px}}
+@media(prefers-reduced-motion:reduce){.laser path,.finale .embers::after,.switch.beam::after,.clap.snap{animation:none}}
+/* Architect: parallax layers, cinema bars, cutscene */
+.lay{position:absolute;inset:0;pointer-events:none;transform:translate3d(calc(var(--hx,0)*var(--d)),calc(var(--hy,0)*var(--d)),0)}
+.lay.far{--d:-10px;display:grid;place-items:center;opacity:.12}.lay.far .ring{width:min(92vh,880px);animation:spin 120s linear infinite}
+.lay.mid{--d:-22px;top:auto;height:min(34vh,300px)}.lay.mid .sky{width:100%;height:100%;display:block}
+.fiber{fill:none;stroke:#58a6ff;stroke-width:1.6;stroke-dasharray:6 22;opacity:.55;animation:flow 3.2s linear infinite}.fiber:nth-child(2n){stroke:#a371f7;animation-duration:4.4s}
+.hero.surge .fiber{stroke:#1f6feb;stroke-width:2.6;opacity:1;animation-duration:.6s;filter:drop-shadow(0 0 6px #1f6feb)}
+.lay.near{--d:-40px;background-image:radial-gradient(1.5px 1.5px at 12% 30%,#fff8,transparent),radial-gradient(1px 1px at 68% 22%,#fff6,transparent),radial-gradient(2px 2px at 82% 64%,#ffb27a55,transparent),radial-gradient(1px 1px at 34% 72%,#fff5,transparent),radial-gradient(1.5px 1.5px at 52% 48%,#58a6ff66,transparent);animation:motes 18s linear infinite}
+.hero-sprite{--rimglow:0 0 60px #1f6feb33;aspect-ratio:470/539}.hero .wrap,.hero .say,.hero-sprite{z-index:2}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes flow{to{stroke-dashoffset:-56}}@keyframes motes{to{background-position:0 -200px}}
+.role small{display:block;margin-top:6px;font:600 clamp(12px,1.05vw,15px)/1.3 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.06em;color:var(--muted)}
+.cbar{position:fixed;left:0;right:0;height:0;background:#000;z-index:84;pointer-events:none;transition:height .45s var(--ease)}.cbar.t{top:0}.cbar.b{bottom:0}
+body.cine .cbar{height:clamp(28px,8vh,72px);pointer-events:auto;cursor:pointer}
+@media(prefers-reduced-motion:reduce){.lay.far .ring,.fiber,.lay.near{animation:none}.cbar{transition:none}}
 </style>
 </head>
 <body class="no-js">
 <script>document.body.classList.remove("no-js")</script>
-<div class="opening" id="opening"><div class="lb t"></div><div class="lb b"></div><div class="cold" aria-hidden="true"><p class="subline" id="coldSub"></p></div><div class="tcard" id="tcard" aria-hidden="true"><div class="speed"></div><div class="tc-in"><small>EPISODE 01</small><h2>ZERO BLOAT</h2><p>The Production Cut</p></div></div><button class="skip mono" id="skip" type="button">SKIP INTRO ›</button></div>
+<div class="opening" id="opening"><div class="lb t"></div><div class="lb b"></div><div class="cold" aria-hidden="true"><p class="subline" id="coldSub"></p></div><div class="tcard" id="tcard" aria-hidden="true"><div class="speed"></div><div class="tc-in"><small>EPISODE 01</small><h2>ZERO BLOAT</h2><p>The Production Architect</p></div></div><button class="skip mono" id="skip" type="button">SKIP INTRO ›</button></div>
 <div class="acts" id="acts" aria-hidden="true"><div class="seg"><span>Prologue</span><i><b></b></i></div><div class="seg"><span>Act I · Origin</span><i><b></b></i></div><div class="seg"><span>Act II · Builds</span><i><b></b></i></div><div class="seg"><span>Act III · Craft</span><i><b></b></i></div><div class="seg"><span>Act IV · Wrap</span><i><b></b></i></div></div>
 <div class="grain" aria-hidden="true"></div><div class="vignette" aria-hidden="true"></div>
 <div class="cursor" id="cursor" aria-hidden="true"></div>
@@ -347,15 +382,16 @@ h2{font-size:clamp(30px,4.4vw,64px)}
 <section class="hero" id="top">
   <canvas id="net" aria-hidden="true"></canvas>
   <div class="aura a1" aria-hidden="true"></div><div class="aura a2" aria-hidden="true"></div>
-  <div class="say" role="note"><b>BYTE</b>Psst, looking for someone who ships real AI systems, not just notebook demos?</div>
-  <div class="sprite hero-sprite"><div class="par"><img src="assets/sprites/duo_01.webp" width="470" height="539" alt="Nikhil waving hello with Byte the fox" fetchpriority="high" decoding="async"></div></div>
+  <div class="lay far" aria-hidden="true"><svg class="ring" viewBox="0 0 800 800"><path d="M740 400L731 476M731 476L706 548M706 548L666 612M666 612L612 666M612 666L548 706M548 706L476 731M476 731L400 740M400 740L324 731M324 731L252 706M252 706L188 666M188 666L134 612M134 612L94 548M94 548L69 476M69 476L60 400M60 400L69 324M69 324L94 252M94 252L134 188M134 188L188 134M188 134L252 94M252 94L324 69M324 69L400 60M400 60L476 69M476 69L548 94M548 94L612 134M612 134L666 188M666 188L706 252M706 252L731 324M731 324L740 400M606 442L574 517M574 517L516 575M516 575L440 606M440 606L358 606M358 606L283 574M283 574L225 516M225 516L194 440M194 440L194 358M194 358L226 283M226 283L284 225M284 225L360 194M360 194L442 194M442 194L517 226M517 226L575 284M575 284L606 360M606 360L606 442M740 400L606 442M706 548L574 517M612 666L516 575M476 731L440 606M324 731L358 606M188 666L283 574M94 548L225 516M60 400L194 358M94 252L226 283M188 134L284 225M324 69L360 194M476 69L442 194M612 134L517 226M706 252L575 284M606 442L283 574M440 606L194 358M225 516L360 194M226 283L575 284M442 194L574 517M606 360L358 606" stroke="#1f6feb" stroke-width="1.2" fill="none"/><circle cx="740" cy="400" r="4" fill="#a371f7"/><circle cx="731" cy="476" r="2.4" fill="#58a6ff"/><circle cx="706" cy="548" r="2.4" fill="#58a6ff"/><circle cx="666" cy="612" r="2.4" fill="#a371f7"/><circle cx="612" cy="666" r="4" fill="#58a6ff"/><circle cx="548" cy="706" r="2.4" fill="#58a6ff"/><circle cx="476" cy="731" r="2.4" fill="#a371f7"/><circle cx="400" cy="740" r="2.4" fill="#58a6ff"/><circle cx="324" cy="731" r="4" fill="#58a6ff"/><circle cx="252" cy="706" r="2.4" fill="#a371f7"/><circle cx="188" cy="666" r="2.4" fill="#58a6ff"/><circle cx="134" cy="612" r="2.4" fill="#58a6ff"/><circle cx="94" cy="548" r="4" fill="#a371f7"/><circle cx="69" cy="476" r="2.4" fill="#58a6ff"/><circle cx="60" cy="400" r="2.4" fill="#58a6ff"/><circle cx="69" cy="324" r="2.4" fill="#a371f7"/><circle cx="94" cy="252" r="4" fill="#58a6ff"/><circle cx="134" cy="188" r="2.4" fill="#58a6ff"/><circle cx="188" cy="134" r="2.4" fill="#a371f7"/><circle cx="252" cy="94" r="2.4" fill="#58a6ff"/><circle cx="324" cy="69" r="4" fill="#58a6ff"/><circle cx="400" cy="60" r="2.4" fill="#a371f7"/><circle cx="476" cy="69" r="2.4" fill="#58a6ff"/><circle cx="548" cy="94" r="2.4" fill="#58a6ff"/><circle cx="612" cy="134" r="4" fill="#a371f7"/><circle cx="666" cy="188" r="2.4" fill="#58a6ff"/><circle cx="706" cy="252" r="2.4" fill="#58a6ff"/><circle cx="731" cy="324" r="2.4" fill="#a371f7"/><circle cx="606" cy="442" r="4" fill="#58a6ff"/><circle cx="574" cy="517" r="2.4" fill="#58a6ff"/><circle cx="516" cy="575" r="2.4" fill="#a371f7"/><circle cx="440" cy="606" r="2.4" fill="#58a6ff"/><circle cx="358" cy="606" r="4" fill="#58a6ff"/><circle cx="283" cy="574" r="2.4" fill="#a371f7"/><circle cx="225" cy="516" r="2.4" fill="#58a6ff"/><circle cx="194" cy="440" r="2.4" fill="#58a6ff"/><circle cx="194" cy="358" r="4" fill="#a371f7"/><circle cx="226" cy="283" r="2.4" fill="#58a6ff"/><circle cx="284" cy="225" r="2.4" fill="#58a6ff"/><circle cx="360" cy="194" r="2.4" fill="#a371f7"/><circle cx="442" cy="194" r="4" fill="#58a6ff"/><circle cx="517" cy="226" r="2.4" fill="#58a6ff"/><circle cx="575" cy="284" r="2.4" fill="#a371f7"/><circle cx="606" cy="360" r="2.4" fill="#58a6ff"/><g font-family="JetBrains Mono,monospace" font-size="15" fill="#a371f7"><text x="762" y="400" text-anchor="middle">POST /v1/query</text><text x="656" y="656" text-anchor="middle">GET /tenants</text><text x="400" y="762" text-anchor="middle">/embed</text><text x="144" y="656" text-anchor="middle">/agents/run</text><text x="38" y="400" text-anchor="middle">RAG</text><text x="144" y="144" text-anchor="middle">FAISS</text><text x="400" y="38" text-anchor="middle">JWT</text><text x="656" y="144" text-anchor="middle">p95 &lt;400ms</text></g></svg></div><div class="lay mid" aria-hidden="true"><svg class="sky" viewBox="0 0 1600 300" preserveAspectRatio="xMidYMax slice"><path d="M0 300 L0 240L40 240L40 210L70 210L70 230L120 230L120 150L123 120L126 110L129 120L132 150L132 180L152 180L152 180Q182 130 212 180L212 180L232 180L232 150L235 120L238 110L241 120L244 150L244 220L280 220L280 190L304 190L304 234L348 234L348 230Q373 195 398 230L398 228L428 228L428 205L468 205L468 240L494 240L494 270L914 270L914 220L944 220L944 160L984 160L984 190L1010 190L1010 160L1018 160L1018 120L1026 120L1026 70L1032 50L1038 70L1038 120L1046 120L1046 160L1054 160L1054 130L1104 130L1104 170L1138 170L1138 90L1198 90L1198 150L1226 150L1226 110L1272 110L1272 180L1310 180L1310 140L1362 140L1362 210L1392 210L1392 190L1462 190L1462 230L1502 230L1502 250L1562 250L1562 300L1600 300Z" fill="#0a0e17" stroke="#1d2433"/><path d="M494 270L534 200Q704 262 874 200L914 270" stroke="#30363d" stroke-width="3" fill="none"/><g fill="#ffb27a" opacity=".5"><rect x="1143" y="290" width="3" height="3"/><rect x="1457" y="231" width="3" height="3"/><rect x="1278" y="292" width="3" height="3"/><rect x="1385" y="289" width="3" height="3"/><rect x="967" y="292" width="3" height="3"/><rect x="913" y="275" width="3" height="3"/><rect x="1165" y="285" width="3" height="3"/><rect x="1139" y="239" width="3" height="3"/><rect x="1381" y="284" width="3" height="3"/><rect x="1462" y="275" width="3" height="3"/><rect x="1306" y="234" width="3" height="3"/><rect x="1137" y="234" width="3" height="3"/><rect x="1435" y="264" width="3" height="3"/><rect x="915" y="223" width="3" height="3"/><rect x="1063" y="290" width="3" height="3"/><rect x="943" y="253" width="3" height="3"/><rect x="931" y="249" width="3" height="3"/><rect x="1384" y="291" width="3" height="3"/><rect x="1296" y="269" width="3" height="3"/><rect x="1304" y="288" width="3" height="3"/><rect x="1355" y="232" width="3" height="3"/><rect x="1274" y="227" width="3" height="3"/><rect x="936" y="232" width="3" height="3"/><rect x="1406" y="242" width="3" height="3"/><rect x="1164" y="270" width="3" height="3"/><rect x="1208" y="268" width="3" height="3"/><rect x="1419" y="264" width="3" height="3"/><rect x="1487" y="259" width="3" height="3"/><rect x="1446" y="289" width="3" height="3"/><rect x="1317" y="289" width="3" height="3"/><rect x="1137" y="258" width="3" height="3"/><rect x="929" y="250" width="3" height="3"/><rect x="1520" y="235" width="3" height="3"/><rect x="1234" y="284" width="3" height="3"/><rect x="1485" y="287" width="3" height="3"/><rect x="1006" y="242" width="3" height="3"/><rect x="1487" y="249" width="3" height="3"/><rect x="1191" y="230" width="3" height="3"/><rect x="964" y="276" width="3" height="3"/><rect x="1395" y="226" width="3" height="3"/><rect x="1252" y="223" width="3" height="3"/><rect x="1320" y="234" width="3" height="3"/><rect x="920" y="252" width="3" height="3"/><rect x="1337" y="268" width="3" height="3"/><rect x="1021" y="220" width="3" height="3"/></g><g class="fibers"><path class="fiber" d="M-20 210C400 140 800 280 1620 180"/><path class="fiber" d="M-20 245C400 205 800 285 1620 185"/><path class="fiber" d="M-20 185C400 95 800 275 1620 175"/><path class="fiber" d="M-20 265C400 235 800 295 1620 245"/></g></svg></div><div class="lay near" aria-hidden="true"></div>
+  <div class="say" role="note"><b>BYTE</b>Hey! Welcome to the studio. Most AI demos break the second real users touch them. Want to see how Nikhil builds the ones that don't?</div>
+  <div class="sprite hero-sprite"><div class="par"><div class="pose main"><img src="assets/sprites/duo_01.webp" width="470" height="539" alt="Nikhil waving hello with Byte the fox" fetchpriority="high" decoding="async"></div><div class="pose alt"><img src="assets/sprites/duo_09.webp" alt="" loading="lazy" decoding="async"></div></div></div>
   <div class="wrap">
-    <div class="status h-in"><i></i>00 / Opening frame · open to new roles</div>
+    <div class="status h-in"><i></i>00 / Prologue · The signal in the noise</div>
     <h1 aria-label="Mangalampalli Nikhil Srikar"><span class="l0 h-in">Mangalampalli</span><span class="l1" data-chars>Nikhil</span><br><span class="l2 grad" data-chars>Srikar</span></h1>
-    <p class="role h-in">Backend <span>&amp;</span> AI Engineer</p>
+    <p class="role h-in">Backend <span>&amp;</span> AI Systems Engineer <small>Python · FastAPI · RAG &amp; AI Agents</small></p>
     <div class="bottom">
-      <p class="sub h-in">I build <em>multi-tenant FastAPI architectures</em>, <em>low-latency RAG pipelines</em> and <em>human-in-the-loop AI agents</em> that hold up under real production load.</p>
-      <div class="ctas h-in"><a class="btn primary mag" id="startReel" href="#about">Start the Reel ↓</a><a class="btn ghost mag" href="resume.pdf" download>Download resume ↓</a></div>
+      <p class="sub h-in">I architect <em>multi-tenant FastAPI backends</em>, <em>sub-second RAG pipelines</em> and <em>human-in-the-loop AI agents</em> engineered for real production load.</p>
+      <div class="ctas h-in"><button class="btn primary mag" id="startReel" type="button">▶ Play Opening Cutscene</button><a class="btn ghost mag" href="resume.pdf" download>Download resume ↓</a></div>
     </div>
   </div>
   <div class="scroll mono" aria-hidden="true">SCROLL</div>
@@ -369,22 +405,22 @@ h2{font-size:clamp(30px,4.4vw,64px)}
 <section class="about" id="about">
   <div class="wrap">
     <div class="label mono"><b>01</b>Studio &amp; origin</div>
-    <div class="sprite about-sprite" id="aboutSprite"><div class="par"><div class="pose main"><img src="assets/sprites/duo_11.webp" width="340" height="525" alt="Nikhil standing with Byte sitting beside him" loading="lazy" decoding="async"></div><div class="pose alt"><img src="assets/sprites/duo_02.webp" width="338" height="536" alt="Nikhil thinking, hand on chin, while Byte tilts his head" loading="lazy" decoding="async"></div></div></div>
-    <p class="big" id="bigtext">For over a year I've been a Junior Developer at <strong>Visionyle Solutions</strong> in India, owning end-to-end backend services across <strong>four live B2B SaaS products</strong>. Before that, an <strong>M.S. in Information Technology</strong> from the University of Cincinnati (3.79 GPA), where I led predictive workforce analytics models that improved accuracy by <strong>30%</strong>.</p>
+    <div class="sprite about-sprite" id="aboutSprite"><div class="par"><div class="pose main"><img src="assets/sprites/duo_10.webp" width="488" height="513" alt="Nikhil walking in with Byte trotting beside him" loading="lazy" decoding="async"></div><div class="pose alt"><img src="assets/sprites/duo_02.webp" width="338" height="536" alt="Nikhil thinking, hand on chin, while Byte tilts his head" loading="lazy" decoding="async"></div></div></div>
+    <p class="big" id="bigtext">At the <strong>University of Cincinnati</strong> (M.S. IT, 3.79 GPA), Nikhil led predictive workforce analytics models in Python and SQL, boosting prediction accuracy by <strong>30%</strong>. At <strong>Visionyle Solutions</strong> in India, he stepped into the live fire: owning backend services end-to-end across <strong>four production B2B SaaS platforms</strong>.</p>
     <div class="switch rv" id="switch">
       <div class="tabs" role="tablist" aria-label="Production work at Visionyle">
-        <button role="tab" aria-selected="true" class="on" data-k="0"><small>PRODUCT 01</small>Workforce Management</button>
-        <button role="tab" aria-selected="false" data-k="1"><small>PRODUCT 02</small>Project Planning Hub</button>
-        <button role="tab" aria-selected="false" data-k="2"><small>PRODUCT 03</small>WhatsApp Business Tool</button>
-        <button role="tab" aria-selected="false" data-k="3"><small>PRODUCT 04</small>Billing &amp; Invoicing</button>
+        <button role="tab" aria-selected="true" class="on" data-k="0"><small>TOWER 01</small>Workforce Management Platform</button>
+        <button role="tab" aria-selected="false" data-k="1"><small>TOWER 02</small>Project Planning Hub</button>
+        <button role="tab" aria-selected="false" data-k="2"><small>TOWER 03</small>WhatsApp Business Automation</button>
+        <button role="tab" aria-selected="false" data-k="3"><small>TOWER 04</small>Billing &amp; Invoicing Engine</button>
       </div>
-      <div class="pane" role="tabpanel" aria-live="polite"><div><h4 id="swT">Workforce Management</h4><p id="swD">API design, data modeling and role permissions for a live workforce platform.</p><div class="flow" id="swF"><span>REST API design</span><span>Role permissions</span><span>SQL Server data model</span></div></div><div class="live"><i></i>LIVE IN PRODUCTION</div></div>
+      <div class="pane" role="tabpanel" aria-live="polite"><div><h4 id="swT">Workforce Management Platform</h4><p id="swD">Multi-role schedules, attendance APIs and SQL Server data models.</p><div class="flow" id="swF"><span>Multi-role schedules</span><span>Attendance APIs</span><span>SQL Server models</span></div></div><div class="live"><i></i>LIVE IN PRODUCTION</div></div>
     </div>
     <div class="stats rv">
-      <div class="stat"><div class="n"><span data-count="1">1</span>+</div><div class="l">year shipping to production</div></div>
-      <div class="stat"><div class="n" data-count="4">4</div><div class="l">live B2B SaaS products</div></div>
-      <div class="stat"><div class="n"><span data-count="680">680</span>+</div><div class="l">automated tests written</div></div>
-      <div class="stat"><div class="n" data-count="3.79" data-dec="2">3.79</div><div class="l">GPA, M.S. at UC</div></div>
+      <div class="stat"><div class="n"><span data-count="1">1</span>+</div><div class="l">Yr production</div></div>
+      <div class="stat"><div class="n" data-count="4">4</div><div class="l">Live SaaS products</div></div>
+      <div class="stat"><div class="n"><span data-count="680">680</span>+</div><div class="l">Automated tests</div></div>
+      <div class="stat"><div class="n" data-count="3.79" data-dec="2">3.79</div><div class="l">M.S. GPA</div></div>
     </div>
   </div>
 </section>
@@ -401,20 +437,21 @@ h2{font-size:clamp(30px,4.4vw,64px)}
     <article class="proj" id="p-ro" style="--c:#a371f7">
       <div class="viz" id="d-ro"><svg viewBox="0 0 360 300" aria-label="Diagram: three tenants pass an RBAC and MFA gate, then reach only their own data rows">
   <text x="180" y="22" text-anchor="middle" style="fill:#8b949e">pick a tenant: only its rows light up</text>
-  <g class="tn" data-i="0"><rect class="box node" x="10" y="40" width="88" height="34" rx="8"/><text x="54" y="61" text-anchor="middle">Tenant A</text></g>
-  <g class="tn" data-i="1"><rect class="box node" x="10" y="133" width="88" height="34" rx="8"/><text x="54" y="154" text-anchor="middle">Tenant B</text></g>
-  <g class="tn" data-i="2"><rect class="box node" x="10" y="226" width="88" height="34" rx="8"/><text x="54" y="247" text-anchor="middle">Tenant C</text></g>
+  <g class="tn" data-i="0"><polygon class="box node" points="8,57 22,40 86,40 100,57 86,74 22,74"/><text x="54" y="61" text-anchor="middle">Tenant A</text></g>
+  <g class="tn" data-i="1"><polygon class="box node" points="8,150 22,133 86,133 100,150 86,167 22,167"/><text x="54" y="154" text-anchor="middle">Tenant B</text></g>
+  <g class="tn" data-i="2"><polygon class="box node" points="8,243 22,226 86,226 100,243 86,260 22,260"/><text x="54" y="247" text-anchor="middle">Tenant C</text></g>
   <path class="flow" d="M98 57C140 57 140 150 160 150"/><path class="flow" d="M98 150H160"/><path class="flow" d="M98 243C140 243 140 150 160 150"/>
-  <rect id="ro-gate" class="node" x="160" y="112" width="74" height="76" rx="12" fill="#1a1230" stroke="#a371f7" stroke-width="1.5"/><text x="197" y="145" text-anchor="middle" style="fill:#d2b6ff">RBAC</text><text x="197" y="162" text-anchor="middle" style="fill:#d2b6ff">MFA</text>
+  <rect id="ro-gate" class="node" x="160" y="112" width="74" height="76" rx="12" fill="#1a1230" stroke="#a371f7" stroke-width="1.5"/><g class="laser"><path d="M164 122H230M164 132H230M164 170H230M164 180H230"/></g><text x="197" y="145" text-anchor="middle" style="fill:#d2b6ff">RBAC</text><text x="197" y="162" text-anchor="middle" style="fill:#d2b6ff">MFA</text>
   <path class="flow" d="M234 150H262"/>
   <rect class="box" x="262" y="96" width="88" height="108" rx="10"/><text x="306" y="118" text-anchor="middle">Data layer</text>
   <rect class="row-d" x="274" y="130" width="64" height="18" rx="4" fill="#a371f7" opacity=".6"/><rect class="row-d" x="274" y="153" width="64" height="18" rx="4" fill="#58a6ff" opacity=".5"/><rect class="row-d" x="274" y="176" width="64" height="18" rx="4" fill="#3fb950" opacity=".5"/>
   <circle id="ro-dot" r="5" fill="#e6edf3" cx="54" cy="57" opacity="0"/>
-  <g id="ro-audit" opacity="0"><rect x="196" y="236" width="156" height="30" rx="15" fill="#0f2a17" stroke="#3fb950"/><text x="274" y="255" text-anchor="middle" style="fill:#7ee787">✓ approved · audited</text></g>
+  <text id="ro-403" x="306" y="222" text-anchor="middle" opacity="0" style="fill:#f85149;font-size:9.5px;font-weight:700">403 FORBIDDEN · DATA-LAYER ISOLATED</text><circle id="ro-wave" cx="197" cy="150" r="10" fill="none" stroke="#a371f7" stroke-width="3" opacity="0"/>
+  <g id="ro-audit" opacity="0"><rect x="150" y="236" width="204" height="30" rx="15" fill="#0f2a17" stroke="#3fb950"/><text x="252" y="255" text-anchor="middle" style="fill:#7ee787">[AUDITED · APPROVED IN 310ms]</text></g>
 </svg>
-<div class="demo"><div class="row"><button data-t="0" class="on">Tenant A</button><button data-t="1">Tenant B</button><button data-t="2">Tenant C</button></div><div class="row"><button data-a="0" class="on">Resume Screener</button><button data-a="1">Daily Brief</button><button data-a="2">Inbox Triage</button><button class="cta" id="ro-approve">Human Approve</button></div><div class="out" id="ro-out" aria-live="polite">Tenant A sees <b>only Tenant A rows</b> (RBAC, MFA and field-level visibility). Resume Screener output is queued for a person.</div></div></div>
-      <div class="info"><div class="no mono">01 / SECURITY &amp; SCALE</div><h3>RecruitOps</h3>
-        <p>A 46K-line multi-tenant applicant tracking system. Tenant isolation lives in the data layer (RBAC, MFA and field-level visibility rules), and AI agents (resume screener, daily brief, inbox triage) act only after a person approves.</p>
+<div class="demo"><div class="row"><button data-t="0" class="on">Tenant A</button><button data-t="1">Tenant B</button><button data-t="2">Tenant C</button></div><div class="row"><button data-a="0" class="on">Resume Screener</button><button data-a="1">Daily Brief</button><button data-a="2">Inbox Triage</button><button class="cta" id="ro-approve">✓ Human Approve</button></div><div class="out" id="ro-out" aria-live="polite">Tenant A sees <b>only Tenant A rows</b> (RBAC, MFA and field-level visibility). Resume Screener output is queued for a person.</div></div></div>
+      <div class="info"><div class="no mono">01 / THE FORTRESS OF ISOLATION</div><h3>RecruitOps</h3><p class="tl mono">Multi-tenant recruitment platform · 46K lines · 190+ endpoints · 590+ CI tests · &lt;400 ms p95 reads</p>
+        <p>In enterprise hiring, a single cross-tenant leak or unreviewed AI decision is fatal. Nikhil locked tenant isolation directly into the SQL Server data layer and put human approval gates in front of every AI agent.</p>
         <div class="metrics"><div class="metric"><b>190+</b><span>FastAPI endpoints</span></div><div class="metric"><b>590+</b><span>CI tests</span></div><div class="metric"><b>&lt;400 ms</b><span>p95 reads · &lt;800 ms writes</span></div></div>
         <div class="tags"><span class="tag">FastAPI</span><span class="tag">SQL Server</span><span class="tag">RBAC</span><span class="tag">MFA</span><span class="tag">AI agents</span><span class="tag">Docker</span></div>
         <a class="gh mono" href="https://github.com/mnikhilsrikar2512/recruitops" target="_blank" rel="noopener"><u>View on GitHub</u><span>↗</span></a></div>
@@ -428,16 +465,16 @@ h2{font-size:clamp(30px,4.4vw,64px)}
   <path class="flow" d="M20 150H340"/>
   <rect class="box node" x="6" y="128" width="58" height="44" rx="8"/><text x="35" y="147" text-anchor="middle">Redis</text><text x="35" y="161" text-anchor="middle">exact</text>
   <rect class="box node" x="76" y="128" width="58" height="44" rx="8"/><text x="105" y="147" text-anchor="middle">Rule</text><text x="105" y="161" text-anchor="middle">engine</text>
-  <rect class="box node" x="146" y="128" width="58" height="44" rx="8"/><text x="175" y="147" text-anchor="middle">Semantic</text><text x="175" y="161" text-anchor="middle">cache</text>
+  <rect class="box node" x="146" y="128" width="58" height="44" rx="8"/><circle id="ti-ring" cx="35" cy="150" r="8" fill="none" stroke="#ff7a3d" stroke-width="3" opacity="0"/><text x="175" y="147" text-anchor="middle">Semantic</text><text x="175" y="161" text-anchor="middle">cache</text>
   <rect class="box node" x="216" y="128" width="58" height="44" rx="8"/><text x="245" y="147" text-anchor="middle">FAISS</text><text x="245" y="161" text-anchor="middle">router</text>
   <rect class="box node" x="286" y="128" width="68" height="44" rx="8"/><text x="320" y="147" text-anchor="middle">Ollama</text><text x="320" y="161" text-anchor="middle">LLM</text>
   <path class="flow" d="M35 172V230H90" style="stroke:#ff7a3d"/><rect x="90" y="214" width="124" height="32" rx="16" fill="#2a1508" stroke="#ff7a3d"/><text x="152" y="234" text-anchor="middle" style="fill:#ffb38a">cache hit · ~20 ms</text>
   <path class="flow" d="M320 172V266H250"/><rect x="130" y="252" width="120" height="30" rx="15" class="box"/><text x="190" y="271" text-anchor="middle" style="fill:#8b949e">cold run · ~1 s</text>
   <circle id="ti-dot" r="6" fill="#ff7a3d" cx="0" cy="150" opacity="0"/>
 </svg>
-<div class="demo"><div class="row"><button class="cta" data-run="hit">▶ Cache Hit (~20 ms)</button><button class="cta" data-run="cold" style="background:#30363d;border-color:#30363d;color:#e6edf3">▶ Cold Run (~1,000 ms)</button><button class="tg" id="ti-hr" aria-pressed="false">HR-Safe Guardrails: off</button></div><div class="out" id="ti-out" aria-live="polite">Run the latency demo to compare the two paths.</div></div></div>
-      <div class="info"><div class="no mono">02 / SPEED</div><h3>AI Text Improver API</h3>
-        <p>A layered inference pipeline (Redis exact cache → rule engine → semantic cache → FAISS intent router → local Ollama LLM) that cuts local LLM latency on cache hits, so most requests never reach the model. An HR-safe variant adds guardrails.</p>
+<div class="demo"><div class="row"><button class="cta" data-run="hit">⚡ Fire Cache Hit (~20 ms)</button><button class="cta" data-run="cold" style="background:#30363d;border-color:#30363d;color:#e6edf3">🧠 Fire Cold LLM Run (~1,000 ms)</button><button class="tg" id="ti-hr" aria-pressed="false">🛡️ HR-Safe Guardrails: off</button></div><div class="out" id="ti-out" aria-live="polite">Run the latency demo to compare the two paths.</div></div></div>
+      <div class="info"><div class="no mono">02 / BREAKING THE 20MS BARRIER</div><h3>AI Text Improver API</h3><p class="tl mono">~1,000 ms → ~20 ms · 5 pipeline stages · 43 tests</p>
+        <p>Calling a local LLM for every keystroke takes a full second. Nikhil engineered a 5-stage interception pipeline (Redis exact → rule engine → semantic cache → FAISS router → local Ollama LLM) so 90%+ of requests never even wake the model, complete with an HR-safe guardrail mode.</p>
         <div class="metrics"><div class="metric"><b>~1 s → ~20 ms</b><span>on cache hits</span></div><div class="metric"><b>5</b><span>pipeline stages</span></div><div class="metric"><b>43</b><span>tests</span></div></div>
         <div class="tags"><span class="tag">FastAPI</span><span class="tag">Ollama</span><span class="tag">Redis</span><span class="tag">FAISS</span></div>
         <a class="gh mono" href="https://github.com/mnikhilsrikar2512/ai-text-improver-api" target="_blank" rel="noopener"><u>View on GitHub</u><span>↗</span></a></div>
@@ -449,7 +486,7 @@ h2{font-size:clamp(30px,4.4vw,64px)}
   <text x="180" y="30" text-anchor="middle" style="fill:#8b949e">pick a prompt to send it through</text>
   <rect class="box node" x="8" y="128" width="70" height="44" rx="8"/><text x="43" y="155" text-anchor="middle">Message</text>
   <path class="flow" d="M78 150H104"/>
-  <rect class="box node" x="104" y="128" width="76" height="44" rx="8"/><text x="142" y="147" text-anchor="middle">Classifier</text><text id="rb-dom" x="142" y="161" text-anchor="middle" style="fill:#8b949e">12 domains</text>
+  <polygon class="box node" points="180.6,157.8 170.3,171.2 152.4,179.0 131.6,179.0 113.7,171.2 103.4,157.8 103.4,142.2 113.7,128.8 131.6,121.0 152.4,121.0 170.3,128.8 180.6,142.2"/><text x="142" y="147" text-anchor="middle">Classifier</text><text id="rb-dom" x="142" y="161" text-anchor="middle" style="fill:#8b949e">12 domains</text>
   <path class="flow" d="M180 150H206"/>
   <rect class="box node" x="206" y="128" width="70" height="44" rx="8"/><text x="241" y="155" text-anchor="middle">Guardrails</text>
   <path class="flow" d="M276 150C300 150 300 80 316 80"/>
@@ -458,9 +495,9 @@ h2{font-size:clamp(30px,4.4vw,64px)}
   <rect id="rb-block" class="node" x="186" y="226" width="110" height="30" rx="15" fill="#2a0f12" stroke="#f85149"/><text x="241" y="245" text-anchor="middle" style="fill:#ffa198">blocked off-scope</text>
   <circle id="rb-dot" r="6" fill="#58a6ff" cx="43" cy="150" opacity="0"/>
 </svg>
-<div class="demo"><div class="row"><button data-p="price">Ask about billing</button><button data-p="off">Off-topic prompt</button><button data-p="hook">Trigger order webhook</button></div><div class="out" id="rb-out" aria-live="polite">12-domain classifier → guardrails → role-scoped JWT website RAG &amp; tools.</div></div></div>
-      <div class="info"><div class="no mono">03 / SAFE AI</div><h3>Rebot</h3>
-        <p>A tenant-aware chatbot API. A 12-domain classifier and guardrails check every message, then it answers with website RAG and a tool/webhook runtime.</p>
+<div class="demo"><div class="row"><button data-p="price">"What's our enterprise SLA?"</button><button data-p="off">"Write me a poem about pirates"</button><button data-p="hook">"Check invoice #4092 status"</button></div><div class="out" id="rb-out" aria-live="polite">12-domain classifier → guardrails → role-scoped JWT website RAG &amp; tools.</div></div></div>
+      <div class="info"><div class="no mono">03 / THE GUARDRAILED ORACLE</div><h3>Rebot</h3><p class="tl mono">12-domain classifier · &lt;700 ms p95 · 45 tests + OpenAPI snapshots</p>
+        <p>A support bot that hallucinates or leaks another company's docs is a liability. Rebot classifies every message across 12 domains, enforces strict guardrails, and scopes RAG and webhooks through role-aware JWT policies.</p>
         <div class="metrics"><div class="metric"><b>12</b><span>domain classifier</span></div><div class="metric"><b>&lt;700 ms</b><span>p95 latency target</span></div><div class="metric"><b>45</b><span>tests + OpenAPI snapshots</span></div></div>
         <div class="tags"><span class="tag">FastAPI</span><span class="tag">RAG</span><span class="tag">PyJWT</span><span class="tag">SQL Server</span><span class="tag">Docker</span></div>
         <a class="gh mono" href="https://github.com/mnikhilsrikar2512/Rebot" target="_blank" rel="noopener"><u>View on GitHub</u><span>↗</span></a></div>
@@ -470,16 +507,16 @@ h2{font-size:clamp(30px,4.4vw,64px)}
     <article class="proj" id="p-fi" style="--c:#3fb950">
       <div class="viz" id="d-fi"><svg viewBox="0 0 360 300" aria-label="Interactive finance dashboard with monthly spend bars, a trend line and export buttons">
   <rect class="box" x="10" y="14" width="340" height="272" rx="14"/>
-  <text x="30" y="44">Spend</text><text id="fi-delta" x="330" y="44" text-anchor="end" style="fill:#3fb950">↓ 12%</text>
+  <text x="30" y="44">Spend</text><rect x="30" y="56" width="300" height="4" rx="2" fill="#232b36"/><rect id="fi-prog" x="30" y="56" width="0" height="4" rx="2" fill="#58a6ff"/><text id="fi-delta" x="330" y="44" text-anchor="end" style="fill:#3fb950">↓ 12%</text>
   <line x1="30" y1="250" x2="330" y2="250" stroke="#30363d"/>
   <g id="fi-bars"></g>
   <polyline id="fi-line" fill="none" stroke="#e6edf3" stroke-width="2" stroke-linejoin="round" points=""/>
   <g id="fi-labels"></g>
   <g class="tip" id="fi-tip"><rect x="0" y="0" width="64" height="24" rx="6" fill="#e6edf3"/><text id="fi-tipt" x="32" y="16" text-anchor="middle" style="fill:#0d1117;font-weight:700">$0</text></g>
 </svg>
-<div class="demo"><div class="row"><button data-v="u" class="on">User Dashboard</button><button data-v="a">Admin Dashboard</button><button data-x="CSV">Export CSV</button><button data-x="PDF">Export PDF</button></div><div class="out" id="fi-out" aria-live="polite">Hover a bar for its value.</div></div></div>
-      <div class="info"><div class="no mono">04 / FULL STACK</div><h3>Finly</h3>
-        <p>A finance management platform with user and admin dashboards, budgets and reports. JWT auth with bcrypt, rate-limit middleware, CSV/PDF exports and one-command setup.</p>
+<div class="demo"><div class="row"><button data-v="u" class="on">User View</button><button data-v="a">Admin View</button><button class="cta" id="fi-exp">⬇ Export Report (CSV / PDF)</button></div><div class="out" id="fi-out" aria-live="polite">Hover a bar for its value.</div></div></div>
+      <div class="info"><div class="no mono">04 / THE ARCHITECT'S BLUEPRINT</div><h3>Finly</h3><p class="tl mono">65 endpoints · JWT + bcrypt · rate limiting · CSV/PDF exports</p>
+        <p>Clean financial visibility requires rock-solid auth, rate-limited APIs and effortless reporting, packaged into a one-command Docker Compose deployment.</p>
         <div class="metrics"><div class="metric"><b>65</b><span>API endpoints</span></div><div class="metric"><b>CSV · PDF</b><span>exports</span></div><div class="metric"><b>1 cmd</b><span>Docker Compose setup</span></div></div>
         <div class="tags"><span class="tag">FastAPI</span><span class="tag">SQLAlchemy</span><span class="tag">SQL Server</span><span class="tag">Docker</span><span class="tag">JavaScript</span></div>
         <a class="gh mono" href="https://github.com/mnikhilsrikar2512/FinanceTracker" target="_blank" rel="noopener"><u>View on GitHub</u><span>↗</span></a></div>
@@ -504,10 +541,10 @@ h2{font-size:clamp(30px,4.4vw,64px)}
     </div>
     <div class="steps" id="steps">
       <svg viewBox="0 0 100 4" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="sg"><stop offset="0" stop-color="#58a6ff"/><stop offset="1" stop-color="#a371f7"/></linearGradient></defs><line x1="0" y1="2" x2="100" y2="2" stroke="#232b36" stroke-width="1" vector-effect="non-scaling-stroke"/><line id="stepline" x1="0" y1="2" x2="100" y2="2" stroke="url(#sg)" stroke-width="2" vector-effect="non-scaling-stroke" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg>
-      <div class="step"><div class="dot mono">01</div><h4>Write the spec</h4><p>Endpoints, SQL Server schemas and edge cases first.</p></div>
-      <div class="step"><div class="dot mono">02</div><h4>AI agents build</h4><p>Claude Code and OpenAI Codex accelerate implementation.</p></div>
-      <div class="step"><div class="dot mono">03</div><h4>Human diff review</h4><p>Every line inspected; nothing merges unexplained.</p></div>
-      <div class="step"><div class="dot mono">04</div><h4>CI proves it</h4><p>Pytest, OpenAPI contract checks, a throwaway SQL Server and p95 latency budgets.</p></div>
+      <div class="step" role="button" tabindex="0" data-g="0"><div class="dot mono">01</div><h4><small>GATE 01</small>Write the Spec</h4><p>Endpoints, SQL Server schemas and failure edge cases designed on paper first.</p></div>
+      <div class="step" role="button" tabindex="0" data-g="1"><div class="dot mono">02</div><h4><small>GATE 02</small>AI Agents Accelerate</h4><p>Claude Code and OpenAI Codex handle heavy boilerplate at startup speed.</p></div>
+      <div class="step" role="button" tabindex="0" data-g="2"><div class="dot mono">03</div><h4><small>GATE 03</small>Human Diff Review</h4><p>Every diff line inspected manually. Nothing merges that Nikhil can't explain.</p></div>
+      <div class="step" role="button" tabindex="0" data-g="3"><div class="dot mono">04</div><h4><small>GATE 04</small>CI Proves It</h4><p>Pytest suites, OpenAPI contract snapshots, throwaway SQL Server containers and p95 latency budgets.</p></div>
     </div>
   </div>
 </section>
@@ -518,25 +555,28 @@ h2{font-size:clamp(30px,4.4vw,64px)}
 </section>
 
 <section class="finale" id="contact">
+  <div class="embers" aria-hidden="true"></div>
   <div class="wrap">
     <div class="sprite finale-sprite" id="finaleSprite"><div class="par"><div class="pose main"><img src="assets/sprites/duo_08.webp" width="289" height="541" alt="Nikhil holding a film clapperboard with Byte perched on his shoulder" loading="lazy" decoding="async"></div><div class="pose alt"><img src="assets/sprites/duo_12.webp" width="396" height="500" alt="Nikhil and Byte taking a bow" loading="lazy" decoding="async"></div></div></div>
-    <div class="say rv" role="note"><b>BYTE</b>Scene complete! Ready to build your next backend or AI system?</div>
+    <div class="say rv" role="note"><b>BYTE</b>And… cut! Four live SaaS products, 680+ tests, and sub-20ms AI pipelines. Ready for the next chapter.</div>
     <div class="label mono"><b>04</b>That's a wrap</div>
     <h2 class="split"><span class="ln"><span>That's a wrap.</span></span><span class="ln"><span class="grad">Let's build something fast.</span></span></h2>
+    <button class="clap mono" id="clap" type="button">🎬 Snap Clapperboard / Roll Credits</button>
     <div class="contact rv" id="contactCtas">
       <button class="btn primary mag copy" id="copyMail" type="button" aria-label="Copy email address m.nikhilsrikar@gmail.com" title="Click to copy" data-mail="m.nikhilsrikar@gmail.com">m.nikhilsrikar@gmail.com <span aria-hidden="true">⧉</span></button>
       <a class="btn ghost mag" href="https://www.linkedin.com/in/nikhil-srikar-engineer" target="_blank" rel="noopener">LinkedIn ↗</a>
       <a class="btn ghost mag" href="https://github.com/mnikhilsrikar2512" target="_blank" rel="noopener">GitHub ↗</a>
       <a class="btn ghost mag" href="resume.pdf" download>Resume ↓</a>
     </div>
-    <p class="loc rv">India · Open to relocation &amp; remote</p>
+    <p class="loc rv">🟢 Hyderabad, India · Open to Relocation &amp; Remote Roles</p>
     <div class="next rv"><small>NEXT EPISODE</small><span>"The Interview", starring you</span><a href="mailto:m.nikhilsrikar@gmail.com?subject=Let%27s%20talk">Book the episode →</a></div>
-    <div class="credits mono rv">Written, directed &amp; built by <b>Nikhil Srikar</b><br>Shot on <b>FastAPI</b>, <b>Python</b> &amp; <b>GSAP</b></div>
+    <div class="credits mono rv">Written, Directed &amp; Engineered by <b>Mangalampalli Nikhil Srikar</b><br>Co-Starring <b>Byte</b> · Filmed on <b>Python</b>, <b>FastAPI</b> &amp; <b>GSAP</b><br>© 2026 Nikhil Srikar · All Systems Production-Ready</div>
   </div>
 </section>
 </main>
 <footer><span>© 2026 Mangalampalli Nikhil Srikar</span><span class="mono">Backend · AI · Production</span></footer>
 <div class="impact" id="impact" aria-hidden="true"></div>
+<div class="cbar t" aria-hidden="true"></div><div class="cbar b" aria-hidden="true"></div>
 <div class="subs" id="subs" aria-live="polite"><p class="subline" id="subText"></p></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -600,32 +640,36 @@ const travel=(dot,pts,dur,step)=>{if(!G||!SPD){dot.setAttribute("cx",pts.at(-1)[
   const Y=[57,150,243],RY=[139,162,185],names=["A","B","C"];
   const pick=i=>{t=i;btns.forEach(b=>b.classList.toggle("on",+b.dataset.t===i));tns.forEach((g,k)=>g.classList.toggle("dim",k!==i));rows.forEach((r,k)=>r.classList.toggle("dim",k!==i));
     G&&G.set(audit,{opacity:0});out.innerHTML=`Tenant ${names[i]} sees <b>only Tenant ${names[i]} rows</b> (RBAC, MFA and field-level visibility). ${AG[ag]} output is queued for a person.`;
+    const f=$("#ro-403",root);if(G&&SPD)G.fromTo(f,{opacity:1,scale:1.15,transformOrigin:"306px 218px"},{opacity:0,scale:1,duration:1.6,delay:.3,ease:"power2.in"});else f.setAttribute("opacity",0);
+    window.__cut&&window.__cut(3,"BYTE",`Tenant ${names[i]} only. Everyone else gets 403 at the data layer.`,2400,false);
     travel(dot,[[98,Y[i]],[160,150],[234,150],[262,150],[306,RY[i]]],1.1)};
   btns.forEach(b=>b.addEventListener("click",()=>pick(+b.dataset.t)));
   $("#ro-approve",root).addEventListener("click",()=>{run++;out.innerHTML=`<span class="ok">✓ Approved</span> by a human · ${AG[ag]} run <b>#${run}</b> stamped to the audit trail for Tenant ${names[t]}.`;
-    if(G){G.fromTo(audit,{opacity:0,scale:.8,transformOrigin:"274px 251px"},{opacity:1,scale:1,duration:SPD?.5:0,ease:"back.out(2)"})}else audit.setAttribute("opacity",1)});
+    if(G){G.fromTo(audit,{opacity:0,scale:.8,transformOrigin:"252px 251px"},{opacity:1,scale:1,duration:SPD?.5:0,ease:"back.out(2)"});SPD&&G.fromTo("#ro-wave",{attr:{r:10},opacity:1},{attr:{r:190},opacity:0,duration:.9,ease:"power2.out"})}else audit.setAttribute("opacity",1);window.__cut&&window.__cut(8,"BYTE","Human approved, audited in 310 ms. Nothing ships unreviewed. 😉",2800)});
   tns.forEach((g,k)=>{g.classList.toggle("dim",k!==0)});rows.forEach((r,k)=>r.classList.toggle("dim",k!==0))})();
 // AI Text Improver latency race
-(()=>{const root=$("#d-ti");if(!root)return;const nodes=$$(".node",root),dot=$("#ti-dot",root),lat=$("#ti-lat",root),out=$("#ti-out",root);let busy=false,hr=false;
-  const hrb=$("#ti-hr",root);hrb.addEventListener("click",()=>{hr=!hr;hrb.classList.toggle("on",hr);hrb.setAttribute("aria-pressed",hr);hrb.textContent="HR-Safe Guardrails: "+(hr?"on":"off");out.innerHTML=hr?'<span class="ok">HR-safe variant on</span> · tone and PII guardrails check every answer.':"HR-safe guardrails off · plain text improvement."});
+(()=>{const root=$("#d-ti");if(!root)return;const nodes=$$(".node",root),dot=$("#ti-dot",root),lat=$("#ti-lat",root),out=$("#ti-out",root);let busy=false,hr=false,hits=0;
+  const hrb=$("#ti-hr",root);hrb.addEventListener("click",()=>{hr=!hr;hrb.classList.toggle("on",hr);hrb.setAttribute("aria-pressed",hr);hrb.textContent="🛡️ HR-Safe Guardrails: "+(hr?"on":"off");out.innerHTML=hr?'<span class="ok">HR-safe variant on</span> · tone and PII guardrails check every answer.':"HR-safe guardrails off · plain text improvement."});
   $$("[data-run]",root).forEach(b=>b.addEventListener("click",async()=>{if(busy)return;busy=true;const hit=b.dataset.run==="hit";nodes.forEach(n=>n.classList.remove("hot"));
-    const pts=hit?[[0,150],[35,150],[35,230],[90,230]]:[[0,150],[35,150],[105,150],[175,150],[245,150],[320,150],[320,266],[250,266]];
-    const target=(hit?18+Math.round(Math.random()*5):940+Math.round(Math.random()*120))+(hr?(hit?2:35):0),o={v:0},vis=hit?.6:2.6,hrt=hr?' · <span class="ok">HR-safe guardrails passed</span>':"";
+    const s3=hit&&(hits++%2===1),pts=hit?(s3?[[0,150],[35,150],[105,150],[175,150],[175,214]]:[[0,150],[35,150],[35,230],[90,230]]):[[0,150],[35,150],[105,150],[175,150],[245,150],[320,150],[320,266],[250,266]];
+    const target=hit?20:980,o={v:0},vis=hit?.6:2.6,hrt=hr?' · <span class="ok">HR-safe guardrails passed</span>':"";
     dot.setAttribute("fill",hit?"#ff7a3d":"#8b949e");out.innerHTML=hit?"Checking the Redis exact cache…":"Cache miss: walking all five stages…";
     if(G&&SPD)G.to(o,{v:target,duration:vis,ease:"none",onUpdate:()=>lat.textContent=Math.round(o.v)+" ms"});
-    await travel(dot,pts,vis,i=>{const map=hit?[null,0]:[null,0,1,2,3,4];if(map[i]!=null)nodes[map[i]].classList.add("hot")});
+    await travel(dot,pts,vis,i=>{const map=hit?(s3?[null,0,1,2]:[null,0]):[null,0,1,2,3,4];if(map[i]!=null)nodes[map[i]].classList.add("hot")});
     lat.textContent=target.toLocaleString()+" ms";
-    out.innerHTML=(hit?`<span class="warm">Cache hit</span> · answered in <b>${target} ms</b>, the model never ran.`:`<span>Cold run</span> · <b>${target.toLocaleString()} ms</b> through rules, semantic cache, FAISS router and local Ollama. Next time it's cached.`)+hrt;busy=false}))})();
+    if(hit){const ring=$("#ti-ring",root),cxr=s3?175:35;ring.setAttribute("cx",cxr);if(G&&SPD)G.fromTo(ring,{attr:{r:8},opacity:1},{attr:{r:70},opacity:0,duration:.8,ease:"power2.out"});window.__cut&&window.__cut(4,"BYTE","Boom! 50× faster. Ollama didn't even have to spin up!",2800)}
+    else window.__cut&&window.__cut(5,"NIKHIL","Cold path: all five gates and the local LLM. Next time, it's cached.",2800);
+    out.innerHTML=(hit?`<span class="warm">Cache hit</span> at ${s3?"Stage 3 (semantic cache)":"Stage 1 (Redis exact)"} · answered in <b>${target} ms</b>, the model never ran.`:`<span>Cold run</span> · <b>${target.toLocaleString()} ms</b> through rules, semantic cache, FAISS router and local Ollama. Next time it's cached.`)+hrt;busy=false}))})();
 // Rebot prompts
 (()=>{const root=$("#d-rb");if(!root)return;const nodes=$$(".node",root),dot=$("#rb-dot",root),dom=$("#rb-dom",root),out=$("#rb-out",root);let busy=false;
-  const P={price:{d:"billing",ok:true,c:"#58a6ff",r:'<span class="ok">✓ Answered</span> from Acme\'s pricing docs (RAG) · <b>scope: tenant=acme, role=customer</b>'},
-           off:{d:"off-scope",ok:false,c:"#f85149",r:'<span class="bad">✕ Blocked</span> by guardrails: not in this tenant\'s 12 allowed domains · <b>no tokens spent</b>'},
-           hook:{d:"orders",ok:true,c:"#3fb950",r:'<span class="ok">⚙ Tool call</span> webhook.lookup_order(4821) → "shipped" · <b>scope: tenant=acme, role=agent</b>'}};
+  const P={price:{d:"#04 Policy RAG",ok:true,c:"#58a6ff",r:'<span class="ok">✓ Domain #04 (Policy RAG)</span> + JWT tenant scope → answered in <b>410 ms</b>',b:[2,"BYTE","Policy docs only, scoped to this tenant's JWT. 410 ms."]},
+           off:{d:"off-scope",ok:false,c:"#f85149",r:'<span class="bad">[BLOCKED · OFF-SCOPE DOMAIN]</span> Guardrail shield stopped it · <b>no tokens spent</b>',b:[6,"BYTE","Pirate poems? Not on my watch. Blocked!"]},
+           hook:{d:"tool/webhook",ok:true,c:"#3fb950",r:'<span class="ok">⚙ Tool/Webhook runtime</span> → <code>{"invoice":4092,"status":"paid"}</code> in <b>520 ms</b>',b:[7,"BYTE","Webhook fired, JSON back in 520 ms!"]}};
   $$("[data-p]",root).forEach(b=>b.addEventListener("click",async()=>{if(busy)return;busy=true;const p=P[b.dataset.p];$$("[data-p]",root).forEach(x=>x.classList.toggle("on",x===b));
     nodes.forEach(n=>n.classList.remove("hot"));dom.textContent="12 domains";dot.setAttribute("fill",p.c);out.textContent="Classifying…";
     const pts=p.ok?[[43,150],[142,150],[241,150],[300,110],[322,80]]:[[43,150],[142,150],[241,150],[241,241]];
     await travel(dot,pts,1.6,i=>{if(i===0)nodes[0].classList.add("hot");if(i===1){nodes[1].classList.add("hot");dom.textContent="→ "+p.d}if(i===2)nodes[2].classList.add("hot");if(i===pts.length-1)(p.ok?$("#rb-rag",root):$("#rb-block",root)).classList.add("hot")});
-    out.innerHTML=p.r;busy=false}))})();
+    out.innerHTML=p.r;busy=false;if(window.__cut){window.__cut(...p.b,2600);if(!p.ok)setTimeout(()=>window.__byte(7,1400),1200)}}))})();
 // Finly chart
 (()=>{const root=$("#d-fi");if(!root)return;const NS="http://www.w3.org/2000/svg",gb=$("#fi-bars",root),gl=$("#fi-labels",root),line=$("#fi-line",root),tip=$("#fi-tip",root),tipt=$("#fi-tipt",root),out=$("#fi-out",root);
   const D={u:{l:["Jul","Aug","Sep","Oct","Nov","Dec"],v:[2400,3600,2850,4500,3300,2100],d:"↓ 12%"},a:{l:["Jul","Aug","Sep","Oct","Nov","Dec"],v:[6200,7100,8600,7400,9300,9900],d:"↑ 4%"}};
@@ -638,25 +682,38 @@ const travel=(dot,pts,dur,step)=>{if(!G||!SPD){dot.setAttribute("cx",pts.at(-1)[
     line.setAttribute("points",pts.map(p=>p.join(",")).join(" "));
     if(G&&SPD){const len=line.getTotalLength();G.fromTo(line,{strokeDasharray:len,strokeDashoffset:len},{strokeDashoffset:0,duration:1.2,delay:.3,ease:"power2.out"})}};
   bars.forEach((b,i)=>{b.r.addEventListener("mouseenter",()=>{const v=D[cur].v[i];tipt.textContent=(cur==="a"?"$"+(v/1000).toFixed(1)+"k":"$"+v.toLocaleString());tip.setAttribute("transform",`translate(${X(i)-17},${250-H(v)-32})`);tip.style.opacity=1;out.innerHTML=cur==="a"?`<b>${D[cur].l[i]}</b> · $${(v*10).toLocaleString()} spent across all users (admin view)`:`<b>${D[cur].l[i]}</b> · $${v.toLocaleString()} spent (your budget)`});b.r.addEventListener("mouseleave",()=>tip.style.opacity=0)});
-  $$("[data-v]",root).forEach(b=>b.addEventListener("click",()=>{$$("[data-v]",root).forEach(x=>x.classList.toggle("on",x===b));show(b.dataset.v);out.innerHTML=b.dataset.v==="a"?"<b>Admin dashboard</b> · platform-wide spend, users and budgets.":"<b>User dashboard</b> · your monthly spend. Hover a bar."}));
-  $$("[data-x]",root).forEach(b=>b.addEventListener("click",()=>{out.innerHTML=`<span class="ok">✓ Exported</span> finly-${cur==="a"?"admin":"user"}-report.${b.dataset.x.toLowerCase()} · generated server-side`}));
+  $$("[data-v]",root).forEach(b=>b.addEventListener("click",()=>{$$("[data-v]",root).forEach(x=>x.classList.toggle("on",x===b));show(b.dataset.v);window.__byte&&window.__byte(6);out.innerHTML=b.dataset.v==="a"?"<b>Admin view</b> · platform-wide spend, users and budgets.":"<b>User view</b> · your monthly spend. Hover a bar."}));
+  let exp=false;$("#fi-exp",root).addEventListener("click",()=>{if(exp)return;exp=true;const pg=$("#fi-prog",root),done=()=>{exp=false;out.innerHTML=`<span class="ok">Report Compiled via Docker Stack ✓</span> finly-${cur==="a"?"admin":"user"}-report.csv + .pdf`;window.__cut&&window.__cut(6,"NIKHIL","CSV and PDF, compiled server-side. One docker compose up.",2600)};
+    out.textContent="Compiling report in the Docker stack…";if(G&&SPD)G.fromTo(pg,{attr:{width:0}},{attr:{width:300},duration:1.4,ease:"power2.inOut",onComplete:done});else{pg.setAttribute("width",300);done()}});
   let shown=false;const io=new IntersectionObserver(e=>{if(e[0].isIntersecting&&!shown){shown=true;show("u")}},{threshold:.2});io.observe(root)})();
+// Act III gates: click to light up to that gate
+(()=>{const st=$$(".step[data-g]"),T=[];st.forEach((s,i)=>{T[i]=s.querySelector("p").textContent;const go=()=>{st.forEach((x,k)=>x.classList.toggle("on",k<=i));const l=$("#stepline");l&&l.setAttribute("stroke-dashoffset",1-i/3);window.__cut&&window.__cut(7,"NIKHIL",T[i],2800,false)};
+  s.addEventListener("click",go);s.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}})})})();
 // Act I switchboard + spring counters
-(()=>{const P=[["Workforce Management","API design, data modeling and role permissions for a live workforce platform.",["REST API design","Role permissions","SQL Server data model"]],
-  ["Project Planning Hub","End-to-end feature ownership, from spec to deployment.",["Feature spec","FastAPI services","Tests","Deploy"]],
-  ["WhatsApp Business Tool","Approved message template creation, management and automated sends.",["Template builder","Approval sync","Scheduled sends"]],
-  ["Billing & Invoicing","Invoice generation, payment tracking and financial reporting.",["Invoices","Payment tracking","Financial reports"]]];
+(()=>{const P=[["Workforce Management Platform","Multi-role schedules, attendance APIs and SQL Server data models.",["Multi-role schedules","Attendance APIs","SQL Server models"],"Schedules synced for every role. Attendance APIs holding under load!"],
+  ["Project Planning Hub","End-to-end sprint and task schemas, REST services and automated test coverage.",["Sprint/task schemas","REST services","Automated tests"],"Sprint schemas, REST services and tests: shipped end to end!"],
+  ["WhatsApp Business Automation","Template creation, Meta approval workflows and automated customer dispatch.",["Template builder","Meta approval flow","Auto dispatch"],"Template approved & dispatched. Zero manual bottlenecks!"],
+  ["Billing & Invoicing Engine","Automated invoice generation, payment state tracking and financial reports.",["Invoice generation","Payment states","Financial reports"],"Invoices out, payments tracked, reports balanced!"]];
   const tabs=$$("#switch [data-k]");const nums=$$(".stat [data-count],.stat[data-count]");
   const bounce=()=>{if(!G||!SPD)return;nums.forEach(el=>{const to=+el.dataset.count,dec=+(el.dataset.dec||0),v={v:to*.6};G.to(v,{v:to,duration:1.2,ease:"elastic.out(1,.45)",onUpdate:()=>el.textContent=v.v.toFixed(dec)})})};
   tabs.forEach(b=>b.addEventListener("click",()=>{const k=+b.dataset.k;tabs.forEach(x=>{x.classList.toggle("on",x===b);x.setAttribute("aria-selected",x===b)});
     $("#swT").textContent=P[k][0];$("#swD").textContent=P[k][1];$("#swF").innerHTML=P[k][2].map(t=>`<span>${t}</span>`).join("");
-    if(G&&SPD)G.fromTo("#switch .pane>div:first-child",{opacity:0,y:12},{opacity:1,y:0,duration:.5,ease:"expo.out"});bounce()}))})();
+    if(G&&SPD)G.fromTo("#switch .pane>div:first-child",{opacity:0,y:12},{opacity:1,y:0,duration:.5,ease:"expo.out"});const sw=$("#switch");sw.classList.remove("beam");void sw.offsetWidth;sw.classList.add("beam");window.__cut&&window.__cut(7,"BYTE",P[k][3],2600);bounce()}))})();
 // copy email + toast; bow on contact hover; Start the Reel hop
 (()=>{const toast=$("#toast");let tt;const say=m=>{toast.textContent=m;toast.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove("show"),2200)};
-  const cm=$("#copyMail");cm.addEventListener("click",async()=>{const m=cm.dataset.mail;try{await navigator.clipboard.writeText(m);say("✓ Copied "+m)}catch(e){location.href="mailto:"+m}});
-  const fs=$("#finaleSprite");$$("#contactCtas .btn").forEach(b=>{b.addEventListener("mouseenter",()=>fs.classList.add("swap"));b.addEventListener("mouseleave",()=>fs.classList.remove("swap"));b.addEventListener("focus",()=>fs.classList.add("swap"));b.addEventListener("blur",()=>fs.classList.remove("swap"))});
-  $("#startReel").addEventListener("click",()=>{const bb=$("#byteBtn");bb.classList.remove("hop");void bb.offsetWidth;bb.classList.add("hop");
-    if(G&&SPD)G.fromTo(".hero-sprite img",{y:0},{y:-36,duration:.28,ease:"power2.out",yoyo:true,repeat:1})})})();
+  const cm=$("#copyMail");cm.addEventListener("click",async()=>{const m=cm.dataset.mail;try{await navigator.clipboard.writeText(m);say("Copied to clipboard!")}catch(e){location.href="mailto:"+m}const bb=$("#byteBtn");bb.classList.remove("hop");void bb.offsetWidth;bb.classList.add("hop")});
+  const clap=$("#clap");let ce;clap.addEventListener("click",()=>{clap.classList.remove("snap");void clap.offsetWidth;clap.classList.add("snap");if(G&&SPD)G.fromTo("#impact",{opacity:.85},{opacity:0,duration:.45,ease:"power2.out"});
+    fs.classList.add("swap");clearTimeout(ce);ce=setTimeout(()=>fs.classList.remove("swap"),3600);window.__cut&&window.__cut(8,"BYTE","And… cut! Four live SaaS products, 680+ tests, and sub-20ms AI pipelines. Ready for the next chapter.",3600)});
+  const fs=$("#finaleSprite");$$("#contactCtas .btn").forEach(b=>{b.addEventListener("mouseenter",()=>{fs.classList.add("swap");window.__byte&&window.__byte(8)});b.addEventListener("mouseleave",()=>fs.classList.remove("swap"));b.addEventListener("focus",()=>fs.classList.add("swap"));b.addEventListener("blur",()=>fs.classList.remove("swap"))});
+  const hero=$(".hero"),hs=$(".hero-sprite");let played=false;
+  const opening=glide=>{played=true;const bb=$("#byteBtn");bb.classList.remove("hop");void bb.offsetWidth;bb.classList.add("hop");
+    hero.classList.add("surge");hs.classList.add("swap");window.__cut(4,"BYTE","Act I queued: from Cincinnati research labs to four live B2B SaaS engines!",3400);
+    if(G&&SPD)G.fromTo(".hero-sprite .pose.alt img",{y:0},{y:-30,duration:.3,ease:"power2.out",yoyo:true,repeat:1});
+    setTimeout(()=>{hero.classList.remove("surge");hs.classList.remove("swap")},3400);
+    if(glide)setTimeout(()=>{const t=$("#eye1");window.__lenis?window.__lenis.scrollTo(t,{duration:1.6}):t.scrollIntoView({behavior:SPD?"smooth":"auto"})},SPD?2600:300)};
+  $("#startReel").addEventListener("click",()=>opening(true));
+  addEventListener("scroll",()=>{if(!played&&scrollY>hero.offsetHeight*.15&&!$("#opening"))opening(false)},{passive:true});
+  hero.addEventListener("pointermove",e=>{hero.style.setProperty("--hx",(e.clientX/innerWidth-.5).toFixed(3));hero.style.setProperty("--hy",(e.clientY/innerHeight-.5).toFixed(3))})})();
 // Byte director widget + act scrubber: both follow whichever scene is under the viewport centre
 (()=>{const bt=$("#byte"),btn=$("#byteBtn"),face=$("#byteFace");let scene=1,over=null;
   const set=n=>{const src="assets/sprites/byte_0"+n+".webp";if(face.getAttribute("src")===src)return;face.setAttribute("src",src);bt.dataset.mood=n;face.classList.remove("swap");void face.offsetWidth;face.classList.add("swap")};
@@ -675,8 +732,11 @@ const travel=(dot,pts,dur,step)=>{if(!G||!SPD){dot.setAttribute("cx",pts.at(-1)[
     acts.forEach((el,i)=>{const r=box(el,i),f=Math.min(1,Math.max(0,(cy-r.top)/r.height)),on=r.top<=cy&&r.bottom>cy;segs[i].querySelector("b").style.transform=`scaleX(${f})`;segs[i].classList.toggle("on",on);
       if(on&&act!==i){if(act>=0&&!reduce&&window.gsap)gsap.fromTo(flash,{opacity:.55},{opacity:0,duration:.35,ease:"power2.out"});act=i}})};
   const req=()=>{raf||(raf=requestAnimationFrame(tick))};addEventListener("scroll",req,{passive:true});addEventListener("resize",req);tick();setTimeout(tick,600);
+  let ct;const endCut=()=>{clearTimeout(ct);document.body.classList.remove("cine");over=null;show();subs.classList.remove("show");key=""};
+  window.__cut=(n,who,txt,ms=3200,bars=true)=>{clearTimeout(ct);clearTimeout(st);over=n;show();typeLine(subT,who,txt);subs.classList.add("show");key="cut";if(bars&&!reduce)document.body.classList.add("cine");ct=setTimeout(endCut,ms)};
+  window.__byte=(n,ms=2600)=>{over=n;show();clearTimeout(ct);ct=setTimeout(()=>{over=null;show()},ms)};
+  $$(".cbar").forEach(b=>b.addEventListener("click",endCut));addEventListener("keydown",e=>{if(e.key==="Escape"&&document.body.classList.contains("cine"))endCut()});
   btn.addEventListener("mouseenter",()=>{if(!bt.classList.contains("open")){over=8;show()}});btn.addEventListener("mouseleave",()=>{if(!bt.classList.contains("open")){over=null;show()}});
-  $$(".demo button").forEach(b=>b.addEventListener("click",()=>{over=5;show();clearTimeout(b._t);b._t=setTimeout(()=>{over=null;show()},2600)}));
   const toggle=o=>{bt.classList.toggle("open",o);btn.setAttribute("aria-expanded",o);over=o?6:null;show()};
   btn.addEventListener("click",e=>{e.stopPropagation();toggle(!bt.classList.contains("open"))});
   document.addEventListener("click",e=>{if(!bt.contains(e.target)&&bt.classList.contains("open"))toggle(false)});
