@@ -142,10 +142,31 @@ h1{font-size:clamp(44px,8.5vw,112px);line-height:.98;font-weight:900;letter-spac
 .d-glow{animation:pulse 1.2s infinite}
 /* narrator */
 .narrator{position:fixed;left:22px;bottom:22px;z-index:85;display:flex;align-items:flex-end;gap:10px;opacity:0;transform:translateY(30px);pointer-events:none}
-.narrator .robot{width:70px;flex-shrink:0}
+.narrator .robot{width:100px;flex-shrink:0;filter:drop-shadow(0 10px 30px rgba(88,166,255,.35))}
 .bubble{position:relative;max-width:270px;background:#f3f6fb;color:#0b0f17;font-size:14px;font-weight:600;line-height:1.35;padding:11px 14px;border-radius:14px 14px 14px 4px;margin-bottom:56px;box-shadow:0 12px 40px -10px rgba(0,0,0,.6)}
 .bubble .who{display:block;font-family:"Fira Code",monospace;font-size:10px;color:#6b7280;letter-spacing:1px;margin-bottom:3px}
 @media(max-width:860px){.cast{padding:0 16px;bottom:16vh}.cast .dev{width:84px}.cast .robot{width:72px}.narrator{left:10px;bottom:10px}.narrator .robot{width:50px}.bubble{max-width:200px;font-size:12px;margin-bottom:40px}}
+.tour-start{margin-top:28px;pointer-events:auto}
+.tourbar{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(80px);opacity:0;z-index:86;display:flex;align-items:center;gap:6px;background:rgba(17,24,39,.85);backdrop-filter:blur(12px);border:1px solid #2a3446;border-radius:14px;padding:6px;box-shadow:0 20px 60px -20px #000}
+.tourbar button{background:none;border:0;color:var(--text);font:600 18px Inter,sans-serif;width:38px;height:38px;border-radius:10px;cursor:pointer}
+.tourbar button:hover{background:#1f2937}
+.tourbar .tplay{width:auto;padding:0 14px;font-size:13px;background:linear-gradient(90deg,#1f6feb,var(--violet))}
+.tinfo{display:flex;flex-direction:column;min-width:150px;padding:0 6px;line-height:1.2}
+.tinfo span{font-family:"Fira Code",monospace;font-size:10px;color:var(--muted);letter-spacing:1px}.tinfo b{font-size:14px}
+@media(max-width:860px){.tourbar{bottom:12px;left:auto;right:10px;transform:translateY(80px)}.tinfo{min-width:96px}.tinfo b{font-size:12px}.tourbar .tplay{display:none}}
+.r-icon{opacity:0;transition:opacity .3s}.robot.icon .r-icon{opacity:1}.robot.icon .r-eyes{opacity:0}
+.r-arm-l{transform-box:fill-box;transform-origin:50% 10%}
+.robot .r-arm-l,.robot .r-arm-r{transition:transform .45s cubic-bezier(.16,1,.3,1)}
+.robot.act-wave .r-arm-r{animation:wave .45s ease-in-out infinite alternate}
+.robot.act-point .r-arm-r{transform:rotate(-115deg)}
+.robot.act-shield .r-arm-l{transform:rotate(150deg)}.robot.act-shield .r-arm-r{transform:rotate(-150deg)}
+.robot.act-type .r-arm-l{animation:typeL .3s infinite alternate}.robot.act-type .r-arm-r{animation:typeL .3s .15s infinite alternate}
+@keyframes typeL{to{transform:rotate(-35deg)}}
+.robot.act-zoom .r-body{animation:zoom .35s ease-in-out infinite alternate}@keyframes zoom{from{transform:translateX(-4px) skewX(6deg)}to{transform:translateX(4px) skewX(-6deg)}}
+.robot.act-think .r-body{animation:think 2.4s ease-in-out infinite}@keyframes think{50%{transform:rotate(-8deg) translateY(-4px)}}
+.robot.act-clap .r-arm-l{animation:clapL .25s infinite alternate}.robot.act-clap .r-arm-r{animation:clapR .25s infinite alternate}
+@keyframes clapL{to{transform:rotate(-70deg)}}@keyframes clapR{to{transform:rotate(70deg)}}
+.robot.act-nod .r-body{animation:nod .6s ease-in-out 3}@keyframes nod{50%{transform:translateY(5px) rotate(3deg)}}
 footer{color:var(--muted);text-align:center;font-size:13px;padding:30px 0 40px}
 @media(max-width:860px){nav ul,.chapter-index{display:none}.nums{grid-template-columns:repeat(2,1fr);row-gap:44px}
 .chapters{height:auto;overflow:visible}.ch{position:relative;grid-template-columns:1fr;gap:24px;padding:12vh 20px}
@@ -158,17 +179,18 @@ footer{color:var(--muted);text-align:center;font-size:13px;padding:30px 0 40px}
 <body>
 <div class="opening" id="opening" aria-hidden="true"><div class="leader" id="leader"><div class="sweep" id="sweep"></div><b id="count">3</b></div><div class="presents" id="presents">A Nikhil Srikar production<strong>PRODUCTION AI</strong></div><button class="skip" id="skip">SKIP INTRO</button></div>
 <div class="progress" id="progress"></div>
-<div class="narrator" id="narrator" aria-live="polite"><svg viewBox="0 0 120 150" class="robot"><g class="r-body">
+<div class="tourbar" id="tourbar" role="navigation" aria-label="Guided tour"><button id="tprev" aria-label="Previous stop">‹</button><div class="tinfo"><span id="tc">1 / 12</span><b id="tt">Welcome</b></div><button id="tnext" aria-label="Next stop">›</button><button id="tplay" class="tplay" aria-pressed="false">▶ Auto-play</button></div>
+<div class="narrator" id="narrator" aria-live="polite"><svg viewBox="0 0 120 150" class="robot" id="guide"><g class="r-body">
 <line x1="60" y1="8" x2="60" y2="24" stroke="#8b95a7" stroke-width="3"/><circle class="r-ant" cx="60" cy="8" r="6" fill="#f0b44c"/>
 <rect x="22" y="24" width="76" height="58" rx="18" fill="#1b2435" stroke="#58a6ff" stroke-width="3"/>
 <rect x="32" y="36" width="56" height="32" rx="12" fill="#05070c"/>
-<g class="r-eyes"><ellipse cx="48" cy="52" rx="6" ry="7" fill="#58a6ff"/><ellipse cx="72" cy="52" rx="6" ry="7" fill="#58a6ff"/></g>
+<text class="r-icon" id="gicon" x="60" y="60" text-anchor="middle" font-size="22"></text><g class="r-eyes"><ellipse cx="48" cy="52" rx="6" ry="7" fill="#58a6ff"/><ellipse cx="72" cy="52" rx="6" ry="7" fill="#58a6ff"/></g>
 <path d="M50 62 Q60 68 70 62" stroke="#58a6ff" stroke-width="2.5" fill="none" stroke-linecap="round"/>
 <rect x="34" y="88" width="52" height="40" rx="12" fill="#1b2435" stroke="#a371f7" stroke-width="3"/>
 <circle cx="60" cy="108" r="7" fill="#a371f7" class="r-core"/>
 <rect class="r-arm-l" x="14" y="92" width="14" height="30" rx="7" fill="#1b2435" stroke="#a371f7" stroke-width="3"/>
 <rect class="r-arm-r" x="92" y="92" width="14" height="30" rx="7" fill="#1b2435" stroke="#a371f7" stroke-width="3"/>
-</g><ellipse cx="60" cy="145" rx="30" ry="4" fill="#000" opacity=".5" class="r-shadow"/></svg><div class="bubble"><span class="who">BIT</span><span id="line">Hi! I'm Bit. Let me show you around.</span></div></div>
+</g><ellipse cx="60" cy="145" rx="30" ry="4" fill="#000" opacity=".5" class="r-shadow"/></svg><div class="bubble"><span class="who">BIT</span><span id="line">Welcome. I'm Bit, your guide.</span></div></div>
 <div class="grain"></div><div class="vignette"></div><div class="spot" id="spot"></div>
 <nav><div class="wrap"><a class="logo" href="#top">NIKHIL SRIKAR</a><ul><li><a href="#how">How I build</a></li><li><a href="#projects">Work</a></li><li><a href="#journey">Journey</a></li><li><a href="#contact">Contact</a></li></ul></div></nav>
 <div class="chapter-index" id="cindex"><span>01</span><span>02</span><span>03</span><span>04</span><span>05</span></div>
@@ -181,6 +203,7 @@ footer{color:var(--muted);text-align:center;font-size:13px;padding:30px 0 40px}
     <div class="eyebrow">// Backend Engineer · Python · FastAPI · AI/LLM</div>
     <h1><span class="line"><span>I turn AI ideas</span></span><span class="line"><span>into <span class="grad">production</span></span></span><span class="line"><span>backends.</span></span></h1>
     <div class="typed" id="typed"></div>
+    <a href="#" class="btn primary tour-start" id="starttour">▶ Start the guided tour</a>
   </div>
   <div class="cast"><div class="cast-dev"><svg viewBox="0 0 140 170" class="dev"><g class="d-body">
 <circle cx="70" cy="40" r="24" fill="#c98b62"/>
@@ -190,17 +213,7 @@ footer{color:var(--muted);text-align:center;font-size:13px;padding:30px 0 40px}
 <path d="M34 112 Q36 72 70 70 Q104 72 106 112 Z" fill="#1f6feb"/>
 <path d="M58 70 L70 86 L82 70" fill="#0b3a8a"/>
 <g class="d-laptop"><rect x="38" y="98" width="64" height="40" rx="5" fill="#2a3446" transform="skewX(-8)"/><rect x="30" y="136" width="80" height="6" rx="3" fill="#3b475d"/><circle cx="66" cy="117" r="4" fill="#58a6ff" class="d-glow"/></g>
-</g><ellipse cx="70" cy="165" rx="38" ry="4" fill="#000" opacity=".5"/></svg><div class="tag">NIKHIL · the engineer</div></div><div class="cast-bot"><svg viewBox="0 0 120 150" class="robot" id="herobot"><g class="r-body">
-<line x1="60" y1="8" x2="60" y2="24" stroke="#8b95a7" stroke-width="3"/><circle class="r-ant" cx="60" cy="8" r="6" fill="#f0b44c"/>
-<rect x="22" y="24" width="76" height="58" rx="18" fill="#1b2435" stroke="#58a6ff" stroke-width="3"/>
-<rect x="32" y="36" width="56" height="32" rx="12" fill="#05070c"/>
-<g class="r-eyes"><ellipse cx="48" cy="52" rx="6" ry="7" fill="#58a6ff"/><ellipse cx="72" cy="52" rx="6" ry="7" fill="#58a6ff"/></g>
-<path d="M50 62 Q60 68 70 62" stroke="#58a6ff" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-<rect x="34" y="88" width="52" height="40" rx="12" fill="#1b2435" stroke="#a371f7" stroke-width="3"/>
-<circle cx="60" cy="108" r="7" fill="#a371f7" class="r-core"/>
-<rect class="r-arm-l" x="14" y="92" width="14" height="30" rx="7" fill="#1b2435" stroke="#a371f7" stroke-width="3"/>
-<rect class="r-arm-r" x="92" y="92" width="14" height="30" rx="7" fill="#1b2435" stroke="#a371f7" stroke-width="3"/>
-</g><ellipse cx="60" cy="145" rx="30" ry="4" fill="#000" opacity=".5" class="r-shadow"/></svg><div class="tag">BIT · the AI sidekick</div></div></div>
+</g><ellipse cx="70" cy="165" rx="38" ry="4" fill="#000" opacity=".5"/></svg><div class="tag">NIKHIL · the engineer</div></div></div>
   <div class="scrollhint">SCROLL</div>
 </header>
 
@@ -214,7 +227,7 @@ footer{color:var(--muted);text-align:center;font-size:13px;padding:30px 0 40px}
 
 <!-- SHOT 3 · Statement -->
 <section class="statement"><div class="wrap">
-  <span class="kicker">Act I · The setup</span>
+  <span class="kicker">The challenge</span>
   <p id="statement">An AI demo takes an afternoon. AI a business can trust has to answer from the right data, respond fast, stay safe, and keep people in control. That gap is where I work.</p>
 </div></section>
 
@@ -229,7 +242,7 @@ footer{color:var(--muted);text-align:center;font-size:13px;padding:30px 0 40px}
 
 <!-- SHOT 5 · Montage -->
 <section class="projects" id="projects">
-  <div class="wrap projects-head"><span class="kicker">Act II · The proof</span><h2>Real, tested codebases.</h2></div>
+  <div class="wrap projects-head"><span class="kicker">Selected work</span><h2>Real, tested codebases.</h2></div>
   <div class="track" id="track">
     <a class="card" href="https://github.com/mnikhilsrikar2512/recruitops"><div class="img"><img src="assets/recruitops-landing.jpg" alt="RecruitOps"></div><div class="body"><h4>RecruitOps</h4><p>Multi-tenant recruiting platform with human-approved AI agents for screening, briefs and triage.</p><div class="chips"><span class="chip m">590+ tests</span><span class="chip m">190+ endpoints</span><span class="chip">FastAPI</span><span class="chip">SQL Server</span></div><span class="go">View code →</span></div></a>
     <a class="card" href="https://github.com/mnikhilsrikar2512/Rebot"><div class="img"><img src="assets/rebot-architecture.svg" alt="Rebot"></div><div class="body"><h4>Rebot</h4><p>Tenant-aware chatbot API with guardrails, website RAG and a tool/webhook runtime.</p><div class="chips"><span class="chip m">45 tests</span><span class="chip m">p95 &lt; 700 ms</span><span class="chip">RAG</span></div><span class="go">View code →</span></div></a>
@@ -241,7 +254,7 @@ footer{color:var(--muted);text-align:center;font-size:13px;padding:30px 0 40px}
 
 <!-- SHOT 6 · Journey -->
 <section class="journey" id="journey"><div class="wrap">
-  <span class="kicker">Act III · The origin story</span><h2>From data and ML<br>to production AI.</h2>
+  <span class="kicker">Background</span><h2>From data and ML<br>to production AI.</h2>
   <div class="timeline"><div class="rail"></div><div class="fill" id="fill"></div>
     <div class="stop" style="--c:var(--blue)"><small>2018 – 2022</small><h5>BTech, Computer Science</h5><p>GITAM</p></div>
     <div class="stop" style="--c:var(--violet)"><small>2023 – 2024</small><h5>MS, Information Technology</h5><p>University of Cincinnati · GPA 3.79</p></div>
@@ -264,7 +277,7 @@ footer{color:var(--muted);text-align:center;font-size:13px;padding:30px 0 40px}
 <h6>Assistant directors</h6><div>Claude Code · OpenAI Codex</div>
 <h6>Quality control</h6><div>680+ automated tests</div>
 <h6>Filmed on location</h6><div>Hyderabad, India</div>
-<div class="the-end">THE END?</div><div style="font-size:16px;color:var(--muted);margin-top:16px">The sequel starts with your team. <a href="mailto:m.nikhilsrikar@gmail.com" style="color:var(--blue)">Get in touch →</a></div>
+<div class="the-end">Thank you</div><div style="font-size:16px;color:var(--muted);margin-top:16px">The sequel starts with your team. <a href="mailto:m.nikhilsrikar@gmail.com" style="color:var(--blue)">Get in touch →</a></div>
 </div></section>
 <footer>© 2026 Nikhil Srikar · Directed and built with AI agents.</footer>
 
@@ -294,7 +307,7 @@ if(reduce){bail();document.querySelectorAll(".w").forEach(w=>w.style.opacity=1);
 // smooth scroll on GSAP ticker
 let lenis=null;if(window.Lenis){lenis=new Lenis({lerp:.1,smoothWheel:true,wheelMultiplier:1,syncTouch:false});window.__lenis=lenis;lenis.on("scroll",ScrollTrigger.update);
 gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
-document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener("click",e=>{e.preventDefault();lenis.scrollTo(a.getAttribute("href"),{duration:1.6})}))}
+document.querySelectorAll('a[href^="#"]:not([href="#"])').forEach(a=>a.addEventListener("click",e=>{e.preventDefault();lenis.scrollTo(a.getAttribute("href"),{duration:1.6})}))}
 
 // progress bar
 gsap.to("#progress",{scaleX:1,ease:"none",scrollTrigger:{start:0,end:"max",scrub:true}});
@@ -369,17 +382,49 @@ const roll=document.getElementById("roll");
 gsap.to(roll,{y:()=>-(roll.offsetHeight+innerHeight*.42),ease:"none",scrollTrigger:{trigger:".credits",start:"top top",end:"+=110%",pin:true,scrub:true,invalidateOnRefresh:true}});
 // THE CAST: Bit narrates each shot
 const narr=document.getElementById("narrator"),lineEl=document.getElementById("line");
-intro.from(".cast-dev",{x:-160,opacity:0,duration:1.4},1.0).from(".cast-bot",{x:160,opacity:0,duration:1.4},1.15)
- .call(()=>document.querySelector("#herobot").classList.add("wave"),null,2.2);
+intro.from(".cast-dev",{x:-160,opacity:0,duration:1.4},1.0).to(narr,{opacity:1,y:0,duration:1,ease:"back.out(1.6)"},1.4)
+ .call(()=>act(0),null,1.5).from("#starttour",{opacity:0,y:20,duration:1},1.6);
 gsap.to(".cast",{yPercent:40,opacity:0,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"+=45%",scrub:.5}});
-ScrollTrigger.create({trigger:".numbers",start:"top 80%",onEnter:()=>gsap.to(narr,{opacity:1,y:0,duration:.8,ease:"expo.out"}),onLeaveBack:()=>gsap.to(narr,{opacity:0,y:30,duration:.4})});
+// Bit stays on screen from the first frame to the credits
+const guide=document.getElementById("guide"),gicon=document.getElementById("gicon");
+const ACTS=[["","wave"],["#","type"],["?","think"],["📄","point"],["⚡","zoom"],["🛡️","shield"],["✓","nod"],["⚙️","type"],["📁","point"],["🧪","type"],["🎓","think"],["✉️","wave"],["🎬","clap"]];
+const act=k=>{const [ic,a]=ACTS[k]||ACTS[0];guide.setAttribute("class","robot act-"+a+(ic?" icon":""));gicon.textContent=ic;};
 const say=t=>{if(lineEl.textContent===t)return;gsap.to(".bubble",{scale:.85,opacity:0,duration:.15,onComplete:()=>{lineEl.textContent=t;gsap.to(".bubble",{scale:1,opacity:1,duration:.5,ease:"back.out(2.5)"})}})};
-[[".numbers","These numbers are real. Nikhil counted every test."],[".statement","Here's the plot: demos are easy, production is hard."],
-[".chapters","Five scenes. Watch the data flow through each one."],[".projects","Meet the cast of projects. Click any card to see the code."],
-[".journey","Every hero needs an origin story."],[".cta","This is where you come in."],[".credits","Stay for the credits!"]]
-.forEach(([sel,t])=>ScrollTrigger.create({trigger:sel,start:"top 55%",end:"bottom 45%",onToggle:s=>{if(s.isActive)say(t)}}));
-const sceneLines=["Scene 1: I fetch the right documents, so I never make things up.","Scene 2: caches answer first. The big model only wakes up when needed.","Scene 3: off-topic or unsafe? Blocked before it reaches anyone.","Scene 4: I draft, a human decides. I like it that way.","Scene 5: Nikhil writes the spec, I help build, CI keeps us honest."];
-ScrollTrigger.create({trigger:".chapters",start:"top top",end:()=>"+="+(document.querySelectorAll(".ch").length*0.9*innerHeight),onUpdate:s=>{if(innerWidth>860)say(sceneLines[Math.min(4,Math.floor(s.progress*5))])}});
+// GUIDED TOUR: ordered stops, Bit narrates, tour bar controls, optional autoplay
+const chPin=()=>ScrollTrigger.getAll().find(t=>t.pin&&t.trigger&&t.trigger.classList.contains("chapters"));
+const prPin=()=>ScrollTrigger.getAll().find(t=>t.pin&&t.trigger&&t.trigger.classList.contains("projects"));
+const top=sel=>document.querySelector(sel).getBoundingClientRect().top+scrollY;
+const wide=()=>innerWidth>860;
+const STOPS=[
+ {t:"Welcome",l:"Welcome. I'm Bit, your guide. In two minutes you'll see how Nikhil builds production AI.",y:()=>0},
+ {t:"By the numbers",l:"Every number here is counted from Nikhil's public repositories.",y:()=>top(".numbers")-innerHeight*.1},
+ {t:"The challenge",l:"The core problem: AI demos are easy, production AI is hard.",y:()=>top(".statement")+innerHeight*.15},
+ ...[0,1,2,3,4].map(k=>({t:["Grounded answers","Speed and cost","Safety at scale","Human oversight","How he ships"][k],
+   l:["Stop 1: retrieval keeps answers grounded in the client's own documents.","Stop 2: layered caching serves most requests in about 20 ms, without calling the model.","Stop 3: every message is classified and policy-checked before it reaches tenant data.","Stop 4: agents draft, people approve, and every action is audited.","Stop 5: spec first, AI agents build, every change reviewed and tested in CI."][k],
+   y:()=>{const p=chPin();return p?p.start+(p.end-p.start)*((k*2+.5)/9.8):top(".ch:nth-child("+(k+1)+")")-60}})),
+ {t:"Selected work",l:"Selected work. Each card links to a real, tested codebase.",y:()=>top(".projects")},
+ {t:"More projects",l:"Every project ships with tests, Docker and documentation.",y:()=>{const p=prPin();return p?p.start+(p.end-p.start)*.75:top(".projects")+innerHeight}},
+ {t:"Background",l:"His path: computer science, a master's in IT, data and ML, then production AI.",y:()=>top(".journey")},
+ {t:"Get in touch",l:"That's the tour. If your team needs production AI, Nikhil is one email away.",y:()=>top(".cta")}
+];
+const bar=document.getElementById("tourbar"),tTitle=document.getElementById("tt"),tCount=document.getElementById("tc"),tPlay=document.getElementById("tplay");
+let cur=0,auto=null,touring=false;
+const go=(k,dur=1.6)=>{cur=Math.max(0,Math.min(STOPS.length-1,k));const s=STOPS[cur];touring=true;act(cur);
+ tTitle.textContent=s.t;tCount.textContent=(cur+1)+" / "+STOPS.length;say(s.l);
+ gsap.to(narr,{opacity:1,y:0,duration:.6});
+ if(lenis)lenis.scrollTo(s.y(),{duration:dur,easing:t=>1-Math.pow(1-t,4),onComplete:()=>setTimeout(()=>touring=false,100)});else scrollTo({top:s.y(),behavior:"smooth"})};
+const stop=()=>{clearInterval(auto);auto=null;tPlay.textContent="▶ Auto-play";tPlay.setAttribute("aria-pressed","false")};
+const play=()=>{tPlay.textContent="❚❚ Pause";tPlay.setAttribute("aria-pressed","true");auto=setInterval(()=>{if(cur>=STOPS.length-1){stop();return}go(cur+1)},5200)};
+document.getElementById("tnext").onclick=()=>{stop();go(cur+1)};
+document.getElementById("tprev").onclick=()=>{stop();go(cur-1)};
+tPlay.onclick=()=>auto?stop():(go(cur+1),play());
+document.getElementById("starttour").onclick=e=>{e.preventDefault();gsap.to(bar,{y:0,opacity:1,duration:.6,ease:"expo.out"});go(1);play()};
+addEventListener("keydown",e=>{if(e.key==="ArrowRight"){stop();go(cur+1)}if(e.key==="ArrowLeft"){stop();go(cur-1)}});
+// free scrolling: show the bar after the hero and keep the current stop in sync
+ScrollTrigger.create({trigger:".numbers",start:"top 80%",onEnter:()=>gsap.to(bar,{y:0,opacity:1,duration:.6,ease:"expo.out"}),onLeaveBack:()=>{if(!touring)gsap.to(bar,{y:80,opacity:0,duration:.4})}});
+ScrollTrigger.create({start:0,end:"max",onUpdate:()=>{if(touring)return;const y=scrollY+innerHeight*.35;let k=0;STOPS.forEach((s,i)=>{if(s.y()<=y)k=i});
+ if(k!==cur){cur=k;act(k);tTitle.textContent=STOPS[k].t;tCount.textContent=(k+1)+" / "+STOPS.length;say(STOPS[k].l)}}});
+ScrollTrigger.create({trigger:".credits",start:"top 60%",onEnter:()=>{say("Thanks for taking the tour.");act(12)},onLeaveBack:()=>{say(STOPS[STOPS.length-1].l);act(11)}});
 // magnetic buttons
 document.querySelectorAll(".mag").forEach(b=>{const x=gsap.quickTo(b,"x",{duration:.5,ease:"elastic.out(1,.4)"}),y=gsap.quickTo(b,"y",{duration:.5,ease:"elastic.out(1,.4)"});
  b.addEventListener("pointermove",e=>{const r=b.getBoundingClientRect();x((e.clientX-r.left-r.width/2)*.3);y((e.clientY-r.top-r.height/2)*.3)});
