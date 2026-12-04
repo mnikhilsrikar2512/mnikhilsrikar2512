@@ -108,12 +108,7 @@ Full-stack finance workspace with dashboards, budgets and reports.<br/><br/>
 Writing copilot running Phi-3 on Apple Silicon.<br/><br/>
 <sub>FastAPI · MLX-LM · Phi-3</sub>
 </td>
-<td width="50%" valign="top">
-<a href="https://mnikhilsrikar2512.github.io/singapore-entry-roadmap/"><img src="assets/singapore-roadmap.png" alt="Singapore Entry Roadmap"/></a>
-<h3>Singapore Entry Roadmap</h3>
-Interactive business-setup playbook. <a href="https://mnikhilsrikar2512.github.io/singapore-entry-roadmap/">Live page</a>.<br/><br/>
-<sub>HTML · JavaScript · GitHub Pages</sub>
-</td>
+<td width="50%" valign="top"></td>
 </tr>
 </table>
 
