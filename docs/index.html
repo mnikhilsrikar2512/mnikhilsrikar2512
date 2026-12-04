@@ -6,14 +6,14 @@
 <title>Nikhil Srikar · Backend & AI Engineer</title>
 <meta name="description" content="Nikhil Srikar, Backend & AI Engineer: multi-tenant FastAPI systems, low-latency RAG pipelines and human-in-the-loop AI agents.">
 <style>
-:root{--bg:#07090d;--bg2:#0d1117;--card:#11161e;--line:#232b36;--text:#e6edf3;--muted:#8b949e;--blue:#1f6feb;--sky:#58a6ff;--violet:#a371f7;--orange:#ff7a3d;--green:#3fb950;--ease:cubic-bezier(.16,1,.3,1)}
+:root{--bg:#0d1117;--bg2:#121826;--card:#161b22;--line:#232b36;--text:#e6edf3;--muted:#8b949e;--blue:#1f6feb;--sky:#58a6ff;--violet:#a371f7;--orange:#ff7a3d;--green:#3fb950;--ease:cubic-bezier(.16,1,.3,1)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--bg)}
 body{background:var(--bg);color:var(--text);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 .mono{font-family:"JetBrains Mono","Fira Code",ui-monospace,Menlo,monospace}
 ::selection{background:var(--violet);color:#fff}
-.grain{position:fixed;inset:-50%;pointer-events:none;z-index:90;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1s steps(6) infinite}
+.grain{position:fixed;inset:-50%;pointer-events:none;z-index:90;opacity:.03;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1s steps(6) infinite}
 @keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
 .vignette{position:fixed;inset:0;pointer-events:none;z-index:89;background:radial-gradient(ellipse at center,transparent 50%,rgba(0,0,0,.6))}
 .progress{position:fixed;top:0;left:0;height:2px;width:100%;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,var(--blue),var(--violet),var(--orange));z-index:95}
@@ -22,7 +22,7 @@ a{color:inherit;text-decoration:none}
 @media(pointer:fine){.cursor{display:block}}
 .opening{position:fixed;inset:0;z-index:100;background:#000;display:flex;align-items:center;justify-content:center;pointer-events:none}
 .opening .count{font-size:clamp(60px,12vw,160px);font-weight:800;letter-spacing:-.04em;color:#fff;opacity:.9}
-nav{position:fixed;top:0;left:0;right:0;z-index:80;display:flex;justify-content:space-between;align-items:center;padding:20px clamp(16px,5vw,64px);mix-blend-mode:difference}
+nav{position:fixed;top:22px;left:0;right:0;z-index:80;display:flex;justify-content:space-between;align-items:center;padding:20px clamp(16px,5vw,64px);mix-blend-mode:difference}
 nav .logo{font-weight:800;letter-spacing:.14em;font-size:13px}
 nav .links{display:flex;gap:28px;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
 nav .links a{opacity:.7;transition:opacity .3s}nav .links a:hover{opacity:1}
@@ -196,33 +196,72 @@ section{overflow-x:clip}
 @media(prefers-reduced-motion:reduce){.sprite img,.byte-btn{animation:none}}
 @media(prefers-reduced-motion:reduce){.grain,.aura,.status i,.scroll::after,.viz .flow,.marquee .row,.finale::before{animation:none!important}.about .big .w{opacity:1}.opening{display:none}}
 .no-js .opening{display:none}.no-js .about .big .w{opacity:1}
+
+/* ===== Production Cut additions ===== */
+.acts{position:fixed;top:0;left:0;right:0;z-index:96;display:flex;gap:6px;padding:5px clamp(16px,5vw,64px) 0;height:22px;background:linear-gradient(#0d1117,rgba(13,17,23,0));pointer-events:none}
+.acts .seg{flex:1;display:flex;flex-direction:column;gap:3px;min-width:0}
+.acts .seg span{font:500 9px/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.18em;text-transform:uppercase;color:#6e7681;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .3s}
+.acts .seg.on span{color:#e6edf3}
+.acts .seg i{display:block;height:2px;border-radius:2px;background:#232b36;overflow:hidden}
+.acts .seg i b{display:block;height:100%;width:100%;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,var(--blue),var(--violet),var(--orange))}
+@media(max-width:600px){.acts .seg span{font-size:8px;letter-spacing:.08em}}
+.say{position:absolute;z-index:3;max-width:250px;padding:12px 15px;border-radius:16px 16px 16px 4px;background:rgba(22,27,34,.92);border:1px solid rgba(163,113,247,.45);box-shadow:0 14px 40px rgba(0,0,0,.45),0 0 24px rgba(163,113,247,.15);font-size:13.5px;line-height:1.45;color:#e6edf3;text-align:left}
+.say b{display:block;font:600 10px/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.2em;color:var(--orange);margin-bottom:6px}
+.hero .say{right:calc(clamp(10px,7vw,120px) + min(13vh,110px));bottom:calc(min(74vh,640px) - 6px);border-radius:16px 16px 4px 16px}
+@media(max-width:860px){.hero .say{position:relative;right:auto;bottom:auto;margin:0 auto 6px;max-width:300px}}
+.hero h1 .l0{display:block;font-size:.26em;letter-spacing:-.02em;color:var(--muted);font-weight:700;margin-bottom:.12em}
+.role{font-size:clamp(18px,2vw,26px);font-weight:700;letter-spacing:-.01em;margin:-10px 0 18px;color:var(--text)}.role span{color:var(--orange)}
+.sprite .par:has(.pose){position:relative;width:100%}
+.sprite .pose{position:absolute;inset:0;display:flex;justify-content:center;align-items:flex-end;transition:opacity .5s var(--ease)}
+.sprite .pose.alt{opacity:0}.sprite.swap .pose.alt{opacity:1}.sprite.swap .pose.main{opacity:0}
+.switch{margin-top:44px;border:1px solid var(--line);border-radius:22px;background:var(--card);overflow:hidden}
+.switch .tabs{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
+.switch .tabs button{font:600 13px/1.3 Inter,system-ui,sans-serif;color:var(--muted);background:none;border:0;border-right:1px solid var(--line);padding:16px 14px;text-align:left;cursor:pointer;transition:color .3s,background .3s}
+.switch .tabs button:last-child{border-right:0}.switch .tabs button small{display:block;font:500 10px/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.15em;color:#6e7681;margin-bottom:6px}
+.switch .tabs button:hover{color:#fff}.switch .tabs button.on{color:#fff;background:linear-gradient(180deg,rgba(31,111,235,.18),transparent)}.switch .tabs button.on small{color:var(--orange)}
+.switch .pane{padding:24px 26px;display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center}
+.switch .pane h4{font-size:20px;letter-spacing:-.01em;margin-bottom:6px}.switch .pane p{color:var(--muted);font-size:14.5px}
+.switch .flow{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.switch .flow span{font:500 11.5px/1 "JetBrains Mono",ui-monospace,monospace;padding:8px 11px;border:1px solid rgba(88,166,255,.35);border-radius:8px;color:#c9d1d9;background:#0d1117}
+.switch .flow span+span::before{content:"→ ";color:var(--violet)}
+.switch .live{font:600 10px/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.2em;color:var(--green);display:flex;align-items:center;gap:8px;white-space:nowrap}.switch .live i{width:8px;height:8px;border-radius:50%;background:var(--green);animation:ping 2s infinite}
+@media(max-width:700px){.switch .tabs{grid-template-columns:1fr 1fr}.switch .tabs button:nth-child(2){border-right:0}.switch .tabs button:nth-child(-n+2){border-bottom:1px solid var(--line)}.switch .pane{grid-template-columns:1fr}}
+.demo button.tg{border-style:dashed}.demo button.tg.on{border-style:solid}
+.finale .say{position:relative;margin:0 auto 18px;max-width:340px;border-radius:16px;text-align:center}
+.copy{font:inherit}
+.toast{position:fixed;left:50%;bottom:32px;transform:translate(-50%,20px);z-index:120;background:#e6edf3;color:#0d1117;font-weight:600;font-size:14px;padding:12px 18px;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:.35s var(--ease)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.byte-btn img{object-fit:contain!important;object-position:50% 100%!important;padding:6px 4px 0}
+.byte-btn img.swap{animation:spring .6s cubic-bezier(.34,1.56,.64,1)}@keyframes spring{0%{transform:translateY(14px) scale(.7)}60%{transform:translateY(-4px) scale(1.06)}100%{transform:none}}
+.byte-btn.hop{animation:hop .6s cubic-bezier(.34,1.56,.64,1)}@keyframes hop{40%{transform:translateY(-18px)}}
+@media(prefers-reduced-motion:reduce){.byte-btn img.swap,.byte-btn.hop{animation:none}.sprite .pose{transition:none}}
 </style>
 </head>
 <body class="no-js">
 <script>document.body.classList.remove("no-js")</script>
 <div class="opening" id="opening"><div class="lb t"></div><div class="lb b"></div><div class="count mono" id="count" aria-hidden="true">00</div><button class="skip mono" id="skip" type="button">SKIP INTRO ›</button></div>
-<div class="film" aria-hidden="true"><i id="filmfill"></i><b id="filmscene">00</b></div>
+<div class="acts" id="acts" aria-hidden="true"><div class="seg"><span>Prologue</span><i><b></b></i></div><div class="seg"><span>Act I · Origin</span><i><b></b></i></div><div class="seg"><span>Act II · Builds</span><i><b></b></i></div><div class="seg"><span>Act III · Craft</span><i><b></b></i></div><div class="seg"><span>Act IV · Wrap</span><i><b></b></i></div></div>
 <div class="grain" aria-hidden="true"></div><div class="vignette" aria-hidden="true"></div>
-<div class="progress" id="progress" aria-hidden="true"></div>
 <div class="cursor" id="cursor" aria-hidden="true"></div>
 
 <nav>
   <a href="#top" class="logo">NIKHIL SRIKAR</a>
-  <div class="links"><a href="#about">About</a><a href="#work">Work</a><a href="#stack">Stack</a><a href="#contact">Contact</a><a class="cv" href="resume.pdf" download>Resume ↓</a></div>
+  <div class="links"><a href="#about">Origin</a><a href="#work">Builds</a><a href="#stack">Craft</a><a href="#contact">Wrap</a><a class="cv" href="resume.pdf" download>Resume ↓</a></div>
 </nav>
-<div class="dots mono" id="dots"><a href="#top"><span>INTRO</span><i></i></a><a href="#about"><span>ABOUT</span><i></i></a><a href="#work"><span>WORK</span><i></i></a><a href="#stack"><span>STACK</span><i></i></a><a href="#contact"><span>CONTACT</span><i></i></a></div>
+<div class="dots mono" id="dots"><a href="#top"><span>PROLOGUE</span><i></i></a><a href="#about"><span>ACT I</span><i></i></a><a href="#work"><span>ACT II</span><i></i></a><a href="#stack"><span>ACT III</span><i></i></a><a href="#contact"><span>ACT IV</span><i></i></a></div>
 
 <main>
 <section class="hero" id="top">
   <canvas id="net" aria-hidden="true"></canvas>
   <div class="aura a1" aria-hidden="true"></div><div class="aura a2" aria-hidden="true"></div>
-  <div class="sprite hero-sprite"><div class="par"><img src="assets/sprites/wave.webp" width="470" height="539" alt="Nikhil waving hello with Byte the fox" fetchpriority="high" decoding="async"></div></div>
+  <div class="say" role="note"><b>BYTE</b>Psst, looking for someone who ships real AI systems, not just notebook demos?</div>
+  <div class="sprite hero-sprite"><div class="par"><img src="assets/sprites/duo_01.webp" width="470" height="539" alt="Nikhil waving hello with Byte the fox" fetchpriority="high" decoding="async"></div></div>
   <div class="wrap">
-    <div class="status h-in"><i></i>Backend &amp; AI Engineer · open to new roles</div>
-    <h1 aria-label="Nikhil Srikar"><span class="l1" data-chars>Nikhil</span><br><span class="l2 grad" data-chars>Srikar</span></h1>
+    <div class="status h-in"><i></i>00 / Opening frame · open to new roles</div>
+    <h1 aria-label="Mangalampalli Nikhil Srikar"><span class="l0 h-in">Mangalampalli</span><span class="l1" data-chars>Nikhil</span><br><span class="l2 grad" data-chars>Srikar</span></h1>
+    <p class="role h-in">Backend <span>&amp;</span> AI Engineer</p>
     <div class="bottom">
-      <p class="sub h-in">I build <em>multi-tenant FastAPI systems</em>, <em>low-latency RAG pipelines</em> and <em>human-in-the-loop AI agents</em> that hold up in production.</p>
-      <div class="ctas h-in"><a class="btn primary mag" href="#work">Explore projects →</a><a class="btn ghost mag" href="resume.pdf" download>Download resume ↓</a></div>
+      <p class="sub h-in">I build <em>multi-tenant FastAPI architectures</em>, <em>low-latency RAG pipelines</em> and <em>human-in-the-loop AI agents</em> that hold up under real production load.</p>
+      <div class="ctas h-in"><a class="btn primary mag" id="startReel" href="#about">Start the Reel ↓</a><a class="btn ghost mag" href="resume.pdf" download>Download resume ↓</a></div>
     </div>
   </div>
   <div class="scroll mono" aria-hidden="true">SCROLL</div>
@@ -230,10 +269,18 @@ section{overflow-x:clip}
 
 <section class="about" id="about">
   <div class="wrap">
-    <div class="label mono"><b>01</b>About</div>
-    <div class="sprite about-sprite"><div class="par"><img src="assets/sprites/think.webp" width="338" height="536" alt="Nikhil thinking, hand on chin, while Byte tilts his head" loading="lazy" decoding="async"></div></div>
-    <p class="big" id="bigtext">For the past year I've been a backend engineer at <strong>Visionyle Solutions</strong>, shipping end-to-end services across <strong>four live B2B SaaS products</strong>. I design the API, model the data, write the tests and deploy, building fast with AI coding agents and reviewing every change. Before that, an <strong>M.S. in Information Technology</strong> from the University of Cincinnati.</p>
-    <div class="chips rv"><span class="chip">Workforce management</span><span class="chip">Project planning</span><span class="chip">WhatsApp Business automation</span><span class="chip">Billing &amp; invoicing</span></div>
+    <div class="label mono"><b>01</b>Studio &amp; origin</div>
+    <div class="sprite about-sprite" id="aboutSprite"><div class="par"><div class="pose main"><img src="assets/sprites/duo_11.webp" width="340" height="525" alt="Nikhil standing with Byte sitting beside him" loading="lazy" decoding="async"></div><div class="pose alt"><img src="assets/sprites/duo_02.webp" width="338" height="536" alt="Nikhil thinking, hand on chin, while Byte tilts his head" loading="lazy" decoding="async"></div></div></div>
+    <p class="big" id="bigtext">For over a year I've been a Junior Developer at <strong>Visionyle Solutions</strong> in India, owning end-to-end backend services across <strong>four live B2B SaaS products</strong>. Before that, an <strong>M.S. in Information Technology</strong> from the University of Cincinnati (3.79 GPA), where I led predictive workforce analytics models that improved accuracy by <strong>30%</strong>.</p>
+    <div class="switch rv" id="switch">
+      <div class="tabs" role="tablist" aria-label="Production work at Visionyle">
+        <button role="tab" aria-selected="true" class="on" data-k="0"><small>PRODUCT 01</small>Workforce Management</button>
+        <button role="tab" aria-selected="false" data-k="1"><small>PRODUCT 02</small>Project Planning Hub</button>
+        <button role="tab" aria-selected="false" data-k="2"><small>PRODUCT 03</small>WhatsApp Business Tool</button>
+        <button role="tab" aria-selected="false" data-k="3"><small>PRODUCT 04</small>Billing &amp; Invoicing</button>
+      </div>
+      <div class="pane" role="tabpanel" aria-live="polite"><div><h4 id="swT">Workforce Management</h4><p id="swD">API design, data modeling and role permissions for a live workforce platform.</p><div class="flow" id="swF"><span>REST API design</span><span>Role permissions</span><span>SQL Server data model</span></div></div><div class="live"><i></i>LIVE IN PRODUCTION</div></div>
+    </div>
     <div class="stats rv">
       <div class="stat"><div class="n"><span data-count="1">1</span>+</div><div class="l">year shipping to production</div></div>
       <div class="stat"><div class="n" data-count="4">4</div><div class="l">live B2B SaaS products</div></div>
@@ -244,10 +291,10 @@ section{overflow-x:clip}
 </section>
 
 <section class="work" id="work">
-  <div class="head"><div><div class="label mono"><b>02</b>Selected work</div><h2 class="split"><span class="ln"><span>Four builds,</span></span><span class="ln"><span class="grad">four hard problems.</span></span></h2></div><p>Each one is public on GitHub, with tests and CI. <span class="counter mono" id="counter"></span></p></div>
+  <div class="head"><div><div class="label mono"><b>02</b>Featured builds</div><h2 class="split"><span class="ln"><span>Four builds,</span></span><span class="ln"><span class="grad">four hard problems.</span></span></h2></div><p>Each one is public on GitHub, with tests and CI. <span class="counter mono" id="counter"></span></p></div>
   <div class="track" id="track">
 
-    <article class="proj" style="--c:#a371f7">
+    <article class="proj" id="p-ro" style="--c:#a371f7">
       <div class="viz" id="d-ro"><svg viewBox="0 0 360 300" aria-label="Diagram: three tenants pass an RBAC and MFA gate, then reach only their own data rows">
   <text x="180" y="22" text-anchor="middle" style="fill:#8b949e">pick a tenant: only its rows light up</text>
   <g class="tn" data-i="0"><rect class="box node" x="10" y="40" width="88" height="34" rx="8"/><text x="54" y="61" text-anchor="middle">Tenant A</text></g>
@@ -261,16 +308,16 @@ section{overflow-x:clip}
   <circle id="ro-dot" r="5" fill="#e6edf3" cx="54" cy="57" opacity="0"/>
   <g id="ro-audit" opacity="0"><rect x="196" y="236" width="156" height="30" rx="15" fill="#0f2a17" stroke="#3fb950"/><text x="274" y="255" text-anchor="middle" style="fill:#7ee787">✓ approved · audited</text></g>
 </svg>
-<div class="demo"><div class="row"><button data-t="0" class="on">Tenant A</button><button data-t="1">Tenant B</button><button data-t="2">Tenant C</button><button class="cta" id="ro-approve">Approve AI agent action</button></div><div class="out" id="ro-out" aria-live="polite">Tenant A sees <b>only Tenant A rows</b>. The agent's draft waits for a person.</div></div></div>
+<div class="demo"><div class="row"><button data-t="0" class="on">Tenant A</button><button data-t="1">Tenant B</button><button data-t="2">Tenant C</button></div><div class="row"><button data-a="0" class="on">Resume Screener</button><button data-a="1">Daily Brief</button><button data-a="2">Inbox Triage</button><button class="cta" id="ro-approve">Human Approve</button></div><div class="out" id="ro-out" aria-live="polite">Tenant A sees <b>only Tenant A rows</b> (RBAC, MFA and field-level visibility). Resume Screener output is queued for a person.</div></div></div>
       <div class="info"><div class="no mono">01 / SECURITY &amp; SCALE</div><h3>RecruitOps</h3>
-        <p>A 46K-line multi-tenant applicant tracking system. Tenant isolation lives in the data layer, and AI agents (resume screener, daily brief, inbox triage) act only after a person approves.</p>
-        <div class="metrics"><div class="metric"><b>190+</b><span>FastAPI endpoints</span></div><div class="metric"><b>590+</b><span>CI tests</span></div><div class="metric"><b>&lt;400 ms</b><span>p95 reads</span></div></div>
+        <p>A 46K-line multi-tenant applicant tracking system. Tenant isolation lives in the data layer (RBAC, MFA and field-level visibility rules), and AI agents (resume screener, daily brief, inbox triage) act only after a person approves.</p>
+        <div class="metrics"><div class="metric"><b>190+</b><span>FastAPI endpoints</span></div><div class="metric"><b>590+</b><span>CI tests</span></div><div class="metric"><b>&lt;400 ms</b><span>p95 reads · &lt;800 ms writes</span></div></div>
         <div class="tags"><span class="tag">FastAPI</span><span class="tag">SQL Server</span><span class="tag">RBAC</span><span class="tag">MFA</span><span class="tag">AI agents</span><span class="tag">Docker</span></div>
         <a class="gh mono" href="https://github.com/mnikhilsrikar2512/recruitops" target="_blank" rel="noopener"><u>View on GitHub</u><span>↗</span></a></div>
-      <div class="sprite cast"><div class="par"><img src="assets/sprites/shield.webp" width="398" height="536" alt="Nikhil holding a glowing shield while Byte stands guard" loading="lazy" decoding="async"></div></div>
+      <div class="sprite cast"><div class="par"><img src="assets/sprites/duo_03.webp" width="398" height="536" alt="Nikhil holding a glowing shield while Byte stands guard" loading="lazy" decoding="async"></div></div>
     </article>
 
-    <article class="proj" style="--c:#ff7a3d">
+    <article class="proj" id="p-ti" style="--c:#ff7a3d">
       <div class="viz" id="d-ti"><svg viewBox="0 0 360 300" aria-label="Diagram: five-stage pipeline; a cache hit exits at the first stage in about 20 milliseconds, a cold run goes through all five">
   <text id="ti-lat" x="180" y="40" text-anchor="middle" style="font-size:26px;fill:#e6edf3;font-weight:700">— ms</text>
   <text x="180" y="62" text-anchor="middle" style="fill:#8b949e">press a button to race a request</text>
@@ -279,21 +326,21 @@ section{overflow-x:clip}
   <rect class="box node" x="76" y="128" width="58" height="44" rx="8"/><text x="105" y="147" text-anchor="middle">Rule</text><text x="105" y="161" text-anchor="middle">engine</text>
   <rect class="box node" x="146" y="128" width="58" height="44" rx="8"/><text x="175" y="147" text-anchor="middle">Semantic</text><text x="175" y="161" text-anchor="middle">cache</text>
   <rect class="box node" x="216" y="128" width="58" height="44" rx="8"/><text x="245" y="147" text-anchor="middle">FAISS</text><text x="245" y="161" text-anchor="middle">router</text>
-  <rect class="box node" x="286" y="128" width="68" height="44" rx="8"/><text x="320" y="147" text-anchor="middle">Local</text><text x="320" y="161" text-anchor="middle">LLM</text>
+  <rect class="box node" x="286" y="128" width="68" height="44" rx="8"/><text x="320" y="147" text-anchor="middle">Ollama</text><text x="320" y="161" text-anchor="middle">LLM</text>
   <path class="flow" d="M35 172V230H90" style="stroke:#ff7a3d"/><rect x="90" y="214" width="124" height="32" rx="16" fill="#2a1508" stroke="#ff7a3d"/><text x="152" y="234" text-anchor="middle" style="fill:#ffb38a">cache hit · ~20 ms</text>
   <path class="flow" d="M320 172V266H250"/><rect x="130" y="252" width="120" height="30" rx="15" class="box"/><text x="190" y="271" text-anchor="middle" style="fill:#8b949e">cold run · ~1 s</text>
   <circle id="ti-dot" r="6" fill="#ff7a3d" cx="0" cy="150" opacity="0"/>
 </svg>
-<div class="demo"><div class="row"><button class="cta" data-run="hit">▶ Cache hit</button><button class="cta" data-run="cold" style="background:#30363d;border-color:#30363d;color:#e6edf3">▶ Cold run</button></div><div class="out" id="ti-out" aria-live="polite">Run the latency demo to compare the two paths.</div></div></div>
+<div class="demo"><div class="row"><button class="cta" data-run="hit">▶ Cache Hit (~20 ms)</button><button class="cta" data-run="cold" style="background:#30363d;border-color:#30363d;color:#e6edf3">▶ Cold Run (~1,000 ms)</button><button class="tg" id="ti-hr" aria-pressed="false">HR-Safe Guardrails: off</button></div><div class="out" id="ti-out" aria-live="polite">Run the latency demo to compare the two paths.</div></div></div>
       <div class="info"><div class="no mono">02 / SPEED</div><h3>AI Text Improver API</h3>
-        <p>A layered inference pipeline (Redis exact cache, rule engine, semantic cache, FAISS intent router, then a local Ollama LLM), so most requests never reach the model. An HR-safe variant adds guardrails.</p>
+        <p>A layered inference pipeline (Redis exact cache → rule engine → semantic cache → FAISS intent router → local Ollama LLM) that cuts local LLM latency on cache hits, so most requests never reach the model. An HR-safe variant adds guardrails.</p>
         <div class="metrics"><div class="metric"><b>~1 s → ~20 ms</b><span>on cache hits</span></div><div class="metric"><b>5</b><span>pipeline stages</span></div><div class="metric"><b>43</b><span>tests</span></div></div>
         <div class="tags"><span class="tag">FastAPI</span><span class="tag">Ollama</span><span class="tag">Redis</span><span class="tag">FAISS</span></div>
         <a class="gh mono" href="https://github.com/mnikhilsrikar2512/ai-text-improver-api" target="_blank" rel="noopener"><u>View on GitHub</u><span>↗</span></a></div>
-      <div class="sprite cast"><div class="par"><img src="assets/sprites/run.webp" width="523" height="512" alt="Nikhil and Byte sprinting forward" loading="lazy" decoding="async"></div></div>
+      <div class="sprite cast"><div class="par"><img src="assets/sprites/duo_04.webp" width="523" height="512" alt="Nikhil and Byte sprinting forward" loading="lazy" decoding="async"></div></div>
     </article>
 
-    <article class="proj" style="--c:#58a6ff">
+    <article class="proj" id="p-rb" style="--c:#58a6ff">
       <div class="viz" id="d-rb"><svg viewBox="0 0 360 300" aria-label="Diagram: a message goes through a 12-domain classifier and guardrails; allowed requests reach RAG and tools, off-scope ones are blocked">
   <text x="180" y="30" text-anchor="middle" style="fill:#8b949e">pick a prompt to send it through</text>
   <rect class="box node" x="8" y="128" width="70" height="44" rx="8"/><text x="43" y="155" text-anchor="middle">Message</text>
@@ -302,21 +349,21 @@ section{overflow-x:clip}
   <path class="flow" d="M180 150H206"/>
   <rect class="box node" x="206" y="128" width="70" height="44" rx="8"/><text x="241" y="155" text-anchor="middle">Guardrails</text>
   <path class="flow" d="M276 150C300 150 300 80 316 80"/>
-  <rect id="rb-rag" class="box node" x="290" y="58" width="64" height="44" rx="8"/><text x="322" y="77" text-anchor="middle">RAG +</text><text x="322" y="91" text-anchor="middle">tools</text>
+  <rect id="rb-rag" class="box node" x="290" y="58" width="64" height="44" rx="8"/><text x="322" y="77" text-anchor="middle">JWT RAG</text><text x="322" y="91" text-anchor="middle">+ tools</text>
   <path class="flow" d="M241 172V226" style="stroke:#f85149"/>
   <rect id="rb-block" class="node" x="186" y="226" width="110" height="30" rx="15" fill="#2a0f12" stroke="#f85149"/><text x="241" y="245" text-anchor="middle" style="fill:#ffa198">blocked off-scope</text>
   <circle id="rb-dot" r="6" fill="#58a6ff" cx="43" cy="150" opacity="0"/>
 </svg>
-<div class="demo"><div class="row"><button data-p="price">"What's on the Pro plan?"</button><button data-p="off">"Write me a poem"</button><button data-p="hook">"Where's order #4821?"</button></div><div class="out" id="rb-out" aria-live="polite">Every answer is scoped by a role-aware JWT.</div></div></div>
+<div class="demo"><div class="row"><button data-p="price">Ask about billing</button><button data-p="off">Off-topic prompt</button><button data-p="hook">Trigger order webhook</button></div><div class="out" id="rb-out" aria-live="polite">12-domain classifier → guardrails → role-scoped JWT website RAG &amp; tools.</div></div></div>
       <div class="info"><div class="no mono">03 / SAFE AI</div><h3>Rebot</h3>
         <p>A tenant-aware chatbot API. A 12-domain classifier and guardrails check every message, then it answers with website RAG and a tool/webhook runtime.</p>
         <div class="metrics"><div class="metric"><b>12</b><span>domain classifier</span></div><div class="metric"><b>&lt;700 ms</b><span>p95 latency target</span></div><div class="metric"><b>45</b><span>tests + OpenAPI snapshots</span></div></div>
         <div class="tags"><span class="tag">FastAPI</span><span class="tag">RAG</span><span class="tag">PyJWT</span><span class="tag">SQL Server</span><span class="tag">Docker</span></div>
         <a class="gh mono" href="https://github.com/mnikhilsrikar2512/Rebot" target="_blank" rel="noopener"><u>View on GitHub</u><span>↗</span></a></div>
-      <div class="sprite cast"><div class="par"><img src="assets/sprites/type.webp" width="449" height="539" alt="Nikhil typing on a laptop while Byte peeks over his shoulder" loading="lazy" decoding="async"></div></div>
+      <div class="sprite cast"><div class="par"><img src="assets/sprites/duo_05.webp" width="449" height="539" alt="Nikhil typing on a laptop while Byte peeks over his shoulder" loading="lazy" decoding="async"></div></div>
     </article>
 
-    <article class="proj" style="--c:#3fb950">
+    <article class="proj" id="p-fi" style="--c:#3fb950">
       <div class="viz" id="d-fi"><svg viewBox="0 0 360 300" aria-label="Interactive finance dashboard with monthly spend bars, a trend line and export buttons">
   <rect class="box" x="10" y="14" width="340" height="272" rx="14"/>
   <text x="30" y="44">Spend</text><text id="fi-delta" x="330" y="44" text-anchor="end" style="fill:#3fb950">↓ 12%</text>
@@ -326,13 +373,13 @@ section{overflow-x:clip}
   <g id="fi-labels"></g>
   <g class="tip" id="fi-tip"><rect x="0" y="0" width="64" height="24" rx="6" fill="#e6edf3"/><text id="fi-tipt" x="32" y="16" text-anchor="middle" style="fill:#0d1117;font-weight:700">$0</text></g>
 </svg>
-<div class="demo"><div class="row"><button data-v="m" class="on">Monthly</button><button data-v="q">Quarterly</button><button data-x="CSV">Export CSV</button><button data-x="PDF">Export PDF</button></div><div class="out" id="fi-out" aria-live="polite">Hover a bar for its value.</div></div></div>
+<div class="demo"><div class="row"><button data-v="u" class="on">User Dashboard</button><button data-v="a">Admin Dashboard</button><button data-x="CSV">Export CSV</button><button data-x="PDF">Export PDF</button></div><div class="out" id="fi-out" aria-live="polite">Hover a bar for its value.</div></div></div>
       <div class="info"><div class="no mono">04 / FULL STACK</div><h3>Finly</h3>
         <p>A finance management platform with user and admin dashboards, budgets and reports. JWT auth with bcrypt, rate-limit middleware, CSV/PDF exports and one-command setup.</p>
         <div class="metrics"><div class="metric"><b>65</b><span>API endpoints</span></div><div class="metric"><b>CSV · PDF</b><span>exports</span></div><div class="metric"><b>1 cmd</b><span>Docker Compose setup</span></div></div>
         <div class="tags"><span class="tag">FastAPI</span><span class="tag">SQLAlchemy</span><span class="tag">SQL Server</span><span class="tag">Docker</span><span class="tag">JavaScript</span></div>
         <a class="gh mono" href="https://github.com/mnikhilsrikar2512/FinanceTracker" target="_blank" rel="noopener"><u>View on GitHub</u><span>↗</span></a></div>
-      <div class="sprite cast"><div class="par"><img src="assets/sprites/plan.webp" width="432" height="538" alt="Nikhil reading a glowing blueprint while Byte points at it" loading="lazy" decoding="async"></div></div>
+      <div class="sprite cast"><div class="par"><img src="assets/sprites/duo_06.webp" width="432" height="538" alt="Nikhil reading a glowing blueprint while Byte points at it" loading="lazy" decoding="async"></div></div>
     </article>
   </div>
 </section>
@@ -340,7 +387,7 @@ section{overflow-x:clip}
 <section class="stack" id="stack">
   <div class="wrap">
     <div class="label mono"><b>03</b>Stack &amp; process</div>
-    <div class="sprite stack-sprite"><div class="par"><img src="assets/sprites/thumbs.webp" width="427" height="542" alt="Nikhil giving a thumbs up while Byte does a happy hop" loading="lazy" decoding="async"></div></div>
+    <div class="sprite stack-sprite"><div class="par"><img src="assets/sprites/duo_07.webp" width="427" height="542" alt="Nikhil giving a thumbs up while Byte does a happy hop" loading="lazy" decoding="async"></div></div>
     <h2 class="split"><span class="ln"><span>The tools matter.</span></span><span class="ln"><span class="grad">The review matters more.</span></span></h2>
     <div class="marquee" aria-label="Tech stack">
       <div class="row"><span>Python</span><span>FastAPI</span><span>SQLAlchemy</span><span>SQL Server</span><span>Redis</span><span>FAISS</span><span>Pytest</span><span>Docker</span><span>Python</span><span>FastAPI</span><span>SQLAlchemy</span><span>SQL Server</span><span>Redis</span><span>FAISS</span><span>Pytest</span><span>Docker</span></div>
@@ -348,21 +395,22 @@ section{overflow-x:clip}
     </div>
     <div class="steps" id="steps">
       <svg viewBox="0 0 100 4" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="sg"><stop offset="0" stop-color="#58a6ff"/><stop offset="1" stop-color="#a371f7"/></linearGradient></defs><line x1="0" y1="2" x2="100" y2="2" stroke="#232b36" stroke-width="1" vector-effect="non-scaling-stroke"/><line id="stepline" x1="0" y1="2" x2="100" y2="2" stroke="url(#sg)" stroke-width="2" vector-effect="non-scaling-stroke" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg>
-      <div class="step"><div class="dot mono">01</div><h4>Write the spec</h4><p>Endpoints, data model and edge cases on paper first.</p></div>
-      <div class="step"><div class="dot mono">02</div><h4>AI agents build</h4><p>Claude Code and OpenAI Codex do the heavy typing.</p></div>
-      <div class="step"><div class="dot mono">03</div><h4>I review every diff</h4><p>Nothing merges that I can't explain.</p></div>
-      <div class="step"><div class="dot mono">04</div><h4>CI proves it</h4><p>Tests, contract checks and latency budgets on every push.</p></div>
+      <div class="step"><div class="dot mono">01</div><h4>Write the spec</h4><p>Endpoints, SQL Server schemas and edge cases first.</p></div>
+      <div class="step"><div class="dot mono">02</div><h4>AI agents build</h4><p>Claude Code and OpenAI Codex accelerate implementation.</p></div>
+      <div class="step"><div class="dot mono">03</div><h4>Human diff review</h4><p>Every line inspected; nothing merges unexplained.</p></div>
+      <div class="step"><div class="dot mono">04</div><h4>CI proves it</h4><p>Pytest, OpenAPI contract checks, a throwaway SQL Server and p95 latency budgets.</p></div>
     </div>
   </div>
 </section>
 
 <section class="finale" id="contact">
   <div class="wrap">
-    <div class="sprite finale-sprite"><div class="par"><img src="assets/sprites/clap.webp" width="289" height="541" alt="Nikhil holding a film clapperboard with Byte perched on his shoulder" loading="lazy" decoding="async"></div></div>
-    <div class="label mono" style="justify-content:center"><b>04</b>The final frame</div>
+    <div class="sprite finale-sprite" id="finaleSprite"><div class="par"><div class="pose main"><img src="assets/sprites/duo_08.webp" width="289" height="541" alt="Nikhil holding a film clapperboard with Byte perched on his shoulder" loading="lazy" decoding="async"></div><div class="pose alt"><img src="assets/sprites/duo_12.webp" width="396" height="500" alt="Nikhil and Byte taking a bow" loading="lazy" decoding="async"></div></div></div>
+    <div class="say rv" role="note"><b>BYTE</b>Scene complete! Ready to build your next backend or AI system?</div>
+    <div class="label mono" style="justify-content:center"><b>04</b>That's a wrap</div>
     <h2 class="split"><span class="ln"><span>That's a wrap.</span></span><span class="ln"><span class="grad">Let's build something fast.</span></span></h2>
-    <div class="contact rv">
-      <a class="btn primary mag" href="mailto:m.nikhilsrikar@gmail.com">m.nikhilsrikar@gmail.com</a>
+    <div class="contact rv" id="contactCtas">
+      <button class="btn primary mag copy" id="copyMail" type="button" data-mail="m.nikhilsrikar@gmail.com">m.nikhilsrikar@gmail.com · copy</button>
       <a class="btn ghost mag" href="https://www.linkedin.com/in/nikhil-srikar-engineer" target="_blank" rel="noopener">LinkedIn ↗</a>
       <a class="btn ghost mag" href="https://github.com/mnikhilsrikar2512" target="_blank" rel="noopener">GitHub ↗</a>
       <a class="btn ghost mag" href="resume.pdf" download>Resume ↓</a>
@@ -373,10 +421,11 @@ section{overflow-x:clip}
 </section>
 </main>
 <footer><span>© 2026 Mangalampalli Nikhil Srikar</span><span class="mono">Backend · AI · Production</span></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <div class="byte" id="byte" data-mood="happy">
-  <div class="byte-menu" id="byteMenu" role="menu" aria-label="Jump to a scene"><a href="#top">Opening <span>00</span></a><a href="#about">About <span>01</span></a><a href="#work">Work <span>02</span></a><a href="#stack">Stack <span>03</span></a><a href="#contact">Final frame <span>04</span></a><hr><a href="mailto:m.nikhilsrikar@gmail.com">Email Nikhil <span>✉</span></a><a href="resume.pdf" download>Resume <span>PDF</span></a></div>
-  <button class="byte-btn" id="byteBtn" type="button" aria-expanded="false" aria-controls="byteMenu" aria-label="Byte: open the scene menu"><img id="byteFace" src="assets/sprites/byte-happy.webp" width="240" height="257" alt=""></button>
+  <div class="byte-menu" id="byteMenu" role="menu" aria-label="Jump to a scene"><a href="#top">00 Prologue <span>hook</span></a><a href="#about">01 Origin <span>studio</span></a><a href="#work">02 Builds <span>4 scenes</span></a><a href="#stack">03 Craft <span>stack</span></a><a href="#contact">04 Wrap <span>credits</span></a><hr><a href="mailto:m.nikhilsrikar@gmail.com">Email Nikhil <span>✉</span></a><a href="resume.pdf" download>Resume <span>PDF</span></a></div>
+  <button class="byte-btn" id="byteBtn" type="button" aria-expanded="false" aria-controls="byteMenu" aria-label="Byte: open the scene menu"><img id="byteFace" src="assets/sprites/byte_01.webp" width="215" height="340" alt=""></button>
   <span class="byte-tip">Byte · jump to a scene</span>
 </div>
 <script src="vendor/gsap.min.js"></script>
@@ -419,25 +468,28 @@ const travel=(dot,pts,dur,step)=>{if(!G||!SPD){dot.setAttribute("cx",pts.at(-1)[
   pts.slice(1).forEach((pt,i)=>tl.to(dot,{attr:{cx:pt[0],cy:pt[1]},duration:dur/(pts.length-1),ease:"none",onComplete:()=>step&&step(i+1)}));
   return tl.then?tl.then():Promise.resolve()};
 // RecruitOps
-(()=>{const root=$("#d-ro");if(!root)return;const tns=$$(".tn",root),rows=$$(".row-d",root),btns=$$("[data-t]",root),dot=$("#ro-dot",root),out=$("#ro-out",root),audit=$("#ro-audit",root);let t=0,run=1041;
+(()=>{const root=$("#d-ro");if(!root)return;const tns=$$(".tn",root),rows=$$(".row-d",root),btns=$$("[data-t]",root),dot=$("#ro-dot",root),out=$("#ro-out",root),audit=$("#ro-audit",root);let t=0,run=1041,ag=0;
+  const AG=["Resume Screener","Daily Brief","Inbox Triage"],AGO=["shortlisted 3 of 41 applicants","drafted today's hiring brief","sorted 18 emails into 4 queues"];
+  $$("[data-a]",root).forEach(b=>b.addEventListener("click",()=>{ag=+b.dataset.a;$$("[data-a]",root).forEach(x=>x.classList.toggle("on",x===b));G?G.set(audit,{opacity:0}):audit.setAttribute("opacity",0);out.innerHTML=`<b>${AG[ag]}</b> ${AGO[ag]} for Tenant ${names[t]}. Queued: waiting for <b>Human Approve</b>.`}));
   const Y=[57,150,243],RY=[139,162,185],names=["A","B","C"];
   const pick=i=>{t=i;btns.forEach(b=>b.classList.toggle("on",+b.dataset.t===i));tns.forEach((g,k)=>g.classList.toggle("dim",k!==i));rows.forEach((r,k)=>r.classList.toggle("dim",k!==i));
-    G&&G.set(audit,{opacity:0});out.innerHTML=`Tenant ${names[i]} sees <b>only Tenant ${names[i]} rows</b>. The agent's draft waits for a person.`;
+    G&&G.set(audit,{opacity:0});out.innerHTML=`Tenant ${names[i]} sees <b>only Tenant ${names[i]} rows</b> (RBAC, MFA and field-level visibility). ${AG[ag]} output is queued for a person.`;
     travel(dot,[[98,Y[i]],[160,150],[234,150],[262,150],[306,RY[i]]],1.1)};
   btns.forEach(b=>b.addEventListener("click",()=>pick(+b.dataset.t)));
-  $("#ro-approve",root).addEventListener("click",()=>{run++;out.innerHTML=`<span class="ok">✓ Approved</span> by a human · run <b>#${run}</b> logged to the audit trail for Tenant ${names[t]}.`;
+  $("#ro-approve",root).addEventListener("click",()=>{run++;out.innerHTML=`<span class="ok">✓ Approved</span> by a human · ${AG[ag]} run <b>#${run}</b> stamped to the audit trail for Tenant ${names[t]}.`;
     if(G){G.fromTo(audit,{opacity:0,scale:.8,transformOrigin:"274px 251px"},{opacity:1,scale:1,duration:SPD?.5:0,ease:"back.out(2)"})}else audit.setAttribute("opacity",1)});
   tns.forEach((g,k)=>{g.classList.toggle("dim",k!==0)});rows.forEach((r,k)=>r.classList.toggle("dim",k!==0))})();
 // AI Text Improver latency race
-(()=>{const root=$("#d-ti");if(!root)return;const nodes=$$(".node",root),dot=$("#ti-dot",root),lat=$("#ti-lat",root),out=$("#ti-out",root);let busy=false;
+(()=>{const root=$("#d-ti");if(!root)return;const nodes=$$(".node",root),dot=$("#ti-dot",root),lat=$("#ti-lat",root),out=$("#ti-out",root);let busy=false,hr=false;
+  const hrb=$("#ti-hr",root);hrb.addEventListener("click",()=>{hr=!hr;hrb.classList.toggle("on",hr);hrb.setAttribute("aria-pressed",hr);hrb.textContent="HR-Safe Guardrails: "+(hr?"on":"off");out.innerHTML=hr?'<span class="ok">HR-safe variant on</span> · tone and PII guardrails check every answer.':"HR-safe guardrails off · plain text improvement."});
   $$("[data-run]",root).forEach(b=>b.addEventListener("click",async()=>{if(busy)return;busy=true;const hit=b.dataset.run==="hit";nodes.forEach(n=>n.classList.remove("hot"));
     const pts=hit?[[0,150],[35,150],[35,230],[90,230]]:[[0,150],[35,150],[105,150],[175,150],[245,150],[320,150],[320,266],[250,266]];
-    const target=hit?18+Math.round(Math.random()*5):940+Math.round(Math.random()*120),o={v:0},vis=hit?.6:2.6;
+    const target=(hit?18+Math.round(Math.random()*5):940+Math.round(Math.random()*120))+(hr?(hit?2:35):0),o={v:0},vis=hit?.6:2.6,hrt=hr?' · <span class="ok">HR-safe guardrails passed</span>':"";
     dot.setAttribute("fill",hit?"#ff7a3d":"#8b949e");out.innerHTML=hit?"Checking the Redis exact cache…":"Cache miss: walking all five stages…";
     if(G&&SPD)G.to(o,{v:target,duration:vis,ease:"none",onUpdate:()=>lat.textContent=Math.round(o.v)+" ms"});
     await travel(dot,pts,vis,i=>{const map=hit?[null,0]:[null,0,1,2,3,4];if(map[i]!=null)nodes[map[i]].classList.add("hot")});
     lat.textContent=target.toLocaleString()+" ms";
-    out.innerHTML=hit?`<span class="warm">Cache hit</span> · answered in <b>${target} ms</b>, the model never ran.`:`<span>Cold run</span> · <b>${target.toLocaleString()} ms</b> through rules, semantic cache, FAISS router and the local LLM. Next time it's cached.`;busy=false}))})();
+    out.innerHTML=(hit?`<span class="warm">Cache hit</span> · answered in <b>${target} ms</b>, the model never ran.`:`<span>Cold run</span> · <b>${target.toLocaleString()} ms</b> through rules, semantic cache, FAISS router and local Ollama. Next time it's cached.`)+hrt;busy=false}))})();
 // Rebot prompts
 (()=>{const root=$("#d-rb");if(!root)return;const nodes=$$(".node",root),dot=$("#rb-dot",root),dom=$("#rb-dom",root),out=$("#rb-out",root);let busy=false;
   const P={price:{d:"billing",ok:true,c:"#58a6ff",r:'<span class="ok">✓ Answered</span> from Acme\'s pricing docs (RAG) · <b>scope: tenant=acme, role=customer</b>'},
@@ -450,30 +502,50 @@ const travel=(dot,pts,dur,step)=>{if(!G||!SPD){dot.setAttribute("cx",pts.at(-1)[
     out.innerHTML=p.r;busy=false}))})();
 // Finly chart
 (()=>{const root=$("#d-fi");if(!root)return;const NS="http://www.w3.org/2000/svg",gb=$("#fi-bars",root),gl=$("#fi-labels",root),line=$("#fi-line",root),tip=$("#fi-tip",root),tipt=$("#fi-tipt",root),out=$("#fi-out",root);
-  const D={m:{l:["Jul","Aug","Sep","Oct","Nov","Dec"],v:[2400,3600,2850,4500,3300,2100],d:"↓ 12%"},q:{l:["Q1","Q2","Q3","Q4","Q1","Q2"],v:[8200,7100,9600,6400,8800,7900],d:"↑ 4%"}};
+  const D={u:{l:["Jul","Aug","Sep","Oct","Nov","Dec"],v:[2400,3600,2850,4500,3300,2100],d:"↓ 12%"},a:{l:["Jul","Aug","Sep","Oct","Nov","Dec"],v:[6200,7100,8600,7400,9300,9900],d:"↑ 4%"}};
   const X=i=>40+i*48,H=v=>v/10000*190;
-  const bars=D.m.v.map((v,i)=>{const r=document.createElementNS(NS,"rect");r.setAttribute("class","bar");r.setAttribute("x",X(i));r.setAttribute("width",30);r.setAttribute("rx",5);r.setAttribute("y",250);r.setAttribute("height",0);r.setAttribute("fill",i===5?"#58a6ff":"#3fb950");gb.append(r);
+  const bars=D.u.v.map((v,i)=>{const r=document.createElementNS(NS,"rect");r.setAttribute("class","bar");r.setAttribute("x",X(i));r.setAttribute("width",30);r.setAttribute("rx",5);r.setAttribute("y",250);r.setAttribute("height",0);r.setAttribute("fill",i===5?"#58a6ff":"#3fb950");gb.append(r);
     const t=document.createElementNS(NS,"text");t.setAttribute("x",X(i)+15);t.setAttribute("y",268);t.setAttribute("text-anchor","middle");t.setAttribute("style","fill:#8b949e;font-size:10px");gl.append(t);return {r,t}});
-  let cur="m";const show=k=>{cur=k;const d=D[k];$("#fi-delta",root).textContent=d.d;$("#fi-delta",root).style.fill=d.d[0]==="↓"?"#3fb950":"#ffb38a";
+  let cur="u";const show=k=>{cur=k;const d=D[k];$("#fi-delta",root).textContent=d.d;$("#fi-delta",root).style.fill=d.d[0]==="↓"?"#3fb950":"#ffb38a";
     const pts=d.v.map((v,i)=>[X(i)+15,250-H(v)]);
     bars.forEach((b,i)=>{b.t.textContent=d.l[i];const h=H(d.v[i]);if(G&&SPD)G.to(b.r,{attr:{y:250-h,height:h},duration:.9,delay:i*.06,ease:"expo.out"});else{b.r.setAttribute("y",250-h);b.r.setAttribute("height",h)}});
     line.setAttribute("points",pts.map(p=>p.join(",")).join(" "));
     if(G&&SPD){const len=line.getTotalLength();G.fromTo(line,{strokeDasharray:len,strokeDashoffset:len},{strokeDashoffset:0,duration:1.2,delay:.3,ease:"power2.out"})}};
-  bars.forEach((b,i)=>{b.r.addEventListener("mouseenter",()=>{const v=D[cur].v[i];tipt.textContent="$"+v.toLocaleString();tip.setAttribute("transform",`translate(${X(i)-17},${250-H(v)-32})`);tip.style.opacity=1;out.innerHTML=`<b>${D[cur].l[i]}</b> · $${v.toLocaleString()} spent`});b.r.addEventListener("mouseleave",()=>tip.style.opacity=0)});
-  $$("[data-v]",root).forEach(b=>b.addEventListener("click",()=>{$$("[data-v]",root).forEach(x=>x.classList.toggle("on",x===b));show(b.dataset.v)}));
-  $$("[data-x]",root).forEach(b=>b.addEventListener("click",()=>{out.innerHTML=`<span class="ok">✓ Exported</span> finly-${cur==="m"?"monthly":"quarterly"}-report.${b.dataset.x.toLowerCase()} · generated server-side`}));
-  let shown=false;const io=new IntersectionObserver(e=>{if(e[0].isIntersecting&&!shown){shown=true;show("m")}},{threshold:.2});io.observe(root)})();
-// Byte badge: his face follows the scene; he winks on hover, looks surprised when the menu opens, thinks while a demo runs
-(()=>{const bt=$("#byte"),btn=$("#byteBtn"),face=$("#byteFace");let scene="happy",over=null;
-  const set=m=>{const src="assets/sprites/byte-"+m+".webp";if(face.getAttribute("src")===src)return;face.setAttribute("src",src);bt.dataset.mood=m;face.classList.remove("swap");void face.offsetWidth;face.classList.add("swap")};
+  bars.forEach((b,i)=>{b.r.addEventListener("mouseenter",()=>{const v=D[cur].v[i];tipt.textContent=(cur==="a"?"$"+(v/1000).toFixed(1)+"k":"$"+v.toLocaleString());tip.setAttribute("transform",`translate(${X(i)-17},${250-H(v)-32})`);tip.style.opacity=1;out.innerHTML=cur==="a"?`<b>${D[cur].l[i]}</b> · $${(v*10).toLocaleString()} spent across all users (admin view)`:`<b>${D[cur].l[i]}</b> · $${v.toLocaleString()} spent (your budget)`});b.r.addEventListener("mouseleave",()=>tip.style.opacity=0)});
+  $$("[data-v]",root).forEach(b=>b.addEventListener("click",()=>{$$("[data-v]",root).forEach(x=>x.classList.toggle("on",x===b));show(b.dataset.v);out.innerHTML=b.dataset.v==="a"?"<b>Admin dashboard</b> · platform-wide spend, users and budgets.":"<b>User dashboard</b> · your monthly spend. Hover a bar."}));
+  $$("[data-x]",root).forEach(b=>b.addEventListener("click",()=>{out.innerHTML=`<span class="ok">✓ Exported</span> finly-${cur==="a"?"admin":"user"}-report.${b.dataset.x.toLowerCase()} · generated server-side`}));
+  let shown=false;const io=new IntersectionObserver(e=>{if(e[0].isIntersecting&&!shown){shown=true;show("u")}},{threshold:.2});io.observe(root)})();
+// Act I switchboard + spring counters
+(()=>{const P=[["Workforce Management","API design, data modeling and role permissions for a live workforce platform.",["REST API design","Role permissions","SQL Server data model"]],
+  ["Project Planning Hub","End-to-end feature ownership, from spec to deployment.",["Feature spec","FastAPI services","Tests","Deploy"]],
+  ["WhatsApp Business Tool","Approved message template creation, management and automated sends.",["Template builder","Approval sync","Scheduled sends"]],
+  ["Billing & Invoicing","Invoice generation, payment tracking and financial reporting.",["Invoices","Payment tracking","Financial reports"]]];
+  const tabs=$$("#switch [data-k]");const nums=$$(".stat [data-count],.stat[data-count]");
+  const bounce=()=>{if(!G||!SPD)return;nums.forEach(el=>{const to=+el.dataset.count,dec=+(el.dataset.dec||0),v={v:to*.6};G.to(v,{v:to,duration:1.2,ease:"elastic.out(1,.45)",onUpdate:()=>el.textContent=v.v.toFixed(dec)})})};
+  tabs.forEach(b=>b.addEventListener("click",()=>{const k=+b.dataset.k;tabs.forEach(x=>{x.classList.toggle("on",x===b);x.setAttribute("aria-selected",x===b)});
+    $("#swT").textContent=P[k][0];$("#swD").textContent=P[k][1];$("#swF").innerHTML=P[k][2].map(t=>`<span>${t}</span>`).join("");
+    if(G&&SPD)G.fromTo("#switch .pane>div:first-child",{opacity:0,y:12},{opacity:1,y:0,duration:.5,ease:"expo.out"});bounce()}))})();
+// copy email + toast; bow on contact hover; Start the Reel hop
+(()=>{const toast=$("#toast");let tt;const say=m=>{toast.textContent=m;toast.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove("show"),2200)};
+  const cm=$("#copyMail");cm.addEventListener("click",async()=>{const m=cm.dataset.mail;try{await navigator.clipboard.writeText(m);say("✓ Copied "+m)}catch(e){location.href="mailto:"+m}});
+  const fs=$("#finaleSprite");$$("#contactCtas .btn").forEach(b=>{b.addEventListener("mouseenter",()=>fs.classList.add("swap"));b.addEventListener("mouseleave",()=>fs.classList.remove("swap"));b.addEventListener("focus",()=>fs.classList.add("swap"));b.addEventListener("blur",()=>fs.classList.remove("swap"))});
+  $("#startReel").addEventListener("click",()=>{const bb=$("#byteBtn");bb.classList.remove("hop");void bb.offsetWidth;bb.classList.add("hop");
+    if(G&&SPD)G.fromTo(".hero-sprite img",{y:0},{y:-36,duration:.28,ease:"power2.out",yoyo:true,repeat:1})})})();
+// Byte director widget + act scrubber: both follow whichever scene is under the viewport centre
+(()=>{const bt=$("#byte"),btn=$("#byteBtn"),face=$("#byteFace");let scene=1,over=null;
+  const set=n=>{const src="assets/sprites/byte_0"+n+".webp";if(face.getAttribute("src")===src)return;face.setAttribute("src",src);bt.dataset.mood=n;face.classList.remove("swap");void face.offsetWidth;face.classList.add("swap")};
   const show=()=>set(over||scene);
-  ["happy","curious","focused","excited","thinking","surprised","proud","wink"].forEach(m=>{new Image().src="assets/sprites/byte-"+m+".webp"});
-  const M={top:"happy",about:"curious",work:"focused",stack:"proud",contact:"excited"};
-  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&M[e.target.id]){scene=M[e.target.id];show()}}),{rootMargin:"-50% 0px -50% 0px"});
-  Object.keys(M).forEach(id=>io.observe(document.getElementById(id)));
-  btn.addEventListener("mouseenter",()=>{if(!bt.classList.contains("open")){over="wink";show()}});btn.addEventListener("mouseleave",()=>{if(!bt.classList.contains("open")){over=null;show()}});
-  $$(".demo button").forEach(b=>b.addEventListener("click",()=>{over="thinking";show();clearTimeout(b._t);b._t=setTimeout(()=>{over=null;show()},2600)}));
-  const toggle=o=>{bt.classList.toggle("open",o);btn.setAttribute("aria-expanded",o);over=o?"surprised":null;show()};
+  for(let n=1;n<9;n++)new Image().src="assets/sprites/byte_0"+n+".webp";
+  const S=[["p-ro",3],["p-ti",4],["p-rb",2],["p-fi",6],["top",1],["about",5],["work",3],["stack",7],["contact",8]].map(([id,n])=>[document.getElementById(id),n]);
+  const acts=["top","about","work","stack","contact"].map(id=>document.getElementById(id)),segs=$$("#acts .seg");
+  const box=el=>{const p=el.parentElement;return(p&&p.classList.contains("pin-spacer")?p:el).getBoundingClientRect()};
+  let raf=0;const tick=()=>{raf=0;const cx=innerWidth/2,cy=innerHeight/2;
+    for(const[el,n]of S){const r=el.getBoundingClientRect();if(r.left<=cx&&r.right>=cx&&r.top<=cy&&r.bottom>=cy){if(scene!==n){scene=n;show()}break}}
+    acts.forEach((el,i)=>{const r=box(el),f=Math.min(1,Math.max(0,(cy-r.top)/r.height));segs[i].querySelector("b").style.transform=`scaleX(${f})`;segs[i].classList.toggle("on",r.top<=cy&&r.bottom>cy)})};
+  const req=()=>{raf||(raf=requestAnimationFrame(tick))};addEventListener("scroll",req,{passive:true});addEventListener("resize",req);tick();setTimeout(tick,600);
+  btn.addEventListener("mouseenter",()=>{if(!bt.classList.contains("open")){over=8;show()}});btn.addEventListener("mouseleave",()=>{if(!bt.classList.contains("open")){over=null;show()}});
+  $$(".demo button").forEach(b=>b.addEventListener("click",()=>{over=5;show();clearTimeout(b._t);b._t=setTimeout(()=>{over=null;show()},2600)}));
+  const toggle=o=>{bt.classList.toggle("open",o);btn.setAttribute("aria-expanded",o);over=o?6:null;show()};
   btn.addEventListener("click",e=>{e.stopPropagation();toggle(!bt.classList.contains("open"))});
   document.addEventListener("click",e=>{if(!bt.contains(e.target)&&bt.classList.contains("open"))toggle(false)});
   $$("#byteMenu a").forEach(a=>a.addEventListener("click",()=>toggle(false)));
@@ -484,20 +556,19 @@ const lenis=new Lenis({lerp:.09,smoothWheel:true});window.__lenis=lenis;
 lenis.on("scroll",ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
 lenis.stop();
 document.querySelectorAll('a[href^="#"]:not([href="#"])').forEach(a=>a.addEventListener("click",e=>{const t=document.querySelector(a.getAttribute("href"));if(t){e.preventDefault();lenis.scrollTo(t,{duration:1.8})}}));
-gsap.to("#progress",{scaleX:1,ease:"none",scrollTrigger:{start:0,end:"max",scrub:.3}});
-gsap.to("#filmfill",{scaleY:1,ease:"none",scrollTrigger:{start:0,end:"max",scrub:.3}});
 ScrollTrigger.create({trigger:".hero",start:"top top",end:"bottom top",onToggle:s=>heroOn=s.isActive});
 // opening: count, letterbox aperture opens, letters flip in (skippable)
 const o={v:0},countEl=document.getElementById("count");
-gsap.set(".hero h1 .ch",{yPercent:120,rotateX:-80,opacity:0});gsap.set(".h-in",{y:30,opacity:0});gsap.set(".hero-sprite",{opacity:0,x:80});
+gsap.set(".hero h1 .ch",{yPercent:120,rotateX:-80,opacity:0});gsap.set(".h-in",{y:30,opacity:0});gsap.set(".hero-sprite",{opacity:0,x:80});gsap.set(".hero .say",{opacity:0,y:20,scale:.9});
 const finish=()=>{lenis.start();const op=document.getElementById("opening");op&&op.remove()};
 const intro=gsap.timeline({onComplete:finish})
  .to(o,{v:100,duration:.9,ease:"power2.inOut",onUpdate:()=>countEl.textContent=String(Math.round(o.v)).padStart(2,"0")})
  .to("#count",{opacity:0,scale:1.4,duration:.35,ease:"power2.in"})
- .to(".opening .lb",{scaleY:.13,duration:1,ease:"expo.inOut"},"-=.1")
+ .to(".opening .lb",{scaleY:()=>Math.max(.06,(innerHeight-innerWidth/2.39)/2/(innerHeight*.505)),duration:1,ease:"expo.inOut"},"-=.1")
  .to(".hero h1 .ch",{yPercent:0,rotateX:0,opacity:1,duration:1.2,ease:"expo.out",stagger:.04},"-=.5")
  .to(".hero-sprite",{opacity:1,x:0,duration:1.3,ease:"expo.out"},"<.2")
  .to(".h-in",{y:0,opacity:1,duration:1,ease:"expo.out",stagger:.1},"<.1")
+ .to(".hero .say",{opacity:1,y:0,scale:1,duration:.7,ease:"back.out(2)"},"<.5")
  .to(".opening .lb",{scaleY:0,duration:.9,ease:"expo.inOut"},"-=.4");
 const skip=()=>{intro.progress(1)};
 document.getElementById("skip").addEventListener("click",skip);addEventListener("keydown",e=>{if(e.key==="Escape"||e.key==="Enter")intro.progress()<1&&skip()},{once:false});
@@ -507,7 +578,11 @@ gsap.to(".hero h1 .l2",{xPercent:10,ease:"none",scrollTrigger:{trigger:".hero",s
 gsap.to(".hero .wrap",{opacity:0,y:-80,ease:"none",scrollTrigger:{trigger:".hero",start:"30% top",end:"bottom top",scrub:.6}});
 gsap.to("#net",{opacity:0,scale:1.2,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:.6}});
 // sprites: rise in when their scene arrives
-gsap.utils.toArray(".about-sprite,.stack-sprite,.finale-sprite").forEach(sp=>gsap.from(sp,{y:90,opacity:0,scale:.92,duration:1.4,ease:"expo.out",scrollTrigger:{trigger:sp,start:"top 88%"}}));
+// Act I camera dolly: neutral to thinking as the origin story scrolls
+gsap.fromTo("#aboutSprite .par",{scale:.94},{scale:1.08,ease:"none",scrollTrigger:{trigger:".about",start:"top 70%",end:"bottom 40%",scrub:.8,onUpdate:s=>document.getElementById("aboutSprite").classList.toggle("swap",s.progress>.3)}});
+// Act IV clapperboard snaps on arrival
+ScrollTrigger.create({trigger:"#finaleSprite",start:"top 80%",once:true,onEnter:()=>gsap.timeline().fromTo("#finaleSprite .main img",{rotate:-7},{rotate:0,duration:.5,ease:"back.out(4)",delay:.6}).fromTo("#finaleSprite",{filter:"brightness(1.8)"},{filter:"brightness(1)",duration:.4},"<")});
+gsap.utils.toArray(".stack-sprite,.finale-sprite").forEach(sp=>gsap.from(sp,{y:90,opacity:0,scale:.92,duration:1.4,ease:"expo.out",scrollTrigger:{trigger:sp,start:"top 88%"}}));
 // about words light up
 gsap.to("#bigtext .w",{opacity:1,stagger:.05,ease:"none",scrollTrigger:{trigger:"#bigtext",start:"top 80%",end:"bottom 45%",scrub:.6}});
 gsap.utils.toArray(".split").forEach(h=>gsap.from(h.querySelectorAll(".ln>span"),{yPercent:115,duration:1.2,ease:"expo.out",stagger:.1,scrollTrigger:{trigger:h,start:"top 85%"}}));
@@ -533,7 +608,7 @@ gsap.from(".step",{y:40,opacity:0,stagger:.12,duration:1,ease:"expo.out",scrollT
 let dir=1;lenis.on("scroll",({direction})=>{if(direction&&direction!==dir){dir=direction;document.querySelectorAll(".marquee .row").forEach((r,i)=>r.style.animationDirection=(dir>0)===(i===0)?"normal":"reverse")}});
 // side dots
 const dots=[...document.querySelectorAll("#dots a")];
-["#top","#about","#work","#stack","#contact"].forEach((id,i)=>ScrollTrigger.create({trigger:id,start:"top 50%",end:"bottom 50%",onToggle:s=>{if(!s.isActive)return;dots.forEach((d,j)=>d.classList.toggle("on",i===j));document.getElementById("filmscene").textContent="0"+i}}));
+["#top","#about","#work","#stack","#contact"].forEach((id,i)=>ScrollTrigger.create({trigger:id,start:"top 50%",end:"bottom 50%",onToggle:s=>{if(!s.isActive)return;dots.forEach((d,j)=>d.classList.toggle("on",i===j))}}));
 if(fine){
   const cur=document.getElementById("cursor"),qx=gsap.quickTo(cur,"x",{duration:.35,ease:"power3"}),qy=gsap.quickTo(cur,"y",{duration:.35,ease:"power3"});
   addEventListener("pointermove",e=>{qx(e.clientX);qy(e.clientY)});

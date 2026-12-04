@@ -1,16 +1,16 @@
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0d1117,50:1f6feb,100:a371f7&height=190&section=header&text=Nikhil%20Srikar&fontSize=46&fontColor=ffffff&fontAlignY=36&desc=I%20turn%20AI%20ideas%20into%20production%20backends&descAlignY=56&descSize=18" width="100%" alt="Nikhil Srikar: I turn AI ideas into production backends"/>
+<a href="https://mnikhilsrikar2512.github.io/mnikhilsrikar2512/"><img src="./assets/readme-banner.webp" width="100%" alt="Nikhil Srikar: I turn AI ideas into production backends. Nikhil and his fox sidekick Byte wave hello."/></a>
 
 <p align="center">
-  <a href="https://git.io/typing-svg"><img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&duration=2800&pause=700&color=58A6FF&center=true&vCenter=true&width=640&lines=Backend+Engineer+%C2%B7+Python+%C2%B7+FastAPI;RAG+systems+on+local+LLMs;Human-in-the-loop+AI+agents;Fast%2C+safe+and+accountable+AI" alt="Typing intro"/></a>
+  <a href="https://git.io/typing-svg"><img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&duration=2800&pause=700&color=A371F7&center=true&vCenter=true&width=640&lines=RAG+systems+on+local+LLMs;Multi-tenant+FastAPI+backends;Human-in-the-loop+AI+agents" alt="Typing intro"/></a>
 </p>
 
 <p align="center">
-  <a href="https://www.linkedin.com/in/nikhil-srikar-engineer"><img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/></a>
-  <a href="mailto:m.nikhilsrikar@gmail.com"><img src="https://img.shields.io/badge/Email-Say_hi-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"/></a>
-  <img src="https://img.shields.io/badge/Open_to-Backend_%7C_AI_roles-2EA44F?style=for-the-badge" alt="Open to Backend and AI roles"/>
+  <a href="https://www.linkedin.com/in/nikhil-srikar-engineer"><img src="https://img.shields.io/badge/LinkedIn-Connect-1f6feb?style=for-the-badge&labelColor=121826&logo=linkedin&logoColor=white" alt="LinkedIn"/></a>
+  <a href="mailto:m.nikhilsrikar@gmail.com"><img src="https://img.shields.io/badge/Email-Say_hi-a371f7?style=for-the-badge&labelColor=121826&logo=gmail&logoColor=white" alt="Email"/></a>
+  <img src="https://img.shields.io/badge/Open_to-Backend_%7C_AI_roles-ff7a3d?style=for-the-badge&labelColor=121826" alt="Open to Backend and AI roles"/>
 </p>
 
-<p align="center"><a href="https://mnikhilsrikar2512.github.io/mnikhilsrikar2512/"><img src="https://img.shields.io/badge/%E2%96%B6_Watch_my_portfolio-the_movie_version-a371f7?style=for-the-badge" alt="Open my animated portfolio"/></a></p>
+<p align="center"><a href="https://mnikhilsrikar2512.github.io/mnikhilsrikar2512/"><img src="https://img.shields.io/badge/%E2%96%B6_Watch_my_portfolio-the_movie_version-a371f7?style=for-the-badge&labelColor=1f6feb" alt="Open my animated portfolio"/></a></p>
 
 <p align="center"><img src="assets/anim-stats.svg" width="100%" alt="12 public projects, 680+ automated tests, 290+ API endpoints, ~20 ms cached LLM response"/></p>
 
@@ -33,6 +33,8 @@ That gap is where I work. Here is how I close it, one problem at a time.
 
 ## 2 · Make it fast and cheap
 
+<img align="right" width="135" src="./assets/sprites/duo_04.webp" alt="Nikhil and Byte sprinting"/>
+
 > **Problem:** every LLM call costs time and money.
 > **My answer:** a layered pipeline of caches, rules and a vector router, so most requests never reach the model.
 
@@ -42,6 +44,8 @@ That gap is where I work. Here is how I close it, one problem at a time.
 
 ## 3 · Make it safe for many customers
 
+<img align="right" width="135" src="./assets/sprites/duo_05.webp" alt="Nikhil typing on a glowing laptop while Byte watches"/>
+
 > **Problem:** one chatbot serving many companies must never leak data or go off-script.
 > **My answer:** classify every message, check it against policy, then answer only from that tenant's data.
 
@@ -50,6 +54,8 @@ That gap is where I work. Here is how I close it, one problem at a time.
 **Built it in:** [Rebot](https://github.com/mnikhilsrikar2512/Rebot), with a 12-domain classifier, guardrails, a p95 < 700 ms target and 45 tests.
 
 ## 4 · Keep humans in control
+
+<img align="right" width="135" src="./assets/sprites/duo_03.webp" alt="Nikhil holding a glowing shield while Byte stands guard"/>
 
 > **Problem:** businesses won't let AI act on its own.
 > **My answer:** agents draft, people approve, and every run is audited.
@@ -95,6 +101,7 @@ Local-LLM writing API where caches answer most requests. Its <a href="https://gi
 </td>
 <td width="50%" valign="top">
 <a href="https://github.com/mnikhilsrikar2512/FinanceTracker"><img src="assets/finly-landing.png" alt="Finly"/></a>
+<img align="right" width="110" src="./assets/sprites/duo_06.webp" alt="Nikhil reading a glowing blueprint while Byte points at it"/>
 <h3>Finly</h3>
 Full-stack finance workspace with dashboards, budgets and reports.<br/><br/>
 <img src="https://img.shields.io/badge/65-API_endpoints-58a6ff?style=flat-square"/><br/>
