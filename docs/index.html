@@ -245,6 +245,37 @@ section{overflow-x:clip}
 .finale .contact{justify-content:flex-start;margin:34px 0 16px;gap:10px}.finale .contact .btn{padding:14px 20px}
 .finale .credits{margin-top:40px}
 @media(max-width:860px){.finale .wrap{grid-template-columns:1fr;text-align:center}.finale .wrap>*{grid-column:1}.finale-sprite{grid-row:auto;height:clamp(240px,38vh,340px);margin:0 auto 18px}.finale .say{margin:0 auto 18px;text-align:center;border-radius:16px}.finale .label,.finale .contact{justify-content:center}}
+/* smooth scroll: Lenis' recommended base styles + keep moving layers on the compositor */
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}.lenis.lenis-smooth [data-lenis-prevent]{overscroll-behavior:contain}.lenis.lenis-stopped{overflow:hidden}
+.grain,.sprite img,.track,.marquee .row,.hero h1 .ch{will-change:transform}
+/* ===== Fit every scene to one window (desktop/laptop) ===== */
+@media(min-width:901px) and (min-height:560px){
+section{min-height:100vh;box-sizing:border-box;padding-top:88px;padding-bottom:28px;display:flex;flex-direction:column;justify-content:center}
+.hero{padding-top:88px}
+.hero h1{font-size:clamp(56px,min(12.5vw,18.5vh),210px);margin:14px 0 18px}
+.role{margin:-4px 0 12px}
+.about .wrap,.stack .wrap{width:100%}
+.about .big{font-size:clamp(18px,min(2.4vw,3.1vh),38px);line-height:1.25}
+.about-sprite{height:min(60vh,520px);top:14vh;grid-row:1/5}
+.switch{margin-top:min(3.2vh,32px)}.switch .tabs button{padding:min(1.6vh,16px) 14px}.switch .pane{padding:min(2.2vh,22px) 24px}
+.stats{margin-top:min(3vh,30px)}.stat{padding:min(2vh,22px) 22px}.stat .n{font-size:clamp(28px,min(4.2vw,6vh),60px)}.stat .l{margin-top:6px}
+.work{justify-content:flex-start;height:100vh}
+.work .head{margin-bottom:min(3vh,28px);align-items:center}
+.work .head h2{font-size:clamp(30px,min(4vw,6.4vh),64px)}
+.track{flex:1 1 0;min-height:0;align-items:stretch}.proj{height:auto}
+.proj .viz{min-height:0;padding:min(2.4vh,24px);overflow:hidden}.proj .viz svg{max-height:calc(100% - 175px);width:auto;max-width:100%;flex:0 1 auto}.proj .viz .demo .out{min-height:0}
+.proj .cast{min-height:0}
+.proj .info{padding:min(3.4vh,36px) clamp(20px,2.4vw,36px);overflow:hidden}
+.proj h3{font-size:clamp(26px,min(3vw,5vh),44px);margin:8px 0 10px}.proj .info p{font-size:clamp(13px,1.9vh,16px)}
+.metrics{margin:min(2.4vh,22px) 0}.metric b{font-size:clamp(18px,min(2vw,3.4vh),28px);white-space:nowrap}
+.stack h2{font-size:clamp(34px,min(6vw,9vh),92px)}
+.stack-sprite{height:min(30vw,38vh);top:-10px}
+.marquee{margin-top:min(5vh,52px)}.marquee .row span{padding:min(1.4vh,14px) 24px}
+.steps{margin-top:min(6vh,64px)}.step{padding-top:min(6vh,60px)}
+.finale{padding-top:88px;padding-bottom:28px}.finale .credits{margin-top:min(4vh,40px)}.finale-sprite{height:clamp(300px,58vh,540px)}
+.finale h2{font-size:clamp(38px,min(6vw,10vh),104px)}.finale .contact{margin:min(3.4vh,34px) 0 12px}
+}
+@media(min-width:901px) and (min-height:560px) and (max-height:820px){.about .big{font-size:clamp(17px,min(2.1vw,2.8vh),30px)}.switch .pane p{font-size:13px}.switch .flow{margin-top:8px}.switch .flow span{padding:6px 9px}.stat .l{font-size:12px;margin-top:4px}.about .label{margin-bottom:12px}}
 </style>
 </head>
 <body class="no-js">
@@ -563,7 +594,7 @@ const travel=(dot,pts,dur,step)=>{if(!G||!SPD){dot.setAttribute("cx",pts.at(-1)[
   addEventListener("keydown",e=>{if(e.key==="Escape"&&bt.classList.contains("open"))toggle(false)})})();
 if(!window.gsap||reduce){document.getElementById("opening").remove();return}
 gsap.registerPlugin(ScrollTrigger);
-const lenis=new Lenis({lerp:.09,smoothWheel:true});window.__lenis=lenis;
+const lenis=new Lenis({duration:1.25,easing:t=>Math.min(1,1.001-Math.pow(2,-10*t)),smoothWheel:true,wheelMultiplier:.9,touchMultiplier:1.4});window.__lenis=lenis;
 lenis.on("scroll",ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
 lenis.stop();
 document.querySelectorAll('a[href^="#"]:not([href="#"])').forEach(a=>a.addEventListener("click",e=>{const t=document.querySelector(a.getAttribute("href"));if(t){e.preventDefault();lenis.scrollTo(t,{duration:1.8})}}));
@@ -597,14 +628,14 @@ gsap.utils.toArray(".stack-sprite,.finale-sprite").forEach(sp=>gsap.from(sp,{y:9
 // about words light up
 gsap.to("#bigtext .w",{opacity:1,stagger:.05,ease:"none",scrollTrigger:{trigger:"#bigtext",start:"top 80%",end:"bottom 45%",scrub:.6}});
 gsap.utils.toArray(".split").forEach(h=>gsap.from(h.querySelectorAll(".ln>span"),{yPercent:115,duration:1.2,ease:"expo.out",stagger:.1,scrollTrigger:{trigger:h,start:"top 85%"}}));
-gsap.utils.toArray(".rv").forEach(el=>gsap.from(el,{y:50,opacity:0,duration:1.2,ease:"expo.out",scrollTrigger:{trigger:el,start:"top 88%"}}));
+gsap.utils.toArray(".rv").forEach(el=>gsap.from(el,{y:50,opacity:0,duration:1.2,ease:"expo.out",scrollTrigger:{trigger:el,start:"top 98%"}}));
 document.querySelectorAll("[data-count]").forEach(el=>{const to=+el.dataset.count,dec=+(el.dataset.dec||0),v={v:0};el.textContent=(0).toFixed(dec);
-  ScrollTrigger.create({trigger:el,start:"top 92%",once:true,onEnter:()=>gsap.to(v,{v:to,duration:1.8,ease:"power3.out",onUpdate:()=>el.textContent=v.v.toFixed(dec)})})});
+  ScrollTrigger.create({trigger:el,start:"top bottom",once:true,onEnter:()=>gsap.to(v,{v:to,duration:1.8,ease:"power3.out",onUpdate:()=>el.textContent=v.v.toFixed(dec)})})});
 // work: horizontal reel on desktop
 const mm=gsap.matchMedia(),track=document.getElementById("track"),projs=gsap.utils.toArray(".proj"),counter=document.getElementById("counter");
 mm.add("(min-width:901px)",()=>{
   const dist=()=>track.scrollWidth-innerWidth;
-  const tw=gsap.to(track,{x:()=>-dist(),ease:"none",scrollTrigger:{trigger:".work",start:"top top",end:()=>"+="+dist(),pin:true,scrub:.8,invalidateOnRefresh:true,
+  const tw=gsap.to(track,{x:()=>-dist(),ease:"none",scrollTrigger:{trigger:".work",start:"top top",end:()=>"+="+dist(),pin:true,scrub:1,invalidateOnRefresh:true,anticipatePin:1,
     onUpdate:s=>{counter.textContent=String(Math.min(projs.length,Math.floor(s.progress*projs.length*.999)+1)).padStart(2,"0")+" / 0"+projs.length}}});
   projs.forEach(p=>{gsap.from(p.querySelector(".info"),{opacity:0,x:80,ease:"none",scrollTrigger:{trigger:p,containerAnimation:tw,start:"left 95%",end:"left 55%",scrub:true}});
     gsap.fromTo(p.querySelector(".viz svg"),{scale:.8,rotate:-4},{scale:1,rotate:0,ease:"none",scrollTrigger:{trigger:p,containerAnimation:tw,start:"left right",end:"left 40%",scrub:true}});
