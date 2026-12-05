@@ -1,4 +1,4 @@
-<a href="https://mnikhilsrikar2512.github.io/mnikhilsrikar2512/"><img src="./assets/readme-banner.webp" width="100%" alt="Nikhil Srikar: I turn AI ideas into production backends. Nikhil and his fox sidekick Byte wave hello."/></a>
+<a href="https://mnikhilsrikar2512.github.io/mnikhilsrikar2512/"><img src="./assets/hero-flythrough.webp" width="100%" alt="Fly-through from my portfolio: Nikhil Srikar, backend and AI engineer. I turn AI ideas into production backends."/></a>
 
 <p align="center">
   <a href="https://git.io/typing-svg"><img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&duration=2800&pause=700&color=A371F7&center=true&vCenter=true&width=640&lines=RAG+systems+on+local+LLMs;Multi-tenant+FastAPI+backends;Human-in-the-loop+AI+agents" alt="Typing intro"/></a>
@@ -33,7 +33,6 @@ That gap is where I work. Here is how I close it, one problem at a time.
 
 ## 2 · Make it fast and cheap
 
-<img align="right" width="135" src="./assets/sprites/duo_04.webp" alt="Nikhil and Byte sprinting"/>
 
 > **Problem:** every LLM call costs time and money.
 > **My answer:** a layered pipeline of caches, rules and a vector router, so most requests never reach the model.
@@ -44,7 +43,6 @@ That gap is where I work. Here is how I close it, one problem at a time.
 
 ## 3 · Make it safe for many customers
 
-<img align="right" width="135" src="./assets/sprites/duo_05.webp" alt="Nikhil typing on a glowing laptop while Byte watches"/>
 
 > **Problem:** one chatbot serving many companies must never leak data or go off-script.
 > **My answer:** classify every message, check it against policy, then answer only from that tenant's data.
@@ -55,7 +53,6 @@ That gap is where I work. Here is how I close it, one problem at a time.
 
 ## 4 · Keep humans in control
 
-<img align="right" width="135" src="./assets/sprites/duo_03.webp" alt="Nikhil holding a glowing shield while Byte stands guard"/>
 
 > **Problem:** businesses won't let AI act on its own.
 > **My answer:** agents draft, people approve, and every run is audited.
@@ -74,61 +71,85 @@ That gap is where I work. Here is how I close it, one problem at a time.
 
 ## The proof: projects
 
+Each project below answers one question: what problem it solves, what I built, and what came out of it.
+
 <table>
 <tr>
 <td width="50%" valign="top">
 <a href="https://github.com/mnikhilsrikar2512/recruitops"><img src="assets/recruitops-landing.jpg" alt="RecruitOps"/></a>
-<h3>RecruitOps</h3>
-Multi-tenant recruiting platform with human-approved AI agents.<br/><br/>
-<img src="https://img.shields.io/badge/590%2B-tests-3fb950?style=flat-square"/> <img src="https://img.shields.io/badge/190%2B-API_endpoints-58a6ff?style=flat-square"/> <img src="https://img.shields.io/badge/p95-%3C400ms-d29922?style=flat-square"/><br/>
+<h3><a href="https://github.com/mnikhilsrikar2512/recruitops">RecruitOps</a></h3>
+<b>Problem:</b> hiring teams juggle requisitions, interviews and offers across separate tools, and won't let AI act unchecked.<br/>
+<b>Built:</b> a multi-tenant FastAPI platform covering the whole pipeline, with per-action RBAC, MFA and human-approved AI agents (resume screener, daily brief, inbox triage).<br/>
+<b>Result:</b> 46K lines, 190+ endpoints, 590+ tests in CI, p95 alerts at &lt;400 ms reads.<br/><br/>
 <sub>FastAPI · SQL Server · RBAC · MFA · AI agents · Docker</sub>
 </td>
 <td width="50%" valign="top">
 <a href="https://github.com/mnikhilsrikar2512/Rebot"><img src="assets/rebot-architecture.svg" alt="Rebot architecture"/></a>
-<h3>Rebot</h3>
-Tenant-aware chatbot API with guardrails, RAG and a tool runtime.<br/><br/>
-<img src="https://img.shields.io/badge/45-tests-3fb950?style=flat-square"/> <img src="https://img.shields.io/badge/p95-%3C700ms-d29922?style=flat-square"/><br/>
+<h3><a href="https://github.com/mnikhilsrikar2512/Rebot">Rebot</a></h3>
+<b>Problem:</b> one chatbot serving many companies must never leak data or go off-script.<br/>
+<b>Built:</b> a 12-domain classifier with guardrails, website RAG and a tool/webhook runtime, with every answer scoped by role-aware JWT policies.<br/>
+<b>Result:</b> tenant-safe answers against a p95 &lt; 700 ms target, 45 tests and versioned OpenAPI snapshots in CI.<br/><br/>
 <sub>FastAPI · RAG · PyJWT · SQL Server · Docker</sub>
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
 <a href="https://github.com/mnikhilsrikar2512/ai-text-improver-api"><img src="assets/text-improver-pipeline.svg" alt="AI Text Improver pipeline"/></a>
-<h3>AI Text Improver</h3>
-Local-LLM writing API where caches answer most requests. Its <a href="https://github.com/mnikhilsrikar2512/text-improver">HR-safe variant</a> learns from feedback.<br/><br/>
-<img src="https://img.shields.io/badge/latency-~1s_%E2%86%92_~20ms-3fb950?style=flat-square"/> <img src="https://img.shields.io/badge/43-tests-58a6ff?style=flat-square"/><br/>
+<h3><a href="https://github.com/mnikhilsrikar2512/ai-text-improver-api">AI Text Improver</a></h3>
+<b>Problem:</b> every LLM call costs time and money.<br/>
+<b>Built:</b> a layered pipeline (exact cache, rules, semantic cache, FAISS intent router, then a local LLM). Its <a href="https://github.com/mnikhilsrikar2512/text-improver">HR-safe variant</a> adds guardrails and learns from feedback.<br/>
+<b>Result:</b> cached responses drop from ~1 s to ~20 ms, with 43 tests.<br/><br/>
 <sub>FastAPI · Ollama · Redis · FAISS</sub>
 </td>
 <td width="50%" valign="top">
 <a href="https://github.com/mnikhilsrikar2512/FinanceTracker"><img src="assets/finly-landing.png" alt="Finly"/></a>
-<img align="right" width="110" src="./assets/sprites/duo_06.webp" alt="Nikhil reading a glowing blueprint while Byte points at it"/>
-<h3>Finly</h3>
-Full-stack finance workspace with dashboards, budgets and reports.<br/><br/>
-<img src="https://img.shields.io/badge/65-API_endpoints-58a6ff?style=flat-square"/><br/>
+<h3><a href="https://github.com/mnikhilsrikar2512/FinanceTracker">Finly</a></h3>
+<b>Problem:</b> people track money across spreadsheets and apps with no single view.<br/>
+<b>Built:</b> a full-stack finance workspace with user and admin dashboards, budgets, JWT auth, rate limiting and CSV/PDF reports.<br/>
+<b>Result:</b> 65 API endpoints, running locally with one Docker Compose command.<br/><br/>
 <sub>FastAPI · SQLAlchemy · SQL Server · Docker · JavaScript</sub>
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
 <a href="https://github.com/mnikhilsrikar2512/AI_Copilot_api"><img src="assets/ai-copilot.png" alt="AI Copilot"/></a>
-<h3>AI Copilot</h3>
-Writing copilot running Phi-3 on Apple Silicon.<br/><br/>
-<sub>FastAPI · MLX-LM · Phi-3</sub>
+<h3><a href="https://github.com/mnikhilsrikar2512/AI_Copilot_api">AI Copilot</a></h3>
+<b>Problem:</b> cloud writing assistants send your drafts to someone else's servers.<br/>
+<b>Built:</b> a writing copilot running Phi-3-mini (4-bit) on Apple Silicon through MLX, which detects whether you want a draft, an explanation or a rewrite.<br/>
+<b>Result:</b> a private copilot with a web editor that runs fully on a laptop.<br/><br/>
+<sub>FastAPI · MLX-LM · Phi-3 · JavaScript</sub>
 </td>
-<td width="50%" valign="top"></td>
+<td width="50%" valign="top">
+<a href="https://mnikhilsrikar2512.github.io/singapore-entry-roadmap/"><img src="assets/singapore-roadmap.png" alt="Singapore Entry Roadmap"/></a>
+<h3><a href="https://github.com/mnikhilsrikar2512/singapore-entry-roadmap">Singapore Entry Roadmap</a></h3>
+<b>Problem:</b> setting up a Singapore subsidiary means dozens of steps, costs and deadlines.<br/>
+<b>Built:</b> an interactive playbook with a 7-phase roadmap, progress tracker, year-1 cost estimator (SGD and INR) and compliance calendar.<br/>
+<b>Result:</b> 54 checklist items in one <a href="https://mnikhilsrikar2512.github.io/singapore-entry-roadmap/">live page</a> that saves progress in the browser.<br/><br/>
+<sub>HTML · JavaScript · GitHub Pages</sub>
+</td>
 </tr>
 </table>
 
-<details>
-<summary><b>More projects</b></summary>
-<br/>
+### Smaller builds
 
-| Project | What it does | Stack |
-|---|---|---|
-| [FoodApp chatbot](https://github.com/mnikhilsrikar2512/Food_app_chatbot) | Restaurant assistant with scraping and fuzzy intent matching | FastAPI · NLP |
-| [Employee Leave API](https://github.com/mnikhilsrikar2512/employee-leave-api) | Leave workflows, approvals and balances | FastAPI · SQL Server · Docker |
+| Project | Problem | Built | Result |
+|---|---|---|---|
+| [Wiki RAG](https://github.com/mnikhilsrikar2512/wiki-rag-app) | LLMs guess when they lack facts | Chunk → embed → FAISS search → LLM over Wikipedia | Answers grounded in retrieved articles |
+| [Educational RAG](https://github.com/mnikhilsrikar2512/Educational_RAG) | Students can't query their course PDFs | Offline Q&A over AI, algorithms, CS and Python PDFs | Runs 100% locally with Ollama |
+| [RAG Bot](https://github.com/mnikhilsrikar2512/RAG_bot) | Answers drift from the source document | Chatbot with semantic search over a PDF knowledge base | Context-aware answers from your own PDFs |
+| [FoodApp chatbot](https://github.com/mnikhilsrikar2512/Food_app_chatbot) | Diners ask the same menu and hours questions | Scrapes and caches restaurant info, fuzzy intent matching | Instant answers on menu, location, hours, contact |
+| [Employee Leave API](https://github.com/mnikhilsrikar2512/employee-leave-api) | Leave requests get lost in email | REST API for apply, approve or reject, balances and history | Business-rule validated leave workflow |
 
-</details>
+### At work: four SaaS products (private)
+
+At Visionyle Solutions I build backend services and REST APIs for four in-house products used by business clients. The code is private, so here is what they do:
+
+- **Workforce management platform:** backend services and APIs for running a team day to day.
+- **Project planning hub:** APIs and data models for planning and tracking projects.
+- **WhatsApp Business messaging tool:** create, manage and send approved message templates, so clients can automate customer messaging.
+- **Billing system:** invoice generation, payment tracking and financial reports.
+
+I own features end to end, from API design and schema to tests and deployment.
 
 ---
 
