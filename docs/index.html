@@ -12,7 +12,7 @@
 <meta property="og:description" content="Backend & AI Systems Engineer (Python, FastAPI, RAG, AI agents). Multi-tenant FastAPI backends, sub-second RAG pipelines and human-in-the-loop AI agents built for production."><meta property="og:image" content="https://mnikhilsrikar2512.github.io/mnikhilsrikar2512/assets/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Nikhil Srikar · Backend & AI Systems Engineer"><meta name="twitter:description" content="Backend & AI Systems Engineer (Python, FastAPI, RAG, AI agents). Multi-tenant FastAPI backends, sub-second RAG pipelines and human-in-the-loop AI agents built for production."><meta name="twitter:image" content="https://mnikhilsrikar2512.github.io/mnikhilsrikar2512/assets/og.jpg">
 
-<link rel="preload" as="image" href="assets/seq/poster.webp">
+<link rel="preload" as="image" href="assets/machine/poster.webp">
 <style>
 :root{--bg:#07080b;--ink:#f2f2ef;--mut:#8b8f98;--line:rgba(255,255,255,.1);--acc:#58a6ff;--gold:#e8c27a}
 *{box-sizing:border-box}html{scroll-behavior:auto}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
@@ -26,7 +26,7 @@ a{color:inherit}.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,mon
 /* hero sequence */
 #hero{position:relative;height:900vh}
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
-#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}#seq{position:absolute;inset:0;width:100%;height:100%;display:block;background:#05060a url(assets/seq/poster.webp) center/cover}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block}.nogl{background:#05060a url(assets/machine/poster.webp) center/cover}#seq{position:absolute;inset:0;width:100%;height:100%;display:block;background:#05060a url(assets/seq/poster.webp) center/cover}
 .stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 50%,rgba(0,0,0,.65)),linear-gradient(transparent 55%,rgba(7,8,11,.85))}
 .beat{position:absolute;z-index:2;left:clamp(16px,6vw,96px);bottom:clamp(64px,13vh,140px);max-width:min(640px,calc(100vw - 32px));opacity:0;will-change:opacity,transform;pointer-events:none}
 .beat.r{left:auto;right:clamp(16px,6vw,96px);text-align:right}
@@ -93,26 +93,24 @@ section.s{padding:clamp(80px,14vh,160px) 0;border-top:1px solid var(--line)}
 .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:40px 0;margin-top:80px;border-top:1px solid var(--line);font-size:12px;color:var(--mut)}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:30;background:var(--ink);color:#000;padding:9px 16px;border-radius:999px;font-size:13px;opacity:0;transition:opacity .3s;pointer-events:none}.toast.on{opacity:1}
 @media (max-width:760px){.beat{padding:16px;bottom:24px!important}.tech{font-size:12px}.ans{font-size:15px!important}.row{grid-template-columns:1fr 24px;gap:6px 12px}.row .d,.row .t{grid-column:1}.ctx{padding:10px 12px}.ctx dd{font-size:13px}.beat{bottom:56px}.pin span{font-size:11px}.snd #sndT{display:none}.nav{gap:14px}.nav .hide{display:none}.stats{grid-template-columns:1fr 1fr}.about2,.work{grid-template-columns:1fr}.card:nth-child(2),.card:nth-child(4){margin-top:0}.gates li{grid-template-columns:1fr;gap:6px}#hero{height:560vh}.beat.r{right:auto;left:16px;text-align:left}}
-@media (prefers-reduced-motion:reduce){#pins,#fx{display:none}.rv,.split .w>span{transition:none;opacity:1;transform:none}.mq div,.cue i{animation:none}#hero{height:auto}.stage{position:relative;height:auto;min-height:100vh}.beat{position:relative;opacity:1;left:auto;right:auto;bottom:auto;margin:0 16px 48px;padding-top:12vh;text-align:left}.beat.r{text-align:left;right:auto;left:auto}.beat{max-width:none}.stage{overflow:visible}}
-</style>
+@media (prefers-reduced-motion:reduce){.rv,.split .w>span{transition:none;opacity:1;transform:none}.mq div,.cue i{animation:none}#hero{height:auto}.stage{position:relative;height:auto;min-height:100vh}.beat{position:relative;opacity:1;left:auto;right:auto;bottom:auto;margin:0 16px 48px;padding-top:12vh;text-align:left}.beat.r{text-align:left;right:auto;left:auto}.beat{max-width:none}.stage{overflow:visible}}
+.beat .ctx{background:none;border:0;backdrop-filter:none;-webkit-backdrop-filter:none;padding:0;margin:16px 0 0;gap:9px 16px;max-width:none}.beat .ctx dt{font-size:10px;padding-top:5px;white-space:nowrap}.beat .ctx dd{font-size:clamp(13.5px,1.05vw,15px);line-height:1.5;color:#dfe4ea}.beat .ctx dd b{color:#fff}.beat{max-width:min(680px,calc(100vw - 32px))}.beat h2{font-size:clamp(24px,2.7vw,40px)!important}@media (max-width:760px){.beat .ctx{gap:5px 10px;margin-top:10px}.beat .ctx dd{font-size:12.5px;line-height:1.42}.beat .ctx dt{font-size:9px;padding-top:3px}.beat h2{font-size:22px!important}}</style>
 </head>
 <body>
 <nav class="nav"><a class="logo mono" href="#top">NIKHIL SRIKAR</a><a class="hide" href="#work">Work</a><a class="hide" href="#process">Process</a><a href="#contact">Contact</a><button class="snd" id="snd" type="button" aria-pressed="false"><span class="bars" aria-hidden="true"><b></b><b></b><b></b></span><span id="sndT">Sound off</span></button><a class="res" href="resume.pdf" download>Resume ↓</a></nav>
 <main id="top">
 <div id="hero" aria-label="Intro">
  <div class="stage">
-  <canvas id="seq" aria-hidden="true"></canvas><canvas id="fx" aria-hidden="true"></canvas>
-  <div class="beat" data-at="0" data-out=".07"><small class="mono">HI, I'M</small><h1>Nikhil <span class="blue">Srikar</span></h1><p class="ans">I build the backend systems that keep AI products <b>fast</b>, <b>safe</b> and <b>reliable</b>. Scroll to see four real problems I solved.</p><p class="tech"><i class="mono">STACK</i>Python · FastAPI · SQL Server · Redis · RAG · AI agents · local LLMs</p></div>
-  <div class="beat r" data-at=".145"><small class="mono">WHERE I COME FROM</small><h2>Lab to<br>production.</h2><p class="ans">Studied at the <b>University of Cincinnati</b> (M.S. IT, 3.79 GPA). Today I build and run <b>4 live business products</b> at Visionyle, one for each glowing orb.</p><p class="tech"><i class="mono">AT UC</i>Led predictive workforce-analytics models in Python and SQL.</p><span class="k mono">+30% model accuracy at UC · 1+ year in production</span></div>
-  <div class="beat" data-at=".285"><small class="mono">PROBLEM 1 OF 4 · RECRUITOPS</small><h2>How do you keep many companies' data apart?</h2><p class="ans">Give each company its own <b>sealed vault</b>, and make the AI <b>ask a human</b> before it acts.</p><p class="tech"><i class="mono">UNDER THE HOOD</i>Tenant isolation enforced in the SQL Server data layer · human-in-the-loop approval gates on every AI agent action · 46K lines of FastAPI.</p><span class="k mono">190+ endpoints · 590+ tests · under 0.4 s</span></div>
-  <div class="beat r" data-at=".43"><small class="mono">PROBLEM 2 OF 4 · TEXT IMPROVER</small><h2>How do you make AI reply instantly?</h2><p class="ans">Check <b>four fast shortcuts</b> first, the rings, and only wake the AI model when nothing else knows the answer.</p><p class="tech"><i class="mono">UNDER THE HOOD</i>Redis exact match → rule engine → semantic cache → FAISS vector search → Ollama LLM, plus an HR-safe guardrail mode.</p><span class="k mono">~1,000 ms → ~20 ms · 43 tests</span></div>
-  <div class="beat" data-at=".57"><small class="mono">PROBLEM 3 OF 4 · REBOT</small><h2>How do you stop a chatbot from guessing or leaking?</h2><p class="ans">Sort every message into <b>1 of 12 topics</b>, check the rules, and answer only from <b>that company's</b> data.</p><p class="tech"><i class="mono">UNDER THE HOOD</i>12-domain intent classifier · guardrails · role-aware JWT policies · tenant-scoped RAG over SQL Server · OpenAPI snapshot tests.</p><span class="k mono">under 0.7 s · 45 tests</span></div>
-  <div class="beat r" data-at=".715"><small class="mono">PROBLEM 4 OF 4 · FINLY</small><h2>How do you make a money app safe?</h2><p class="ans"><b>Locked-down login</b>, limits that stop abuse, and <b>one-click reports</b>, all started with one command.</p><p class="tech"><i class="mono">UNDER THE HOOD</i>JWT + bcrypt auth · per-route rate limiting · role-based dashboards · CSV/PDF export · Docker Compose.</p><span class="k mono">65 endpoints · CSV &amp; PDF exports</span></div>
-  <div class="beat" data-at=".855"><small class="mono">HOW I WORK</small><h2>Fast to build.<br><span class="blue">Careful to ship.</span></h2><p class="ans"><b>Plan</b> it → <b>AI writes</b> the first draft → <b>I review</b> every line → <b>tests prove</b> it works.</p><p class="tech"><i class="mono">UNDER THE HOOD</i>Spec-first API design · Claude Code &amp; Codex for boilerplate · line-by-line diff review · pytest, OpenAPI snapshots, throwaway SQL Server containers and p95 budgets in CI.</p></div>
-  <div class="beat r" data-at="1" data-in=".95"><small class="mono">THAT'S THE STORY</small><h2>Need this on<br>your team?</h2><p class="ans">Let's talk. Details and contact below ↓</p></div>
-  <div id="pins" aria-hidden="true"></div>
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div class="beat" data-at="0" data-out=".07"><small class="mono">HI, I'M</small><h1>Nikhil <span class="blue">Srikar</span></h1><p class="ans">Backend &amp; AI engineer. The real question for any engineer is: <b>can you build systems that hold up in production?</b> Scroll, and I'll answer by assembling one. Every part of this machine is a real project and a real problem I solved.</p><p class="tech"><i class="mono">STACK</i>Python · FastAPI · SQL Server · Redis · FAISS · RAG · AI agents · Docker</p></div>
+  <div class="beat" data-at=".143"><small class="mono">PART 1 OF 5 · THE FOUNDATION · RECRUITOPS</small><h2>Every system starts with its data.</h2><dl class="ctx"><dt class="mono">YOU SEE</dt><dd>A steel base with <b>three sealed vaults</b>, one per company.</dd><dt class="mono">THE PROBLEM</dt><dd>A recruiting platform serves many companies from one database. One leak and Company A sees Company B's candidates. AI agents acting alone can make costly hiring mistakes.</dd><dt class="mono">I BUILT</dt><dd>Tenant isolation inside the SQL Server data layer, so every query is scoped to one company, plus approval gates so AI agents <b>ask a human</b> before acting. 46K lines of FastAPI.</dd><dt class="mono">RESULT</dt><dd><b>190+ endpoints · 590+ automated tests · under 0.4 s</b></dd></dl></div>
+  <div class="beat" data-at=".286"><small class="mono">PART 2 OF 5 · THE PIPES · FINLY + LEAVE API</small><h2>Then the pipes that move it safely.</h2><dl class="ctx"><dt class="mono">YOU SEE</dt><dd>Pipes carrying data packets, each one passing a <b>gold gate</b>.</dd><dt class="mono">THE PROBLEM</dt><dd>A finance app moves people's money data. Weak login or unlimited requests means stolen accounts and abuse.</dd><dt class="mono">I BUILT</dt><dd>Finly: JWT + bcrypt login, per-route rate limits, role-based dashboards, CSV/PDF reports, one-command Docker setup. Leave API: apply → approve → balance workflows with business-rule checks.</dd><dt class="mono">RESULT</dt><dd><b>65 secure endpoints · deploys with one command</b></dd></dl></div>
+  <div class="beat" data-at=".429"><small class="mono">PART 3 OF 5 · THE TURBINE · AI TEXT IMPROVER</small><h2>Then make it fast.</h2><dl class="ctx"><dt class="mono">YOU SEE</dt><dd>A turbine with <b>four colored bands</b>, each one a fast check.</dd><dt class="mono">THE PROBLEM</dt><dd>Calling an AI model for every request is slow (about 1 second) and expensive, yet most requests repeat.</dd><dt class="mono">I BUILT</dt><dd>A 5-step pipeline: Redis exact match → rule engine → semantic cache → FAISS vector search, and <b>only then</b> the Ollama LLM. Plus an HR-safe guardrail mode.</dd><dt class="mono">RESULT</dt><dd><b>~1,000 ms → ~20 ms on cached requests · 43 tests</b></dd></dl></div>
+  <div class="beat" data-at=".571"><small class="mono">PART 4 OF 5 · THE AI CORE · RAG BUILDS</small><h2>Then give it a brain that reads.</h2><dl class="ctx"><dt class="mono">YOU SEE</dt><dd>A crystal core pulling in <b>documents</b>.</dd><dt class="mono">THE PROBLEM</dt><dd>Plain chatbots guess. Businesses need answers taken from their own documents, sometimes with no internet at all.</dd><dt class="mono">I BUILT</dt><dd>Five RAG builds (chunk → embed → FAISS search → LLM answer): Wiki RAG, Educational RAG (fully offline over course PDFs), RAG Bot, an AI Copilot on Apple Silicon (Phi-3 via MLX) and a restaurant chatbot.</dd><dt class="mono">RESULT</dt><dd><b>Answers grounded in real documents · several run 100% locally</b></dd></dl></div>
+  <div class="beat" data-at=".714"><small class="mono">PART 5 OF 5 · THE SHIELD · REBOT</small><h2>Then protect it.</h2><dl class="ctx"><dt class="mono">YOU SEE</dt><dd>A shield dome. <b>Red requests bounce off</b> it.</dd><dt class="mono">THE PROBLEM</dt><dd>A chatbot shared by many companies can be tricked into leaking another company's data or answering things it shouldn't.</dd><dt class="mono">I BUILT</dt><dd>A 12-topic intent classifier, guardrails, role-aware JWT policies and tenant-scoped RAG over SQL Server, locked down by OpenAPI snapshot tests.</dd><dt class="mono">RESULT</dt><dd><b>Answers under 0.7 s · 45 tests · cross-tenant requests blocked</b></dd></dl></div>
+  <div class="beat" data-at=".857"><small class="mono">POWER ON · IN PRODUCTION · VISIONYLE</small><h2>Switched on. Running for real.</h2><dl class="ctx"><dt class="mono">YOU SEE</dt><dd>The machine powering <b>four towers</b>, one per live product.</dd><dt class="mono">THE PROBLEM</dt><dd>Real businesses run on these systems every day. Downtime or bad data costs them money.</dd><dt class="mono">I BUILT</dt><dd>Backends for 4 live B2B products: workforce scheduling &amp; attendance, project planning, WhatsApp Business messaging, billing &amp; invoicing. Multi-role access, SQL Server data models, webhooks.</dd><dt class="mono">RESULT</dt><dd><b>1+ year in production</b>. Before that: M.S. IT, University of Cincinnati (3.79 GPA), +30% model accuracy.</dd></dl></div>
+  <div class="beat" data-at="1" data-in=".95"><small class="mono">THE FINISHED BUILD</small><h2>Built part by part.<br><span class="blue">Ready for yours.</span></h2><p class="ans">Data that stays separate. APIs that stay safe. AI that's fast, grounded and guarded. All running in production. <b>That's what I bring to your team.</b> Contact below ↓</p></div>
   <div class="cue mono" id="cue">SCROLL<i></i></div>
-  <div class="load mono" id="load">LOADING 0%</div>
   <div class="hbar"><i id="hbar"></i></div>
  </div>
 </div>
@@ -128,10 +126,10 @@ section.s{padding:clamp(80px,14vh,160px) 0;border-top:1px solid var(--line)}
 <section class="s" id="work">
  <div class="lbl mono"><span>(02) SELECTED WORK</span><span>2024 — 2026</span></div>
  <div class="work">
-  <a class="card rv" href="https://github.com/mnikhilsrikar2512/recruitops" target="_blank" rel="noopener"><div class="img"><img src="assets/seq/f_050.webp" alt="" loading="lazy"><img class="alt" src="assets/recruitops-landing.jpg" alt="RecruitOps landing page" loading="lazy"><span class="tag mono">MULTI-TENANT · AI AGENTS</span></div><div class="meta"><h3>RecruitOps</h3><span class="mono">GitHub ↗</span></div><p>Tenant isolation in the SQL Server data layer, and every AI agent waits behind a human approval gate.</p><div class="nums mono"><i>46K lines</i><i>190+ endpoints</i><i>590+ CI tests</i><i>&lt;400 ms p95</i></div></a>
-  <a class="card rv" href="https://github.com/mnikhilsrikar2512/ai-text-improver-api" target="_blank" rel="noopener"><div class="img"><img src="assets/seq/f_070.webp" alt="" loading="lazy"><span class="tag mono">CACHING · LOCAL LLM</span></div><div class="meta"><h3>AI Text Improver API</h3><span class="mono">GitHub ↗</span></div><p>Redis → rules → semantic cache → FAISS → Ollama. Most requests never wake the model, with an HR-safe guardrail mode.</p><div class="nums mono"><i>~1,000 → ~20 ms</i><i>5 stages</i><i>43 tests</i></div></a>
-  <a class="card rv" href="https://github.com/mnikhilsrikar2512/Rebot" target="_blank" rel="noopener"><div class="img"><img src="assets/seq/f_100.webp" alt="" loading="lazy"><span class="tag mono">RAG · GUARDRAILS</span></div><div class="meta"><h3>Rebot</h3><span class="mono">GitHub ↗</span></div><p>Every message is classified into one of 12 domains, guard-railed and scoped by role-aware JWT policies.</p><div class="nums mono"><i>12-domain classifier</i><i>&lt;700 ms p95</i><i>45 tests + OpenAPI snapshots</i></div></a>
-  <a class="card rv" href="https://github.com/mnikhilsrikar2512/FinanceTracker" target="_blank" rel="noopener"><div class="img"><img src="assets/seq/f_115.webp" alt="" loading="lazy"><img class="alt" src="assets/finly-landing.png" alt="Finly landing page" loading="lazy"><span class="tag mono">AUTH · DOCKER</span></div><div class="meta"><h3>Finly</h3><span class="mono">GitHub ↗</span></div><p>Rock-solid auth, rate-limited APIs and effortless reporting, shipped as one-command Docker Compose.</p><div class="nums mono"><i>65 endpoints</i><i>JWT + bcrypt</i><i>rate limiting</i><i>CSV/PDF exports</i></div></a>
+  <a class="card rv" href="https://github.com/mnikhilsrikar2512/recruitops" target="_blank" rel="noopener"><div class="img"><img src="assets/machine/part1.webp" alt="" loading="lazy"><img class="alt" src="assets/recruitops-landing.jpg" alt="RecruitOps landing page" loading="lazy"><span class="tag mono">MULTI-TENANT · AI AGENTS</span></div><div class="meta"><h3>RecruitOps</h3><span class="mono">GitHub ↗</span></div><p>Tenant isolation in the SQL Server data layer, and every AI agent waits behind a human approval gate.</p><div class="nums mono"><i>46K lines</i><i>190+ endpoints</i><i>590+ CI tests</i><i>&lt;400 ms p95</i></div></a>
+  <a class="card rv" href="https://github.com/mnikhilsrikar2512/ai-text-improver-api" target="_blank" rel="noopener"><div class="img"><img src="assets/machine/part3.webp" alt="" loading="lazy"><span class="tag mono">CACHING · LOCAL LLM</span></div><div class="meta"><h3>AI Text Improver API</h3><span class="mono">GitHub ↗</span></div><p>Redis → rules → semantic cache → FAISS → Ollama. Most requests never wake the model, with an HR-safe guardrail mode.</p><div class="nums mono"><i>~1,000 → ~20 ms</i><i>5 stages</i><i>43 tests</i></div></a>
+  <a class="card rv" href="https://github.com/mnikhilsrikar2512/Rebot" target="_blank" rel="noopener"><div class="img"><img src="assets/machine/part5.webp" alt="" loading="lazy"><span class="tag mono">RAG · GUARDRAILS</span></div><div class="meta"><h3>Rebot</h3><span class="mono">GitHub ↗</span></div><p>Every message is classified into one of 12 domains, guard-railed and scoped by role-aware JWT policies.</p><div class="nums mono"><i>12-domain classifier</i><i>&lt;700 ms p95</i><i>45 tests + OpenAPI snapshots</i></div></a>
+  <a class="card rv" href="https://github.com/mnikhilsrikar2512/FinanceTracker" target="_blank" rel="noopener"><div class="img"><img src="assets/machine/part2.webp" alt="" loading="lazy"><img class="alt" src="assets/finly-landing.png" alt="Finly landing page" loading="lazy"><span class="tag mono">AUTH · DOCKER</span></div><div class="meta"><h3>Finly</h3><span class="mono">GitHub ↗</span></div><p>Rock-solid auth, rate-limited APIs and effortless reporting, shipped as one-command Docker Compose.</p><div class="nums mono"><i>65 endpoints</i><i>JWT + bcrypt</i><i>rate limiting</i><i>CSV/PDF exports</i></div></a>
  </div>
 <div class="more"><div class="lbl mono" style="margin:clamp(72px,12vh,140px) 0 12px"><span>MORE BUILDS · OPEN SOURCE</span><span>6 REPOS</span></div><a class="row rv" href="https://github.com/mnikhilsrikar2512/AI_Copilot_api" target="_blank" rel="noopener"><b>AI Copilot</b><span class="d">Writing copilot on Apple Silicon: Phi-3-mini (4-bit) via MLX-LM detects intent (draft, explain, rewrite) and responds in a web editor.</span><span class="t mono">FastAPI · MLX-LM · Phi-3</span><span class="ar">↗</span></a><a class="row rv" href="https://github.com/mnikhilsrikar2512/wiki-rag-app" target="_blank" rel="noopener"><b>Wiki RAG App</b><span class="d">Answers questions from retrieved Wikipedia content: chunk → embed → FAISS search → LLM.</span><span class="t mono">FAISS · Sentence-Transformers · Streamlit</span><span class="ar">↗</span></a><a class="row rv" href="https://github.com/mnikhilsrikar2512/Educational_RAG" target="_blank" rel="noopener"><b>Educational RAG</b><span class="d">Offline Q&amp;A over course PDFs (AI, algorithms, CS, Python), 100% local.</span><span class="t mono">LangChain · FAISS · Ollama · Streamlit</span><span class="ar">↗</span></a><a class="row rv" href="https://github.com/mnikhilsrikar2512/RAG_bot" target="_blank" rel="noopener"><b>RAG Bot</b><span class="d">Context-aware chatbot over a PDF knowledge base with semantic search.</span><span class="t mono">LangChain · FAISS · Ollama · Gradio</span><span class="ar">↗</span></a><a class="row rv" href="https://github.com/mnikhilsrikar2512/employee-leave-api" target="_blank" rel="noopener"><b>Employee Leave API</b><span class="d">Leave workflows: apply, approve or reject, balances and history, with business-rule validation.</span><span class="t mono">FastAPI · SQLAlchemy · SQL Server · Docker</span><span class="ar">↗</span></a><a class="row rv" href="https://github.com/mnikhilsrikar2512/Food_app_chatbot" target="_blank" rel="noopener"><b>FoodApp Chatbot</b><span class="d">Restaurant assistant with web scraping and fuzzy intent matching.</span><span class="t mono">FastAPI · NLP · Scraping</span><span class="ar">↗</span></a><div class="row priv rv"><b>Private production work</b><span class="d">At Visionyle Solutions I build and run the backends of 4 live B2B SaaS platforms: workforce scheduling &amp; attendance, project planning, WhatsApp Business messaging automation, and billing &amp; invoicing. Multi-role access, SQL Server data models, webhooks and integrations.</span><span class="t mono">Private · under NDA</span><span class="ar">🔒</span></div></div>
 </section>
@@ -158,19 +156,182 @@ section.s{padding:clamp(80px,14vh,160px) 0;border-top:1px solid var(--line)}
 </div>
 </main>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="vendor/lenis.min.js"></script>
+<script src="vendor/three.min.js"></script><script src="vendor/lenis.min.js"></script>
 <script>
 (()=>{
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-/* ---- frame sequence (swap: drop new frames in assets/seq and change N) ---- */
-const N=160,src=i=>`assets/seq/f_${String(i).padStart(3,'0')}.webp`;
-const cv=$('#seq'),cx=cv.getContext('2d'),imgs=new Array(N);let loaded=0,cur=-1,shown=0;
-function size(){const d=Math.min(devicePixelRatio||1,2);cv.width=innerWidth*d;cv.height=innerHeight*d;cur=-1}
-function draw(i){let k=i;while(k>=0&&!(imgs[k]&&imgs[k].complete&&imgs[k].naturalWidth))k--;if(k<0)return;const im=imgs[k],W=cv.width,H=cv.height,s=Math.max(W/im.naturalWidth,H/im.naturalHeight),w=im.naturalWidth*s,h=im.naturalHeight*s;cx.drawImage(im,(W-w)/2,(H-h)/2,w,h);cur=i}
-const order=[];for(let st=16;st>=1;st>>=1)for(let i=0;i<N;i+=st)if(!order.includes(i))order.push(i);
-let q=0;function next(){if(q>=order.length)return;const i=order[q++],im=new Image();im.decoding='async';im.onload=im.onerror=()=>{loaded++;$('#load').textContent=loaded<N?`LOADING ${Math.round(loaded/N*100)}%`:'';if(Math.abs(i-Math.round(shown))<3)cur=-1;next()};im.src=src(i);imgs[i]=im}
-size();addEventListener('resize',size);if(!RM){for(let k=0;k<6;k++)next()}else{$('#load').remove()}
+/* ---- 3D machine: scroll assembles it, time keeps the small parts moving ---- */
+const MACH=(()=>{
+const sm=x=>x<=0?0:x>=1?1:x*x*(3-2*x),win=(p,a,b)=>sm((p-a)/(b-a)),oc=e=>1-Math.pow(1-e,3);
+const K=7,SP=i=>i/K; // beats at i/7
+const gl=$('#gl');let R;
+try{R=new THREE.WebGLRenderer({canvas:gl,antialias:true,powerPreference:'high-performance'})}catch(e){$('.stage').classList.add('nogl');return null}
+R.setPixelRatio(Math.min(devicePixelRatio||1,innerWidth<760?1.5:1.75));R.outputColorSpace=THREE.SRGBColorSpace;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.05;R.localClippingEnabled=true;
+const sc=new THREE.Scene(),FOG=new THREE.Color(0x060a14);sc.fog=new THREE.FogExp2(FOG,.02);sc.background=FOG;
+const cam=new THREE.PerspectiveCamera(38,1,.1,600);
+// environment for metal reflections
+{const pm=new THREE.PMREMGenerator(R),es=new THREE.Scene();es.add(new THREE.Mesh(new THREE.SphereGeometry(40,24,12),new THREE.MeshBasicMaterial({color:0x0c1626,side:THREE.BackSide})));
+ [[0,30,0,0xffffff,30],[25,8,10,0x6aa8ff,14],[-25,6,-8,0xffb37a,12],[0,4,-30,0x9fd0ff,14]].forEach(([x,y,z,c,s])=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(s,s),new THREE.MeshBasicMaterial({color:c,side:THREE.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);es.add(m)});
+ sc.environment=pm.fromScene(es,.04).texture}
+sc.add(new THREE.HemisphereLight(0x9fc4ff,0x0a0f1a,.5));
+const key=new THREE.DirectionalLight(0xffffff,1.6);key.position.set(6,12,8);sc.add(key);
+const rim=new THREE.DirectionalLight(0x5a9bff,1.2);rim.position.set(-8,5,-6);sc.add(rim);
+// materials
+const steel=new THREE.MeshStandardMaterial({color:0x56657a,metalness:.9,roughness:.28});
+const dark=new THREE.MeshStandardMaterial({color:0x1a2230,metalness:.75,roughness:.4});
+const pipeM=new THREE.MeshStandardMaterial({color:0x9aa9bd,metalness:.95,roughness:.22});
+const B=c=>new THREE.MeshBasicMaterial({color:c,transparent:true});
+const LB=(c,o)=>new THREE.LineBasicMaterial({color:c,transparent:true,opacity:o});
+// labels
+function rr(x,a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()}
+function label(t,c){const cv=document.createElement('canvas'),x=cv.getContext('2d'),f=40,F=`600 ${f}px Inter,system-ui,sans-serif`;x.font=F;const w=Math.ceil(x.measureText(t).width)+60,h=f+34;cv.width=w;cv.height=h;x.font=F;
+ x.fillStyle='rgba(6,9,16,.9)';rr(x,2,2,w-4,h-4,(h-4)/2);x.fill();x.strokeStyle=c;x.lineWidth=3;x.stroke();x.fillStyle='#eef4ff';x.textBaseline='middle';x.fillText(t,30,h/2+2);
+ const tx=new THREE.CanvasTexture(cv);tx.colorSpace=THREE.SRGBColorSpace;const s=new THREE.Sprite(new THREE.SpriteMaterial({map:tx,transparent:true,depthTest:false,opacity:0}));s.userData.k=.0031;s.userData.w=w;s.userData.h=h;s.renderOrder=20;return s}
+const LABELS=[];function addLabel(t,c,parent,pos,at){const s=label(t,c);s.position.copy(pos);parent.add(s);LABELS.push({s,at});return s}
+// ground, platform, sky
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(500,500),new THREE.MeshStandardMaterial({color:0x070b13,metalness:.5,roughness:.55}));ground.rotation.x=-Math.PI/2;sc.add(ground);
+const grid=new THREE.GridHelper(80,80,0x1f4778,0x0f2038);grid.material.transparent=true;grid.material.opacity=.45;grid.position.y=.01;sc.add(grid);
+const M=new THREE.Group();sc.add(M);
+const plat=new THREE.Mesh(new THREE.CylinderGeometry(4.3,4.5,.3,64),dark);plat.position.y=.15;M.add(plat);
+const platRing=new THREE.Mesh(new THREE.TorusGeometry(4.32,.035,8,128),B(0x58a6ff));platRing.rotation.x=Math.PI/2;platRing.position.y=.31;M.add(platRing);
+const skyU={uSun:{value:0}};
+const sky=new THREE.Mesh(new THREE.SphereGeometry(300,48,24),new THREE.ShaderMaterial({side:THREE.BackSide,fog:false,depthWrite:false,uniforms:skyU,
+ vertexShader:'varying vec3 v;void main(){v=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+ fragmentShader:'uniform float uSun;varying vec3 v;void main(){float h=clamp(v.y,0.,1.);vec3 top=vec3(.02,.035,.08);vec3 hor=mix(vec3(.05,.09,.18),vec3(1.,.55,.3),uSun*.85);float d=max(0.,dot(normalize(vec3(v.x,0.,v.z)),vec3(0.,0.,-1.)));hor=mix(vec3(.05,.09,.18),hor,.35+.65*pow(d,2.));vec3 c=mix(hor,top,pow(h,.45));float sun=pow(max(0.,dot(v,normalize(vec3(0.,.06,-1.)))),300.)*uSun;c+=vec3(1.,.8,.55)*sun*2.;gl_FragColor=vec4(c,1.);}'}));
+sc.add(sky);
+const starG=new THREE.BufferGeometry(),sp=[];for(let i=0;i<1400;i++){const u=Math.random()*Math.PI*2,y=.08+Math.random()*.92,r=Math.sqrt(1-y*y);sp.push(Math.cos(u)*r*280,y*280,Math.sin(u)*r*280)}
+starG.setAttribute('position',new THREE.Float32BufferAttribute(sp,3));const stars=new THREE.Points(starG,new THREE.PointsMaterial({color:0xcfe3ff,size:1.3,sizeAttenuation:false,transparent:true,opacity:.8,fog:false}));sc.add(stars);
+// mountains (silhouette ring)
+{const N=180,pos=[],idx=[];for(let i=0;i<=N;i++){const a=i/N*Math.PI*2,h=8+7*Math.abs(Math.sin(a*3.1))+5*Math.abs(Math.sin(a*7.3+1))+2.5*Math.sin(a*17+2);const x=Math.sin(a)*170,z=Math.cos(a)*170;pos.push(x,-1,z,x,h,z);if(i<N){const k=i*2;idx.push(k,k+1,k+2,k+1,k+3,k+2)}}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);var mtn=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:0x050912,side:THREE.DoubleSide,fog:false}));sc.add(mtn)}
+// dust (always drifting)
+const DN=260,dG=new THREE.BufferGeometry(),dP=new Float32Array(DN*3),dS=[];for(let i=0;i<DN;i++){const a=Math.random()*6.28,r=1+Math.random()*11;dP[i*3]=Math.cos(a)*r;dP[i*3+1]=Math.random()*9;dP[i*3+2]=Math.sin(a)*r;dS.push(.15+Math.random()*.35)}
+dG.setAttribute('position',new THREE.BufferAttribute(dP,3));const dust=new THREE.Points(dG,new THREE.PointsMaterial({color:0x9fc8ff,size:.05,transparent:true,opacity:.55,depthWrite:false}));sc.add(dust);
+
+/* ghost blueprint of the finished machine */
+const ghost=new THREE.Group();M.add(ghost);const gM=LB(0x58a6ff,.5);
+[[new THREE.CylinderGeometry(3.4,3.6,.5,8),.55,Math.PI/8],[new THREE.CylinderGeometry(2.8,3,.4,8),1,Math.PI/8],[new THREE.CylinderGeometry(1.25,1.25,1.2,24,1,true),2.15,0],[new THREE.TorusGeometry(.95,.12,6,32),3.25,0],[new THREE.IcosahedronGeometry(.62,0),4.4,0]].forEach(([g,y,r])=>{const l=new THREE.LineSegments(new THREE.EdgesGeometry(g,20),gM);l.position.y=y;l.rotation.y=r;if(g.type==='TorusGeometry')l.rotation.x=Math.PI/2;ghost.add(l)});
+
+/* PART 1 · foundation (data layer) */
+const base=new THREE.Group();M.add(base);
+function slab(rt,rb,h,y){const g=new THREE.Group(),m=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,8),steel);m.rotation.y=Math.PI/8;g.add(m);const ap=((rt+rb)/2)*Math.cos(Math.PI/8)+.01,strips=[];
+ for(let i=0;i<8;i++){const a=i*Math.PI/4,s=new THREE.Mesh(new THREE.BoxGeometry(rt*.55,.05,.03),B(0x58a6ff));s.position.set(Math.sin(a)*ap,0,Math.cos(a)*ap);s.rotation.y=a;g.add(s);strips.push(s)}
+ g.userData={y,strips};base.add(g);return g}
+const S1=slab(3.4,3.6,.5,.55),S2=slab(2.8,3,.4,1);
+const TEN=[[0x58a6ff,'Tenant A'],[0x3fb950,'Tenant B'],[0xbc8cff,'Tenant C']].map(([c,t],i)=>{const a=Math.PI*(1/6)+i*Math.PI*2/3,g=new THREE.Group();g.position.set(Math.sin(a)*1.95,1.2,Math.cos(a)*1.95);
+ const box=new THREE.Mesh(new THREE.BoxGeometry(.85,.85,.85),new THREE.MeshStandardMaterial({color:c,emissive:c,emissiveIntensity:.25,transparent:true,opacity:.28,metalness:.2,roughness:.1,depthWrite:false}));box.position.y=.425;
+ const ed=new THREE.LineSegments(new THREE.EdgesGeometry(box.geometry),LB(c,1));ed.position.y=.425;const core=new THREE.Mesh(new THREE.BoxGeometry(.3,.3,.3),new THREE.MeshStandardMaterial({color:c,emissive:c,emissiveIntensity:1.2}));core.position.y=.425;
+ g.add(box,ed,core);base.add(g);addLabel(t,'#'+c.toString(16).padStart(6,'0'),g,new THREE.Vector3(0,1.25,0),SP(1));return {g,core}});
+
+/* PART 2 · pipes (APIs) */
+const pipes=new THREE.Group();M.add(pipes);
+const PIPES=[0,1,2,3].map(i=>{const a=i*Math.PI/2+Math.PI/4,P=(r,y)=>new THREE.Vector3(Math.sin(a)*r,y,Math.cos(a)*r);
+ const cv=new THREE.CatmullRomCurve3([P(2.55,1.2),P(2.85,2.1),P(2.3,3.15),P(.95,3.25)]);const g=new THREE.TubeGeometry(cv,90,.11,12,false);const m=new THREE.Mesh(g,pipeM);pipes.add(m);
+ const v=new THREE.Mesh(new THREE.TorusGeometry(.2,.055,10,32),new THREE.MeshStandardMaterial({color:0xd29922,emissive:0xd29922,emissiveIntensity:.8}));const vp=cv.getPointAt(.42);v.position.copy(vp);v.lookAt(vp.clone().add(cv.getTangentAt(.42)));pipes.add(v);
+ const pk=[0,1].map(()=>{const s=new THREE.Mesh(new THREE.SphereGeometry(.1,24,16),B(0x7ee787));pipes.add(s);return s});
+ return {m,cv,n:g.index.count,v,pk}});
+addLabel('JWT auth · rate limits','#d29922',pipes,PIPES[0].cv.getPointAt(.42).add(new THREE.Vector3(-.5,.55,.2)),SP(2));
+addLabel('Leave workflows API','#7ee787',pipes,PIPES[3].cv.getPointAt(.25).add(new THREE.Vector3(-.4,.2,.3)),SP(2));
+const mani=new THREE.Mesh(new THREE.TorusGeometry(.95,.13,16,64),steel);mani.rotation.x=Math.PI/2;mani.position.y=3.25;M.add(mani);
+
+/* PART 3 · turbine (speed) */
+const turb=new THREE.Group();turb.position.y=2.15;M.add(turb);
+const rings=[-.6,.6].map(y=>{const r=new THREE.Mesh(new THREE.TorusGeometry(1.25,.07,12,64),steel);r.rotation.x=Math.PI/2;r.position.y=y;turb.add(r);return r});
+const struts=[0,1,2,3,4,5].map(i=>{const a=i*Math.PI/3,s=new THREE.Mesh(new THREE.CylinderGeometry(.04,.04,1.2,8),steel);s.position.set(Math.sin(a)*1.25,0,Math.cos(a)*1.25);turb.add(s);return s});
+const rotor=new THREE.Group();turb.add(rotor);const hub=new THREE.Mesh(new THREE.CylinderGeometry(.28,.28,1.25,32),dark);rotor.add(hub);
+const BANDS=[0xff6b6b,0xf2cc60,0x56d4dd,0xbc8cff].map((c,i)=>{const b=new THREE.Mesh(new THREE.TorusGeometry(.3,.035,8,40),new THREE.MeshStandardMaterial({color:c,emissive:c,emissiveIntensity:1.4}));b.rotation.x=Math.PI/2;b.position.y=-.45+i*.3;rotor.add(b);return b});
+const BLADES=[];for(let i=0;i<12;i++){const pv=new THREE.Group();pv.rotation.y=i*Math.PI/6;const b=new THREE.Mesh(new THREE.BoxGeometry(.78,.05,.42),pipeM);b.rotation.x=.5;pv.add(b);rotor.add(pv);BLADES.push(b)}
+addLabel('Redis → rules → cache → FAISS','#56d4dd',turb,new THREE.Vector3(1.9,.9,.6),SP(3));
+addLabel('LLM only when needed','#bc8cff',turb,new THREE.Vector3(2.1,-.7,1.1),SP(3));
+
+/* PART 4 · AI core (RAG) */
+const coreG=new THREE.Group();M.add(coreG);
+const gem=new THREE.Mesh(new THREE.IcosahedronGeometry(.62,0),new THREE.MeshStandardMaterial({color:0x2f81f7,emissive:0x2f81f7,emissiveIntensity:1,metalness:.3,roughness:.15,flatShading:true}));coreG.add(gem);
+const shell=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.IcosahedronGeometry(.95,1)),LB(0x79c0ff,.55));coreG.add(shell);
+const cLight=new THREE.PointLight(0x58a6ff,0,9,1.5);coreG.add(cLight);
+const arms=[0,1,2].map(i=>{const a=i*Math.PI*2/3,p0=new THREE.Vector3(Math.sin(a)*.95,3.3,Math.cos(a)*.95),p1=new THREE.Vector3(Math.sin(a)*.32,3.95,Math.cos(a)*.32),l=p0.distanceTo(p1),m=new THREE.Mesh(new THREE.CylinderGeometry(.045,.045,l,8),steel);m.position.copy(p0).lerp(p1,.5);m.lookAt(p1);m.rotateX(Math.PI/2);M.add(m);return m});
+const docTex=(()=>{const c=document.createElement('canvas');c.width=96;c.height=128;const x=c.getContext('2d');x.fillStyle='#eaf2ff';x.fillRect(0,0,96,128);x.fillStyle='#7d93b5';for(let i=0;i<7;i++)x.fillRect(12,16+i*15,i%3==2?44:72,6);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t})();
+const DOCS=[];for(let i=0;i<8;i++){const d=new THREE.Mesh(new THREE.PlaneGeometry(.36,.48),new THREE.MeshBasicMaterial({map:docTex,transparent:true,side:THREE.DoubleSide,depthWrite:false}));M.add(d);DOCS.push(d)}
+addLabel('Docs → embeddings → answers','#79c0ff',M,new THREE.Vector3(-1.9,5.2,.6),SP(4));
+
+/* PART 5 · shield (guardrails) */
+const shG=new THREE.IcosahedronGeometry(5.4,3);const floorP=new THREE.Plane(new THREE.Vector3(0,1,0),-.3),riseP=new THREE.Plane(new THREE.Vector3(0,-1,0),0);
+const shLine=new THREE.LineSegments(new THREE.EdgesGeometry(shG),new THREE.LineBasicMaterial({color:0x79c0ff,transparent:true,opacity:.32,clippingPlanes:[floorP,riseP]}));shLine.position.y=.3;M.add(shLine);
+const shFill=new THREE.Mesh(shG,new THREE.MeshBasicMaterial({color:0x1f6feb,transparent:true,opacity:.06,side:THREE.DoubleSide,depthWrite:false,clippingPlanes:[floorP,riseP]}));shFill.position.y=.3;M.add(shFill);
+const atk=new THREE.Mesh(new THREE.SphereGeometry(.14,24,16),B(0xff4d5e));M.add(atk);
+const rip=new THREE.Mesh(new THREE.RingGeometry(.2,.32,48),new THREE.MeshBasicMaterial({color:0xff4d5e,transparent:true,side:THREE.DoubleSide,depthWrite:false}));M.add(rip);
+const AT=[new THREE.Vector3(1,.55,.6).normalize(),new THREE.Vector3(-.9,.5,.8).normalize(),new THREE.Vector3(.2,.7,1).normalize()];
+addLabel('Blocked: cross-tenant request','#ff4d5e',M,new THREE.Vector3(3.2,5.4,3),SP(5));
+addLabel('12-topic classifier','#79c0ff',M,new THREE.Vector3(-4.6,3.2,2.6),SP(5));
+
+/* PART 6 · power on: 4 live products on the horizon */
+const TW=[[-17,-24,8,'Workforce scheduling'],[-6,-32,11,'Project planning'],[7,-32,9.5,'WhatsApp messaging'],[18,-24,7,'Billing & invoicing']].map(([x,z,h,t],i)=>{
+ const wc=document.createElement('canvas');wc.width=64;wc.height=128;const wx=wc.getContext('2d');wx.fillStyle='#000';wx.fillRect(0,0,64,128);for(let r=0;r<16;r++)for(let c=0;c<4;c++)if(Math.random()>.25){wx.fillStyle=Math.random()>.5?'#9fd0ff':'#ffd59a';wx.fillRect(6+c*14,4+r*8,8,4)}
+ const et=new THREE.CanvasTexture(wc);et.colorSpace=THREE.SRGBColorSpace;const mat=new THREE.MeshStandardMaterial({color:0x111a28,metalness:.6,roughness:.4,emissive:0xffffff,emissiveMap:et,emissiveIntensity:0});
+ const g=new THREE.Group();g.position.set(x,0,z);const b=new THREE.Mesh(new THREE.BoxGeometry(2.2,h,2.2),mat);b.position.y=h/2;g.add(b);const bc=new THREE.Mesh(new THREE.SphereGeometry(.3,24,16),B(0x58a6ff));bc.position.y=h+.4;g.add(bc);sc.add(g);
+ const top=new THREE.Vector3(x,h+.4,z),from=new THREE.Vector3(0,4.4,0),mid=from.clone().lerp(top,.5);mid.y=Math.max(from.y,top.y)+6;const cv=new THREE.QuadraticBezierCurve3(from,mid,top);
+ const tg=new THREE.TubeGeometry(cv,80,.05,8,false),beam=new THREE.Mesh(tg,new THREE.MeshBasicMaterial({color:0x79c0ff,transparent:true,opacity:.85,blending:THREE.AdditiveBlending,depthWrite:false}));sc.add(beam);
+ const pk=new THREE.Mesh(new THREE.SphereGeometry(.16,20,14),B(0xffffff));sc.add(pk);
+ const lb=addLabel(t,'#58a6ff',g,new THREE.Vector3(0,h+1.5,0),1);lb.userData.k=.0034;return {g,h,mat,bc,beam,n:tg.index.count,cv,pk,lb}});
+const pillar=new THREE.Mesh(new THREE.CylinderGeometry(.05,.05,40,8,1,true),new THREE.MeshBasicMaterial({color:0x79c0ff,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false}));pillar.position.y=24;M.add(pillar);
+const pulse=new THREE.Mesh(new THREE.RingGeometry(.9,1,96),new THREE.MeshBasicMaterial({color:0x58a6ff,transparent:true,opacity:0,side:THREE.DoubleSide,depthWrite:false}));pulse.rotation.x=-Math.PI/2;pulse.position.y=.03;sc.add(pulse);
+
+/* camera path: one keyframe per beat */
+const KP=[[0,5.5,15],[6.2,4.6,9],[-6.5,4.4,8.5],[6.6,3.5,9.2],[-3.8,5.8,5.8],[8.5,5.5,10.5],[0,7,17],[-11,8,26]].map(a=>new THREE.Vector3(...a));
+const KL=[[0,1.9,0],[0,1,0],[0,2.1,0],[0,2.15,0],[0,4.2,0],[0,2.4,0],[0,2.8,0],[0,3.5,-8]].map(a=>new THREE.Vector3(...a));
+const cP=new THREE.CatmullRomCurve3(KP),cL=new THREE.CatmullRomCurve3(KL),tmp=new THREE.Vector3(),look=new THREE.Vector3();
+let W=0,H=0,mob=false;function size(){W=innerWidth;H=innerHeight;mob=W<760;R.setSize(W,H,false);cam.aspect=W/H;cam.fov=mob?52:38;
+ if(mob)cam.setViewOffset(W,H,0,H*.2,W,H);else cam.setViewOffset(W,H,-W*.2,0,W,H);cam.updateProjectionMatrix()}
+size();addEventListener('resize',size);
+
+let spin=0,spd=0,last=0;
+function vis(o,v){o.visible=v}
+function render(p,T){const dt=Math.min(.05,last?T-last:0);last=T;
+ // build progress per part
+ const bA=win(p,.045,.13),bB=win(p,.19,.275),bC=win(p,.335,.42),bD=win(p,.48,.565),bE=win(p,.62,.705),on=win(p,.76,.84),tw=win(p,.79,.88),sun=win(p,.88,1);
+ // ghost
+ ghost.children.forEach(l=>l.material.opacity=(.55+.15*Math.sin(T*2))*(1-win(p,.04,.6)));
+ // foundation
+ [S1,S2].forEach((s,i)=>{const e=win(p,.045+i*.03,.1+i*.03);vis(s,e>0);s.position.y=s.userData.y+9*Math.pow(1-e,3);s.userData.strips.forEach(st=>st.material.color.setHex(on>0?0x9fd0ff:0x58a6ff))});
+ TEN.forEach((t,i)=>{const e=win(p,.09+i*.012,.13);vis(t.g,e>0);t.g.scale.set(1,Math.max(.001,oc(e)),1);t.core.rotation.y=T*.8+i;t.core.rotation.x=T*.5})
+ // pipes
+ PIPES.forEach((q,i)=>{const e=win(p,.19+i*.012,.26+i*.005);vis(q.m,e>0);q.m.geometry.setDrawRange(0,Math.floor(q.n*e/6)*6);vis(q.v,e>.45);
+  q.pk.forEach((s,j)=>{vis(s,e>.98);const u=(T*.32+j*.5+i*.13)%1;s.position.copy(q.cv.getPointAt(u));s.scale.setScalar(on>0?1.3:1)})});
+ vis(mani,bB>.8);mani.scale.setScalar(Math.max(.001,win(bB,.8,1)));
+ // turbine
+ rings.forEach(r=>{r.scale.setScalar(Math.max(.001,oc(win(bC,0,.35))))});vis(turb,bC>0);struts.forEach(s=>s.scale.set(1,Math.max(.001,win(bC,.2,.45)),1));
+ BLADES.forEach((b,i)=>{const e=oc(win(bC,.35+i*.03,.6+i*.03));b.position.x=.72+5*(1-e);b.visible=e>0});hub.scale.set(1,Math.max(.001,win(bC,.25,.5)),1);
+ spd+=((bC>=1?(on>0?11:6):0)-spd)*Math.min(1,dt*1.5);spin+=spd*dt;rotor.rotation.y=spin;
+ BANDS.forEach((b,i)=>b.material.emissiveIntensity=1+.8*Math.max(0,Math.sin(T*6-i*1.2)));
+ // core
+ const ce=oc(bD);vis(coreG,bD>0);coreG.position.y=4.4+9*(1-ce);gem.rotation.y=T*.6;gem.rotation.x=T*.3;shell.rotation.y=-T*.35;shell.rotation.z=T*.2;
+ gem.material.emissiveIntensity=.9+.35*Math.sin(T*2.2)+on*.8;cLight.intensity=bD*(6+on*10);arms.forEach(a=>{vis(a,bD>.7)});
+ DOCS.forEach((d,i)=>{const show=bD>=1;vis(d,show);if(!show)return;const c=(T*.11+i/8)%1,r=.7+2.6*(1-Math.pow(c,1.4)),a=c*Math.PI*4+i*.785;d.position.set(Math.cos(a)*r,4.4+.6*(1-c)+Math.sin(T+i)*.15,Math.sin(a)*r);d.lookAt(cam.position);d.scale.setScalar(1-c*.8);d.material.opacity=sm(c/.1)*(1-sm((c-.85)/.15))});
+ // shield
+ const sh=bE;riseP.constant=.3+6*sh;vis(shLine,sh>0);vis(shFill,sh>0);shLine.material.opacity=.3+on*.2;
+ {const k=(T*.28)%1,dir=AT[Math.floor(T*.28)%3],hitR=5.4,hit=dir.clone().multiplyScalar(hitR).add(new THREE.Vector3(0,.3,0)),far=dir.clone().multiplyScalar(11).add(new THREE.Vector3(0,.3,0));const live=sh>=1;
+  vis(atk,live);vis(rip,live&&k>.55);if(live){if(k<.55)atk.position.copy(far).lerp(hit,k/.55);else atk.position.copy(hit).lerp(far,(k-.55)/.45*.6);atk.material.opacity=k<.55?1:Math.max(0,1-(k-.55)*3);
+   const q=(k-.55)/.45;rip.position.copy(hit);rip.lookAt(hit.clone().add(dir));rip.scale.setScalar(1+q*5);rip.material.opacity=Math.max(0,.9-q*1.4)}}
+ // power on
+ platRing.material.color.setHex(on>0?0x9fd0ff:0x58a6ff);pillar.material.opacity=on*(.35+.15*Math.sin(T*3));
+ {const k=(T*.4)%1;pulse.material.opacity=on*(1-k)*.6;pulse.scale.setScalar(4.4+k*14)}
+ TW.forEach((t,i)=>{const e=win(tw,i*.15,.4+i*.15);t.beam.geometry.setDrawRange(0,Math.floor(t.n*e/6)*6);vis(t.beam,e>0);const rise=oc(win(tw,i*.1,.25+i*.1));t.g.visible=rise>0;t.g.scale.set(1,Math.max(.001,rise),1);t.mat.emissiveIntensity=e>=1?1.3:0;t.bc.material.color.setHex(e>=1?0x7ee787:0x58a6ff);
+  vis(t.pk,e>=1);if(e>=1)t.pk.position.copy(t.cv.getPointAt((T*.35+i*.25)%1))});
+ // scenery
+ skyU.uSun.value=sun;FOG.setRGB(.024+.07*sun,.04+.03*sun,.08+.0*sun);sc.fog.density=.02-.012*Math.max(on,sun);mtn.material.color.setRGB(.02+.03*sun,.035+.02*sun,.07);stars.material.opacity=.8-.5*sun;
+ // dust
+ const pa=dG.attributes.position.array;for(let i=0;i<DN;i++){pa[i*3+1]+=dS[i]*dt;if(pa[i*3+1]>9)pa[i*3+1]=0}dG.attributes.position.needsUpdate=true;
+ // labels: fade in near their beat
+ LABELS.forEach(({s,at})=>{const near=Math.max(0,1-Math.abs(p-at)/(at===1?.1:.06)),parentOn=s.parent.visible!==false;let o=near;if(s.userData.keep)o=Math.max(near,win(p,.86,.9)*(p>.93?1-win(p,.97,1):1));
+  s.material.opacity=parentOn?o:0;const d=cam.position.distanceTo(s.getWorldPosition(tmp)),k=s.userData.k*(mob?1.15:1)*(d/9);s.scale.set(s.userData.w*k,s.userData.h*k,1)});
+ // camera
+ const seg=Math.min(K-1e-6,p*K),i=Math.floor(seg),f=seg-i,g=.3*f+.7*sm(f),t=(i+g)/K;
+ cP.getPoint(t,tmp);cL.getPoint(t,look);const z=mob?1.28:1;tmp.sub(look).multiplyScalar(z).add(look);
+ tmp.x+=Math.sin(T*.21)*.25;tmp.y+=Math.sin(T*.29)*.12;cam.position.copy(tmp);cam.lookAt(look);
+ R.render(sc,cam)}
+return {render}})();
+
 /* ---- smooth scroll ---- */
 let lenis=null;if(!RM&&window.Lenis){lenis=new Lenis({lerp:.09,smoothWheel:true});$$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();lenis.scrollTo(t,{duration:1.6})}}))}
 /* ---- beats ---- */
@@ -186,15 +347,6 @@ function count(b){const n=+b.dataset.n,s=b.dataset.s||(n>=100?'+':''),t0=perform
 const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),1800)};
 $('#copyMail').onclick=()=>{const m='m.nikhilsrikar@gmail.com';(navigator.clipboard?navigator.clipboard.writeText(m):Promise.reject()).then(()=>toast('Email copied ✓'),()=>toast(m))};
 
-/* ---- pins: [at, x, y (fraction of frame), label, flip-left] ---- */
-const PINS=[[.145,.19,.5,'Workforce Management'],[.145,.40,.42,'Project Planning'],[.145,.60,.43,'WhatsApp Automation'],[.145,.81,.51,'Billing & Invoicing'],
-[.285,.10,.45,'Tenant A · sealed'],[.285,.57,.42,'Tenant B · sealed'],[.285,.93,.45,'Tenant C',1],
-[.43,.36,.24,'Ring 1 · Redis exact match'],[.43,.62,.36,'Rings 2-4 · rules, semantic cache, FAISS'],[.43,.5,.47,'Ring 5 · Ollama LLM (last resort)'],
-[.57,.40,.19,'Account question',1],[.57,.40,.28,'Billing question',1],[.57,.40,.36,'Cross-tenant request · blocked',1],
-[.715,.43,.47,'Monthly spend by category'],[.715,.16,.62,'Per-user ledger · JWT scoped']];
-const pinBox=$('#pins'),pinEls=PINS.map(p=>{const d=document.createElement('div');d.className='pin'+(p[4]?' l':'');d.innerHTML='<i></i><span>'+p[3]+'</span>';pinBox.appendChild(d);return d});
-function pinsAt(p){const W=innerWidth,H=innerHeight,iw=1280,ih=720,s=Math.max(W/iw,H/ih),ox=(W-iw*s)/2,oy=(H-ih*s)/2;
- PINS.forEach((q,k)=>{const a=Math.max(0,1-Math.abs(p-q[0])/.035),x=ox+q[1]*iw*s,y=oy+q[2]*ih*s,vis=x>20&&x<W-20;pinEls[k].style.opacity=vis?a:0;pinEls[k].style.transform=`translate(${x}px,${y}px)`})}
 /* ---- sound: soft reverb score, chord per scene, scroll whoosh ---- */
 let AC=null,mst,padBus,voices=[],wh,whG,sndOn=false,scene=-1;
 const CH=[[220,277.2,329.6,440],[246.9,311.1,370,493.9],[196,246.9,293.7,392],[220,261.6,329.6,392],[174.6,220,261.6,349.2],[196,246.9,329.6,392],[164.8,207.7,246.9,329.6],[220,277.2,329.6,554.4]];
@@ -210,42 +362,10 @@ $('#snd').onclick=()=>{sndOn=!sndOn;if(!AC)initA();AC.resume();mst.gain.setTarge
 let lastP=0;function soundAt(p){if(!AC||!sndOn)return;setScene(Math.min(7,Math.round(p*7)));const v=Math.min(1,Math.abs(p-lastP)*60);lastP=p;whG.gain.setTargetAtTime(v*.08,AC.currentTime,.15);wh._bp.frequency.setTargetAtTime(400+v*1400,AC.currentTime,.2)}
 
 /* ---- loop ---- */
-if(RM){beats.forEach(b=>{b.el.style.opacity=1});return}
+if(RM){beats.forEach(b=>{b.el.style.opacity=1});if(MACH)MACH.render(1,0);return}
+const heroVis=()=>hero.getBoundingClientRect().bottom>0;
 
-/* ---- live motion: small things move on their own, independent of scroll ---- */
-const fx=$('#fx'),fc=fx.getContext('2d');let fdpr=1;
-function fxSize(){fdpr=Math.min(devicePixelRatio||1,2);fx.width=innerWidth*fdpr;fx.height=innerHeight*fdpr}fxSize();addEventListener('resize',fxSize);
-const DUST=Array.from({length:70},()=>({x:Math.random(),y:Math.random(),r:.6+Math.random()*1.6,v:.004+Math.random()*.01,ph:Math.random()*6.3}));
-const ORB=[[.19,.5,'#58a6ff'],[.40,.42,'#3fb950'],[.60,.43,'#d29922'],[.81,.51,'#bc8cff']];
-const RIN=[[.398,.19,'#58a6ff',1],[.398,.278,'#3fb950',2],[.398,.363,'#ff3355',0]],HUB=[.675,.324],BIL=[.749,.154],BLK=[.482,.344];
-const GX=[.429,.561,.693,.825],GY=.259,GC=.131;
-function fxAt(p,t){if(RM)return;const W=innerWidth,H=innerHeight,iw=1280,ih=720,s=Math.max(W/iw,H/ih),ox=(W-iw*s)/2,oy=(H-ih*s)/2,X=u=>ox+u*iw*s,Y=v=>oy+v*ih*s,T=t/1000;
- fc.setTransform(fdpr,0,0,fdpr,0,0);fc.clearRect(0,0,W,H);
- const near=a=>Math.max(0,1-Math.abs(p-a)/.05);
- const dot=(x,y,r,c,al)=>{fc.globalAlpha=al;fc.fillStyle=c;fc.beginPath();fc.arc(x,y,r,0,7);fc.fill()};
- const ring=(x,y,r,c,al,w)=>{fc.globalAlpha=al;fc.strokeStyle=c;fc.lineWidth=w||1.5;fc.beginPath();fc.arc(x,y,r,0,7);fc.stroke()};
- // drifting dust everywhere
- DUST.forEach(d=>{const y=((d.y-T*d.v)%1+1)%1,x=d.x+Math.sin(T*.4+d.ph)*.01;dot(x*W,y*H,d.r,'#cfe3ff',.18+.18*Math.sin(T*1.3+d.ph))});
- // origin: product orbs breathe
- let a=near(.145);if(a)ORB.forEach(([u,v,c],i)=>{const k=(T*.6+i*.25)%1;ring(X(u),Y(v),10*s+k*38*s,c,a*(1-k)*.8,2)});
- // tenants: sealed vaults pulse
- a=near(.285);if(a)[[.10,.45],[.57,.42],[.93,.45]].forEach(([u,v],i)=>{const k=(T*.5+i*.33)%1;ring(X(u),Y(v),8*s+k*30*s,'#58a6ff',a*(1-k)*.7,2)});
- // text improver: request races through the rings
- a=near(.43);if(a){const pts=[[.36,.24],[.62,.36],[.5,.47]],k=(T*.45)%1,seg=Math.min(1.999,k*2),i=Math.floor(seg),f=seg-i,x=X(pts[i][0]+(pts[i+1][0]-pts[i][0])*f),y=Y(pts[i][1]+(pts[i+1][1]-pts[i][1])*f);dot(x,y,4*s,'#79c0ff',a);ring(x,y,9*s,'#79c0ff',a*.4)}
- // router: messages travel to the classifier, get sorted or blocked
- a=near(.57);if(a){RIN.forEach(([u,v,c,ok],i)=>{const k=(T*.35+i*.33)%1;let x,y,al=a;
-   if(!ok){const e=Math.min(1,k/.55);x=u+(BLK[0]-u)*e;y=v+(BLK[1]-v)*e;if(k>.55){al=a*Math.max(0,1-(k-.55)*3);ring(X(BLK[0]),Y(BLK[1]),(14+(k-.55)*60)*s,'#ff3355',al*.8,2)}}
-   else if(k<.6){const e=k/.6;x=u+(HUB[0]-u)*e;y=v+(HUB[1]-v)*e}
-   else{const e=(k-.6)/.4,to=ok==2?BIL:[HUB[0],HUB[1]-.16];x=HUB[0]+(to[0]-HUB[0])*e;y=HUB[1]+(to[1]-HUB[1])*e;if(e>.9)ring(X(to[0]),Y(to[1]),(8+(e-.9)*120)*s,c,a*.7,2)}
-   dot(X(x),Y(y),4.5*s,c,al);ring(X(x),Y(y),9*s,c,al*.35)});
-  const k=(T*.8)%1;ring(X(HUB[0]),Y(HUB[1]),(34+k*30)*s,'#58a6ff',a*(1-k)*.5,2)}
- // finly: ledger heartbeat
- a=near(.715);if(a)[[.43,.47],[.16,.62]].forEach(([u,v],i)=>{const k=(T*.7+i*.5)%1;ring(X(u),Y(v),6*s+k*26*s,'#3fb950',a*(1-k)*.8,2)});
- // gates: a change walks through spec, build, review, CI and each gate lights
- a=near(.855);if(a){const k=(T*.22)%1,u=.355+(.898-.355)*k;dot(X(u),Y(GY),5*s,'#79c0ff',a);ring(X(u),Y(GY),11*s,'#79c0ff',a*.4);
-  GX.forEach((g,i)=>{if(u>g){const q=Math.min(1,(u-g)*12);ring(X(g),Y(GC),(7+q*14)*s,'#3fb950',a*(1-q*.6),2);fc.globalAlpha=a*.12;fc.fillStyle='#58a6ff';fc.fillRect(X(g-.043),Y(.154),.086*iw*s,.211*ih*s)}})}
- fc.globalAlpha=1}
-function loop(t){if(lenis)lenis.raf(t);const p=heroP();const target=p*(N-1);shown+=(target-shown)*.18;const fi=Math.round(shown);if(fi!==cur)draw(fi);beatsAt(p);pinsAt(p);fxAt(p,t);soundAt(p);$('#hbar').style.width=(p*100)+'%';$('#cue').style.opacity=p<.03?1:0;requestAnimationFrame(loop)}
+let pS=-1;function loop(t){if(lenis)lenis.raf(t);const p=heroP();pS=pS<0?p:pS+(p-pS)*.12;if(MACH&&heroVis())MACH.render(pS,t/1000);beatsAt(p);soundAt(p);$('#hbar').style.width=(p*100)+'%';$('#cue').style.opacity=p<.03?1:0;requestAnimationFrame(loop)}
 requestAnimationFrame(loop);
 })();
 </script>
