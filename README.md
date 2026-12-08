@@ -70,7 +70,7 @@ That gap is where I work. Here is how I close it, one problem at a time.
 
 <p align="center"><img src="assets/anim-agent.svg" width="100%" alt="Animated human-in-the-loop agent: agent drafts, human approves, audit log"/></p>
 
-**Built it in:** [RecruitOps](https://github.com/mnikhilsrikar2512/recruitops), which has resume-screening, daily-brief and inbox-triage agents inside a multi-tenant platform with **590+ tests** and **190+ API endpoints**.
+**Built it in:** a multi-tenant recruitment platform with resume-screening, daily-brief and inbox-triage agents, **190+ API endpoints** and **590+ tests**.
 
 ## 5 · Ship it fast, without cutting corners
 
@@ -87,8 +87,7 @@ Each project below answers one question: what problem it solves, what I built, a
 <table>
 <tr>
 <td width="50%" valign="top">
-<a href="https://github.com/mnikhilsrikar2512/recruitops"><img src="assets/recruitops-landing.jpg" alt="RecruitOps"/></a>
-<h3><a href="https://github.com/mnikhilsrikar2512/recruitops">RecruitOps</a></h3>
+<h3>Multi-tenant recruitment platform</h3>
 <b>Problem:</b> hiring teams juggle requisitions, interviews and offers across separate tools, and won't let AI act unchecked.<br/>
 <b>Built:</b> a multi-tenant FastAPI platform covering the whole pipeline, with per-action RBAC, MFA and human-approved AI agents (resume screener, daily brief, inbox triage).<br/>
 <b>Result:</b> 46K lines, 190+ endpoints, 590+ tests in CI, p95 alerts at &lt;400 ms reads.<br/><br/>
