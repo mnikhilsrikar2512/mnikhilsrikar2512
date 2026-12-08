@@ -14,6 +14,17 @@
 
 <p align="center"><img src="assets/anim-stats.svg" width="100%" alt="12 public projects, 680+ automated tests, 290+ API endpoints, ~20 ms cached LLM response"/></p>
 
+## At a glance
+
+| | |
+|---|---|
+| **Roles** | Backend Engineer (Python) · AI / LLM Engineer |
+| **Core stack** | Python, FastAPI, REST APIs, SQLAlchemy, SQL Server, Redis, Docker, CI/CD (GitHub Actions), AWS |
+| **AI** | LLMs, RAG, LangChain, embeddings, FAISS vector search, semantic caching, AI agents, guardrails |
+| **Experience** | 1 year building four production SaaS products · MS in IT, University of Cincinnati (GPA 3.79) |
+| **Location** | India · open to relocation and remote |
+| **Resume** | [Ask me on LinkedIn](https://www.linkedin.com/in/nikhil-srikar-engineer) or [email](mailto:m.nikhilsrikar@gmail.com) |
+
 ## The short version
 
 An AI demo takes an afternoon. AI that a business can **trust in production** is harder: it has to answer from the right data, respond fast, stay safe, and keep people in control.
