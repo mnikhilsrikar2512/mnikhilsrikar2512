@@ -1,4 +1,4 @@
-<a href="https://mnikhilsrikar2512.github.io/mnikhilsrikar2512/"><img src="./assets/hero-flythrough.webp" width="100%" alt="Fly-through from my portfolio: Nikhil Srikar, backend and AI engineer. I turn AI ideas into production backends."/></a>
+<a href="https://mnikhilsrikar2512.github.io/mnikhilsrikar2512/"><img src="./assets/hero-film.webp" width="100%" alt="Nikhil Srikar, Backend and AI Systems Engineer. Clip from my portfolio, where a production system is built part by part as you scroll."/></a>
 
 <p align="center">
   <a href="https://git.io/typing-svg"><img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&duration=2800&pause=700&color=A371F7&center=true&vCenter=true&width=640&lines=RAG+systems+on+local+LLMs;Multi-tenant+FastAPI+backends;Human-in-the-loop+AI+agents" alt="Typing intro"/></a>
@@ -10,7 +10,7 @@
   <img src="https://img.shields.io/badge/Open_to-Backend_%7C_AI_roles-ff7a3d?style=for-the-badge&labelColor=121826" alt="Open to Backend and AI roles"/>
 </p>
 
-<p align="center"><a href="https://mnikhilsrikar2512.github.io/mnikhilsrikar2512/"><img src="https://img.shields.io/badge/%E2%96%B6_Watch_my_portfolio-the_movie_version-a371f7?style=for-the-badge&labelColor=1f6feb" alt="Open my animated portfolio"/></a></p>
+<p align="center"><a href="https://mnikhilsrikar2512.github.io/mnikhilsrikar2512/"><img src="https://img.shields.io/badge/%E2%96%B6_Watch_the_system_get_built-my_3D_portfolio-a371f7?style=for-the-badge&labelColor=1f6feb" alt="Open my 3D portfolio"/></a></p>
 
 <p align="center"><img src="assets/anim-stats.svg" width="100%" alt="12 public projects, 680+ automated tests, 290+ API endpoints, ~20 ms cached LLM response"/></p>
 
@@ -29,7 +29,7 @@
 
 An AI demo takes an afternoon. AI that a business can **trust in production** is harder: it has to answer from the right data, respond fast, stay safe, and keep people in control.
 
-That gap is where I work. Here is how I close it, one problem at a time.
+That gap is where I work. My [portfolio](https://mnikhilsrikar2512.github.io/mnikhilsrikar2512/) shows it as one short 3D film: as you scroll, a production system is built part by part, and every part is a real project. Below is the same story in five problems.
 
 ---
 
