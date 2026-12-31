@@ -1,16 +1,15 @@
 <a href="https://mnikhilsrikar2512.github.io/mnikhilsrikar2512/"><img src="./assets/hero-film.webp" width="100%" alt="Nikhil Srikar, Backend and AI Systems Engineer. Clip from my portfolio, where a production system is built part by part as you scroll."/></a>
 
-<p align="center">
-  <a href="https://git.io/typing-svg"><img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&duration=2800&pause=700&color=A371F7&center=true&vCenter=true&width=640&lines=RAG+systems+on+local+LLMs;Multi-tenant+FastAPI+backends;Human-in-the-loop+AI+agents" alt="Typing intro"/></a>
-</p>
+<h3 align="center">Backend &amp; AI Systems Engineer · Python · FastAPI · RAG · AI Agents</h3>
 
 <p align="center">
-  <a href="https://www.linkedin.com/in/nikhil-srikar-engineer"><img src="https://img.shields.io/badge/LinkedIn-Connect-1f6feb?style=for-the-badge&labelColor=121826&logo=linkedin&logoColor=white" alt="LinkedIn"/></a>
-  <a href="mailto:m.nikhilsrikar@gmail.com"><img src="https://img.shields.io/badge/Email-Say_hi-a371f7?style=for-the-badge&labelColor=121826&logo=gmail&logoColor=white" alt="Email"/></a>
-  <img src="https://img.shields.io/badge/Open_to-Backend_%7C_AI_roles-ff7a3d?style=for-the-badge&labelColor=121826" alt="Open to Backend and AI roles"/>
+  <a href="https://mnikhilsrikar2512.github.io/mnikhilsrikar2512/"><img src="https://img.shields.io/badge/Portfolio-3D_case_study-f0883e?style=flat-square&labelColor=0d1117" alt="Portfolio"/></a>
+  <a href="https://www.linkedin.com/in/nikhil-srikar-engineer"><img src="https://img.shields.io/badge/LinkedIn-nikhil--srikar--engineer-0a66c2?style=flat-square&labelColor=0d1117&logo=linkedin&logoColor=white" alt="LinkedIn"/></a>
+  <a href="mailto:m.nikhilsrikar@gmail.com"><img src="https://img.shields.io/badge/Email-m.nikhilsrikar%40gmail.com-8957e5?style=flat-square&labelColor=0d1117&logo=gmail&logoColor=white" alt="Email"/></a>
+  <img src="https://img.shields.io/badge/Status-Open_to_work-2ea043?style=flat-square&labelColor=0d1117" alt="Open to work"/>
 </p>
 
-<p align="center"><a href="https://mnikhilsrikar2512.github.io/mnikhilsrikar2512/"><img src="https://img.shields.io/badge/%E2%96%B6_Watch_the_system_get_built-my_3D_portfolio-a371f7?style=for-the-badge&labelColor=1f6feb" alt="Open my 3D portfolio"/></a></p>
+I design and build backend systems that put AI into production safely: multi-tenant FastAPI services, secure REST APIs, and LLM features (RAG, semantic caching, guardrails, human-approved agents) that stay fast and predictable under real load. I currently build four SaaS products at Visionyle Solutions, and I hold an MS in Information Technology from the University of Cincinnati.
 
 <p align="center"><img src="assets/anim-stats.svg" width="100%" alt="12 public projects, 680+ automated tests, 290+ API endpoints, ~20 ms cached LLM response"/></p>
 
@@ -25,64 +24,25 @@
 | **Location** | India · open to relocation and remote |
 | **Resume** | [Ask me on LinkedIn](https://www.linkedin.com/in/nikhil-srikar-engineer) or [email](mailto:m.nikhilsrikar@gmail.com) |
 
-## The short version
+## Experience
 
-An AI demo takes an afternoon. AI that a business can **trust in production** is harder: it has to answer from the right data, respond fast, stay safe, and keep people in control.
+**Junior Developer · Visionyle Solutions, India** &nbsp;·&nbsp; *Jan 2026 – Present*
 
-That gap is where I work. My [portfolio](https://mnikhilsrikar2512.github.io/mnikhilsrikar2512/) shows it as one short 3D film: as you scroll, a production system is built part by part, and every part is a real project. Below is the same story in five problems.
+Backend services and REST APIs for four in-house SaaS products used by business clients. The code is private, so the products are described by what they do.
 
----
+- **Workforce management platform:** backend services and APIs that run a team's day-to-day operations.
+- **Project planning hub:** APIs and data models for planning and tracking projects.
+- **WhatsApp Business messaging:** create, manage and send approved message templates so clients can automate customer communication.
+- **Billing system:** invoice generation, payment tracking and financial reporting.
+- Own features end to end, from API design and database schema to tests and deployment, using spec-first development, AI coding agents and review of every change.
 
-## 1 · Make AI answer from *your* data
+**Graduate Project Lead, Data &amp; AI Systems · University of Cincinnati, USA** &nbsp;·&nbsp; *Jan 2024 – Mar 2024*
 
-> **Problem:** LLMs make things up when they don't know your documents.
-> **My answer:** retrieval-augmented generation (RAG) on local models, so answers are grounded and no data leaves the building.
+- Led a project to forecast workforce needs, building predictive models with Python, SQL and machine learning that improved prediction accuracy by 30%.
 
-<p align="center"><img src="assets/anim-rag.svg" width="100%" alt="Animated RAG pipeline: question, embed, FAISS search, local LLM, answer"/></p>
+## Featured projects
 
-**Built it in:** [Educational RAG](https://github.com/mnikhilsrikar2512/Educational_RAG) · [Wiki RAG](https://github.com/mnikhilsrikar2512/wiki-rag-app) · [RAG Bot](https://github.com/mnikhilsrikar2512/RAG_bot) · website RAG inside [Rebot](https://github.com/mnikhilsrikar2512/Rebot)
-
-## 2 · Make it fast and cheap
-
-
-> **Problem:** every LLM call costs time and money.
-> **My answer:** a layered pipeline of caches, rules and a vector router, so most requests never reach the model.
-
-<p align="center"><img src="assets/anim-cache.svg" width="100%" alt="Animated layered LLM pipeline where cache hits answer in about 20 ms"/></p>
-
-**Built it in:** [AI Text Improver](https://github.com/mnikhilsrikar2512/ai-text-improver-api). Cached responses drop from **~1 s to ~20 ms**.
-
-## 3 · Make it safe for many customers
-
-
-> **Problem:** one chatbot serving many companies must never leak data or go off-script.
-> **My answer:** classify every message, check it against policy, then answer only from that tenant's data.
-
-<p align="center"><img src="assets/anim-guardrails.svg" width="100%" alt="Animated multi-tenant chatbot flow: classifier, guardrails, tenant-scoped RAG, answer"/></p>
-
-**Built it in:** [Rebot](https://github.com/mnikhilsrikar2512/Rebot), with a 12-domain classifier, guardrails, a p95 < 700 ms target and 45 tests.
-
-## 4 · Keep humans in control
-
-
-> **Problem:** businesses won't let AI act on its own.
-> **My answer:** agents draft, people approve, and every run is audited.
-
-<p align="center"><img src="assets/anim-agent.svg" width="100%" alt="Animated human-in-the-loop agent: agent drafts, human approves, audit log"/></p>
-
-**Built it in:** a multi-tenant recruitment platform with resume-screening, daily-brief and inbox-triage agents, **190+ API endpoints** and **590+ tests**.
-
-## 5 · Ship it fast, without cutting corners
-
-> I build with AI coding agents (Claude Code, OpenAI Codex), but I own the spec, review every diff, and let CI prove it works.
-
-<p align="center"><img src="assets/anim-workflow.svg" width="100%" alt="Animated workflow: spec, AI agents build, human review, CI, ship"/></p>
-
----
-
-## The proof: projects
-
-Each project below answers one question: what problem it solves, what I built, and what came out of it.
+Each project is summarised as the problem it solves, what I built, and the measurable result.
 
 <table>
 <tr>
@@ -140,7 +100,7 @@ Each project below answers one question: what problem it solves, what I built, a
 </tr>
 </table>
 
-### Smaller builds
+## Open-source builds
 
 | Project | Problem | Built | Result |
 |---|---|---|---|
@@ -150,41 +110,45 @@ Each project below answers one question: what problem it solves, what I built, a
 | [FoodApp chatbot](https://github.com/mnikhilsrikar2512/Food_app_chatbot) | Diners ask the same menu and hours questions | Scrapes and caches restaurant info, fuzzy intent matching | Instant answers on menu, location, hours, contact |
 | [Employee Leave API](https://github.com/mnikhilsrikar2512/employee-leave-api) | Leave requests get lost in email | REST API for apply, approve or reject, balances and history | Business-rule validated leave workflow |
 
-### At work: four SaaS products (private)
+## How I build AI for production
 
-At Visionyle Solutions I build backend services and REST APIs for four in-house products used by business clients. The code is private, so here is what they do:
+| Challenge | Approach | Where it's proven |
+|---|---|---|
+| LLMs invent answers about your data | Retrieval-augmented generation on local models, so answers are grounded and data stays in-house | Educational RAG, Wiki RAG, RAG Bot, Rebot |
+| Every LLM call costs time and money | Layered pipeline of exact cache, rules, semantic cache and a vector intent router before the model | AI Text Improver (~1 s → ~20 ms cached) |
+| One assistant serving many companies | Per-message classification, policy guardrails and tenant-scoped retrieval | Rebot (12-domain classifier, p95 &lt; 700 ms) |
+| Businesses won't let AI act alone | Agents draft, people approve, every run is audited | Multi-tenant recruitment platform (590+ tests) |
+| Shipping fast without breaking things | I own the spec, AI agents implement, I review every diff, CI proves it | All of the above |
 
-- **Workforce management platform:** backend services and APIs for running a team day to day.
-- **Project planning hub:** APIs and data models for planning and tracking projects.
-- **WhatsApp Business messaging tool:** create, manage and send approved message templates, so clients can automate customer messaging.
-- **Billing system:** invoice generation, payment tracking and financial reports.
+<details>
+<summary><b>See the architectures, animated</b></summary>
+<br/>
+<p align="center"><img src="assets/anim-rag.svg" width="100%" alt="RAG pipeline: question, embed, FAISS search, local LLM, answer"/></p>
+<p align="center"><img src="assets/anim-cache.svg" width="100%" alt="Layered LLM pipeline where cache hits answer in about 20 ms"/></p>
+<p align="center"><img src="assets/anim-guardrails.svg" width="100%" alt="Multi-tenant chatbot flow: classifier, guardrails, tenant-scoped RAG, answer"/></p>
+<p align="center"><img src="assets/anim-agent.svg" width="100%" alt="Human-in-the-loop agent: agent drafts, human approves, audit log"/></p>
+<p align="center"><img src="assets/anim-workflow.svg" width="100%" alt="Workflow: spec, AI agents build, human review, CI, ship"/></p>
+</details>
 
-I own features end to end, from API design and schema to tests and deployment.
+## Tech stack
 
----
+| Area | Tools |
+|---|---|
+| **Languages** | Python, SQL, JavaScript |
+| **Backend** | FastAPI, SQLAlchemy, Pydantic, REST APIs, JWT, MFA, RBAC, multi-tenancy, rate limiting |
+| **Data** | SQL Server, Redis, FAISS (vector search) |
+| **AI / LLM** | RAG, LangChain, Sentence-Transformers, Ollama, MLX, Hugging Face, semantic caching, guardrails, AI agents |
+| **DevOps &amp; quality** | Docker, Docker Compose, GitHub Actions (CI/CD), pytest, OpenAPI contract tests, Nginx, Caddy, AWS, Linux |
+| **AI-assisted development** | Claude Code, OpenAI Codex |
 
-## Where I've been
+<p align="center"><img src="https://skillicons.dev/icons?i=python,fastapi,js,redis,docker,githubactions,nginx,aws,git,linux&perline=10" alt="Tech stack icons"/></p>
 
-<p align="center"><img src="assets/anim-journey.svg" width="100%" alt="Timeline: BTech at GITAM, MS at University of Cincinnati, Project Lead in Data and AI, Junior Developer building 4 SaaS products"/></p>
+## Education
 
-## Tools I use
+- **MS, Information Technology** · University of Cincinnati, USA · 2023 – 2024 · GPA 3.79 / 4
+- **BTech, Computer Science** · GITAM, India · 2018 – 2022 · 7.5 / 10
 
-<p align="center">
-  <img src="https://skillicons.dev/icons?i=python,fastapi,js,redis,docker,githubactions,nginx,aws,git,linux&perline=10" alt="Tech stack icons"/>
-</p>
-<p align="center">
-  <img src="https://img.shields.io/badge/SQL_Server-CC2927?style=flat-square&logo=microsoftsqlserver&logoColor=white"/>
-  <img src="https://img.shields.io/badge/LangChain-1C3C3C?style=flat-square&logo=langchain&logoColor=white"/>
-  <img src="https://img.shields.io/badge/FAISS-0467DF?style=flat-square&logo=meta&logoColor=white"/>
-  <img src="https://img.shields.io/badge/Ollama-000000?style=flat-square&logo=ollama&logoColor=white"/>
-  <img src="https://img.shields.io/badge/Hugging_Face-FFD21E?style=flat-square&logo=huggingface&logoColor=black"/>
-  <img src="https://img.shields.io/badge/MLX-000000?style=flat-square&logo=apple&logoColor=white"/>
-  <img src="https://img.shields.io/badge/Claude_Code-D97757?style=flat-square&logo=anthropic&logoColor=white"/>
-  <img src="https://img.shields.io/badge/OpenAI_Codex-412991?style=flat-square&logo=openai&logoColor=white"/>
-</p>
+## Contact
 
-## Let's build something
-
-I'm open to **Backend Engineer (Python) and AI/LLM Engineer roles**, in India, through relocation or remotely. If you need AI that works in production, not just in a demo, [let's talk](https://www.linkedin.com/in/nikhil-srikar-engineer).
-
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:a371f7,50:1f6feb,100:0d1117&height=110&section=footer" width="100%" alt=""/>
+Open to **Backend Engineer (Python)** and **AI / LLM Engineer** roles in India, by relocation, or remote.
+Reach me on [LinkedIn](https://www.linkedin.com/in/nikhil-srikar-engineer) or at [m.nikhilsrikar@gmail.com](mailto:m.nikhilsrikar@gmail.com), or take the [3D portfolio tour](https://mnikhilsrikar2512.github.io/mnikhilsrikar2512/).
