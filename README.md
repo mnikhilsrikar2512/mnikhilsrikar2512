@@ -57,19 +57,19 @@ Each project is summarised as the problem it solves, what I built, and the measu
 <a href="https://github.com/mnikhilsrikar2512/Rebot"><img src="assets/rebot-architecture.svg" alt="Rebot architecture"/></a>
 <h3><a href="https://github.com/mnikhilsrikar2512/Rebot">Rebot</a></h3>
 <b>Problem:</b> one chatbot serving many companies must never leak data or go off-script.<br/>
-<b>Built:</b> a 12-domain classifier with guardrails, website RAG and a tool/webhook runtime, with every answer scoped by role-aware JWT policies.<br/>
-<b>Result:</b> tenant-safe answers against a p95 &lt; 700 ms target, 45 tests and versioned OpenAPI snapshots in CI.<br/><br/>
-<sub>FastAPI · RAG · PyJWT · SQL Server · Docker</sub>
+<b>Built:</b> a 12-domain classifier with guardrails, website RAG and a tool/webhook runtime, with every answer scoped by role-aware JWT policies. A local LLM can pick which account facts answer a question, but never writes the reply.<br/>
+<b>Result:</b> replies built only from the signed-in user's own data, templates when the model is off, 58 tests and versioned OpenAPI snapshots in CI.<br/><br/>
+<sub>FastAPI · Ollama · RAG · PyJWT · SQL Server · Docker</sub>
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="https://github.com/mnikhilsrikar2512/ai-text-improver-api"><img src="assets/text-improver-pipeline.svg" alt="AI Text Improver pipeline"/></a>
-<h3><a href="https://github.com/mnikhilsrikar2512/ai-text-improver-api">AI Text Improver</a></h3>
-<b>Problem:</b> every LLM call costs time and money.<br/>
-<b>Built:</b> a layered pipeline (exact cache, rules, semantic cache, FAISS intent router, then a local LLM). Its <a href="https://github.com/mnikhilsrikar2512/text-improver">HR-safe variant</a> adds guardrails and learns from feedback.<br/>
-<b>Result:</b> cached responses drop from ~1 s to ~20 ms, with 43 tests.<br/><br/>
-<sub>FastAPI · Ollama · Redis · FAISS</sub>
+<a href="https://github.com/mnikhilsrikar2512/text-improver"><img src="assets/text-improver-pipeline.svg" alt="AI Text Improver pipeline"/></a>
+<h3><a href="https://github.com/mnikhilsrikar2512/text-improver">AI Text Improver</a></h3>
+<b>Problem:</b> rough workplace messages need polish, but pasting them into a cloud AI shares them, and local models are slow.<br/>
+<b>Built:</b> a rewriting API on a local LLM that discards any rewrite that changes a number, learns from feedback, and recognises a repeated message despite typing differences.<br/>
+<b>Result:</b> a repeated message drops from 10–25 s to 2 ms on an 8 GB laptop, with 49 tests in CI.<br/><br/>
+<sub>FastAPI · Ollama · Redis · LanguageTool</sub>
 </td>
 <td width="50%" valign="top">
 <a href="https://github.com/mnikhilsrikar2512/FinanceTracker"><img src="assets/finly-landing.png" alt="Finly"/></a>
@@ -108,15 +108,15 @@ Each project is summarised as the problem it solves, what I built, and the measu
 | [Educational RAG](https://github.com/mnikhilsrikar2512/Educational_RAG) | Students can't query their course PDFs | Offline Q&A over AI, algorithms, CS and Python PDFs | Runs 100% locally with Ollama |
 | [RAG Bot](https://github.com/mnikhilsrikar2512/RAG_bot) | Small teams answer the same questions from their documents again and again | Document chatbot with private customer logins, usage plans, a chat page for websites and a Docker setup with HTTPS | Names its sources, and finds answers to questions in English, Hindi, Telugu and Tamil |
 | [FoodApp chatbot](https://github.com/mnikhilsrikar2512/Food_app_chatbot) | Diners ask the same menu and hours questions | Rule-based chat API that reads the live menu and understands requests like "veg starters under 200" | Instant answers with add-to-order buttons, with no AI cost per message |
-| [Employee Leave API](https://github.com/mnikhilsrikar2512/employee-leave-api) | Leave requests get lost in email | REST API for apply, approve or reject, balances and history | Business-rule validated leave workflow |
+| [Employee Leave API](https://github.com/mnikhilsrikar2512/employee-leave-api) | Leave requests get lost in email | REST API with employee and manager logins, yearly balances and one-time approvals | Blocks overspent allowances and overlapping dates, even for simultaneous requests, tested on SQL Server |
 
 ## How I build AI for production
 
 | Challenge | Approach | Where it's proven |
 |---|---|---|
-| LLMs invent answers about your data | Retrieval-augmented generation on local models, so answers are grounded and data stays in-house | Educational RAG, Wiki RAG, RAG Bot, Rebot |
-| Every LLM call costs time and money | Layered pipeline of exact cache, rules, semantic cache and a vector intent router before the model | AI Text Improver (~1 s → ~20 ms cached) |
-| One assistant serving many companies | Per-message classification, policy guardrails and tenant-scoped retrieval | Rebot (12-domain classifier, p95 &lt; 700 ms) |
+| LLMs invent answers about your data | Retrieval-augmented generation on local models, so answers are grounded and data stays in-house | Educational RAG, Wiki RAG, RAG Bot |
+| Every LLM call costs time and money | A cache that ignores typing differences but never guesses that two messages mean the same | AI Text Improver (10–25 s → 2 ms cached) |
+| One assistant serving many companies | Per-message classification, policy guardrails and tenant-scoped retrieval | Rebot (12-domain classifier, 58 tests) |
 | Businesses won't let AI act alone | Agents draft, people approve, every run is audited | Multi-tenant recruitment platform (590+ tests) |
 | Shipping fast without breaking things | I own the spec, AI agents implement, I review every diff, CI proves it | All of the above |
 
