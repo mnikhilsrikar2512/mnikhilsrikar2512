@@ -85,7 +85,7 @@ Each project is summarised as the problem it solves, what I built, and the measu
 <a href="https://github.com/mnikhilsrikar2512/AI_Copilot_api"><img src="assets/ai-copilot.png" alt="AI Copilot"/></a>
 <h3><a href="https://github.com/mnikhilsrikar2512/AI_Copilot_api">AI Copilot</a></h3>
 <b>Problem:</b> cloud writing assistants send your drafts to someone else's servers.<br/>
-<b>Built:</b> a writing copilot running Phi-3-mini (4-bit) on Apple Silicon through MLX, which detects whether you want a draft, an explanation or a rewrite.<br/>
+<b>Built:</b> a writing copilot running Phi-3-mini (4-bit) on Apple Silicon through MLX, which drafts, rewrites, shortens, proofreads and explains in the tone you choose.<br/>
 <b>Result:</b> a private copilot with a web editor that runs fully on a laptop.<br/><br/>
 <sub>FastAPI · MLX-LM · Phi-3 · JavaScript</sub>
 </td>
@@ -104,10 +104,10 @@ Each project is summarised as the problem it solves, what I built, and the measu
 
 | Project | Problem | Built | Result |
 |---|---|---|---|
-| [Wiki RAG](https://github.com/mnikhilsrikar2512/wiki-rag-app) | LLMs guess when they lack facts | Chunk → embed → FAISS search → LLM over Wikipedia | Answers grounded in retrieved articles |
+| [Wiki RAG](https://github.com/mnikhilsrikar2512/wiki-rag-app) | LLMs guess when they lack facts | Search over any Wikipedia articles you name, then an answer from a local LLM | Cites its articles, and says so when it has no answer |
 | [Educational RAG](https://github.com/mnikhilsrikar2512/Educational_RAG) | Students can't query their course PDFs | Offline Q&A over AI, algorithms, CS and Python PDFs | Runs 100% locally with Ollama |
-| [RAG Bot](https://github.com/mnikhilsrikar2512/RAG_bot) | Answers drift from the source document | Chatbot with semantic search over a PDF knowledge base | Context-aware answers from your own PDFs |
-| [FoodApp chatbot](https://github.com/mnikhilsrikar2512/Food_app_chatbot) | Diners ask the same menu and hours questions | Scrapes and caches restaurant info, fuzzy intent matching | Instant answers on menu, location, hours, contact |
+| [RAG Bot](https://github.com/mnikhilsrikar2512/RAG_bot) | Small teams answer the same questions from their documents again and again | Document chatbot with private customer logins, usage plans, a chat page for websites and a Docker setup with HTTPS | Names its sources, and finds answers to questions in English, Hindi, Telugu and Tamil |
+| [FoodApp chatbot](https://github.com/mnikhilsrikar2512/Food_app_chatbot) | Diners ask the same menu and hours questions | Rule-based chat API that reads the live menu and understands requests like "veg starters under 200" | Instant answers with add-to-order buttons, with no AI cost per message |
 | [Employee Leave API](https://github.com/mnikhilsrikar2512/employee-leave-api) | Leave requests get lost in email | REST API for apply, approve or reject, balances and history | Business-rule validated leave workflow |
 
 ## How I build AI for production
